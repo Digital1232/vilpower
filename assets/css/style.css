@@ -4010,3 +4010,16 @@ img, video, canvas, svg {
 
 
 
+
+
+/* Ver 1 Footer Standard Styles */
+.footer-link-v2 {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-link-v2:hover {
+  color: #1B45BD !important;
+  transform: translateX(2px);
+}
