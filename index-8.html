@@ -222,10 +222,10 @@
         <!-- Floating Pill Navigation -->
         <header class="relative z-40 px-4">
             <nav aria-label="Main Navigation"
-                 class="mx-auto max-w-[946px] h-[74px] bg-white border border-[#CFCFCF] rounded-[90px] shadow-[0px_10px_10px_0px_rgba(0,0,0,0.05)] px-3 sm:px-4 flex items-center justify-between">
+                 class="mx-auto max-w-[946px] h-[68px] bg-white border border-[#CFCFCF] rounded-[90px] shadow-[0px_10px_10px_0px_rgba(0,0,0,0.05)] px-3 sm:px-4 flex items-center justify-between">
                 <!-- Left: Logo -->
                 <a href="index.html" class="flex items-center pl-2 shrink-0 focus:outline-none">
-                    <img src="img/figma/vilpower-logo.png" alt="VilPower Solutions" class="h-10 sm:h-[46px] w-auto object-contain">
+                    <img src="img/figma/vilpower-logo.png" alt="VilPower Solutions" class="h-9 sm:h-[42px] w-auto object-contain">
                 </a>
 
                 <!-- Center: Desktop Links -->
@@ -234,7 +234,7 @@
                     <div class="relative group py-3">
                         <button type="button" class="flex items-center gap-1.5 hover:text-[#1B45BD] transition-colors">
                             <span>Home</span>
-                            <img src="img/figma/arrow-down.svg" alt="" class="w-[9px] h-[5px] rotate-90 opacity-80">
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-600"></i>
                         </button>
                         <div class="absolute top-full left-0 pt-2 w-56 hidden group-hover:block z-50">
                             <div class="bg-white rounded-2xl border border-slate-200 shadow-xl p-2 text-xs space-y-1">
@@ -253,7 +253,7 @@
                     <div class="relative group py-3">
                         <button type="button" class="flex items-center gap-1.5 hover:text-[#1B45BD] transition-colors">
                             <span>Services</span>
-                            <img src="img/figma/arrow-down.svg" alt="" class="w-[9px] h-[5px] rotate-90 opacity-80">
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-600"></i>
                         </button>
                         <div class="absolute top-full left-0 pt-2 w-64 hidden group-hover:block z-50">
                             <div class="bg-white rounded-2xl border border-slate-200 shadow-xl p-2 text-xs space-y-1">
@@ -274,7 +274,7 @@
                 <!-- Right: Get a Quote CTA + Mobile Menu Button -->
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="openPilotModal()"
-                            class="btn-brand-gradient hidden sm:inline-flex items-center justify-center w-[162px] h-[60px] rounded-[97px] text-white font-semibold text-[18px] cursor-pointer">
+                            class="btn-brand-gradient hidden sm:inline-flex items-center justify-center px-6 h-[48px] rounded-[97px] text-white font-semibold text-sm cursor-pointer">
                         Get a Quote
                     </button>
                     <button type="button" id="mobile-menu-btn" aria-label="Open menu"
@@ -359,39 +359,39 @@
             </div>
 
             <!-- Center Hero Copy -->
-            <div class="relative z-10 mx-auto max-w-[960px] text-center">
+            <div class="relative z-10 mx-auto max-w-[820px] text-center">
                 <!-- 95%+ Impact Sourcing Pill Badge -->
-                <div class="hero-stagger inline-flex items-center gap-3 bg-white/95 border border-slate-200/80 rounded-full p-1 pr-5 shadow-sm mb-8">
-                    <span class="btn-brand-gradient inline-flex items-center justify-center h-[32px] px-4 rounded-full text-white font-bold text-sm">
+                <div class="hero-stagger inline-flex items-center gap-3 bg-white/95 border border-slate-200/80 rounded-full p-1 pr-4 shadow-sm mb-6">
+                    <span class="btn-brand-gradient inline-flex items-center justify-center h-[28px] px-3.5 rounded-full text-white font-bold text-xs">
                         95%+
                     </span>
-                    <span class="text-xs sm:text-sm font-medium text-[#444243]">
+                    <span class="text-xs sm:text-[13px] font-medium text-[#444243]">
                         Rural women engineering talent pool in Tamil Nadu
                     </span>
                 </div>
 
                 <!-- Hero Headline -->
-                <h1 class="hero-stagger font-bold tracking-tight text-[#3F3F3F] text-4xl sm:text-6xl lg:text-[74px] leading-[1.08]">
+                <h1 class="hero-stagger font-bold tracking-tight text-[#3F3F3F] text-4xl sm:text-5xl lg:text-[56px] leading-[1.1]">
                     We transform<br>
                     Complex data into
                 </h1>
 
                 <!-- Highlighted "Data Annotation" Pill -->
-                <div class="hero-stagger mt-3 sm:mt-4 inline-block bg-[#DCE7FA]/85 rounded-[14px] px-6 sm:px-10 py-2 sm:py-3">
-                    <span id="hero-rotating-domain" class="domain-swap inline-block font-extrabold text-[#1B45BD] text-4xl sm:text-6xl lg:text-[74px] leading-none tracking-tight">
+                <div class="hero-stagger mt-3 inline-block bg-[#DCE7FA]/85 rounded-[14px] px-6 sm:px-8 py-2">
+                    <span id="hero-rotating-domain" class="domain-swap inline-block font-extrabold text-[#1B45BD] text-4xl sm:text-5xl lg:text-[56px] leading-none tracking-tight">
                         Data Annotation
                     </span>
                 </div>
 
                 <!-- Subtitle -->
-                <p class="hero-stagger mt-7 mx-auto max-w-[620px] text-base sm:text-xl font-medium text-[#444243] leading-relaxed">
+                <p class="hero-stagger mt-6 mx-auto max-w-[540px] text-base sm:text-lg font-medium text-[#444243] leading-relaxed">
                     Human expertise. AI-powered workflows. Rigorous quality assurance.
                 </p>
 
                 <!-- Primary CTA -->
-                <div class="hero-stagger mt-10">
+                <div class="hero-stagger mt-8">
                     <button type="button" onclick="openPilotModal()"
-                            class="btn-brand-gradient btn-glare inline-flex items-center justify-center px-10 sm:px-14 h-[68px] sm:h-[78px] rounded-full text-white font-bold text-lg sm:text-2xl shadow-lg cursor-pointer">
+                            class="btn-brand-gradient btn-glare inline-flex items-center justify-center px-8 sm:px-10 h-[54px] sm:h-[58px] rounded-full text-white font-semibold text-base shadow-lg cursor-pointer">
                         Launch Free 50-Record Pilot
                     </button>
                 </div>
@@ -405,10 +405,10 @@
     <section class="bg-white pt-20 sm:pt-28 pb-16 px-4 sm:px-8">
         <div class="mx-auto max-w-[1280px] text-center">
             <div class="reveal-up">
-                <h2 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#3F3F3F] tracking-tight leading-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#3F3F3F] tracking-tight leading-tight">
                     Working with <span class="text-[#1B45BD]">World Wide</span>
                 </h2>
-                <p class="mt-4 mx-auto max-w-[620px] text-base sm:text-lg text-[#444243] leading-relaxed">
+                <p class="mt-3 mx-auto max-w-[580px] text-base sm:text-lg text-[#444243] leading-relaxed">
                     Human expertise. AI-powered workflows. Rigorous quality assurance.
                 </p>
             </div>
@@ -455,44 +455,44 @@
     <section class="bg-white py-16 sm:py-24 px-4 sm:px-8">
         <div class="mx-auto max-w-[1320px] text-center">
             <div class="reveal-up">
-                <h2 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#3F3F3F] tracking-tight leading-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#3F3F3F] tracking-tight leading-tight">
                     15+ Years of Audited <span class="text-[#1B45BD]">Enterprise Excellence</span>
                 </h2>
-                <p class="mt-4 mx-auto max-w-[620px] text-base sm:text-lg text-[#444243] leading-relaxed">
+                <p class="mt-3 mx-auto max-w-[580px] text-base sm:text-lg text-[#444243] leading-relaxed">
                     Human expertise. AI-powered workflows. Rigorous quality assurance.
                 </p>
             </div>
 
             <!-- 3 Tilted/Centered Metric Cards -->
-            <div class="mt-14 sm:mt-20 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-center justify-items-center">
+            <div class="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-center justify-items-center">
                 <!-- Left Card: 70+ -->
-                <div class="excellence-reveal excellence-card w-full max-w-[390px] h-[400px] sm:h-[430px] rounded-[56px] flex flex-col items-center justify-center p-8 lg:-rotate-[6.44deg] hover:rotate-0">
-                    <div class="w-[104px] h-[110px] bg-white rounded-[24px] shadow-[0px_13px_15.3px_12px_rgba(0,0,0,0.04)] flex items-center justify-center mb-7">
-                        <img src="img/figma/satisfaction.png" alt="Global Projects" class="w-[70px] h-[70px] object-contain">
+                <div class="excellence-reveal excellence-card w-full max-w-[340px] h-[320px] sm:h-[340px] rounded-[42px] flex flex-col items-center justify-center p-7 lg:-rotate-[6.44deg] hover:rotate-0">
+                    <div class="w-[84px] h-[88px] bg-white rounded-[20px] shadow-[0px_13px_15.3px_12px_rgba(0,0,0,0.04)] flex items-center justify-center mb-5">
+                        <img src="img/figma/satisfaction.png" alt="Global Projects" class="w-[56px] h-[56px] object-contain">
                     </div>
-                    <div class="text-5xl sm:text-[56px] font-bold text-[#3F3F3F] leading-none"><span class="count-up" data-target="70" data-suffix="+">70+</span></div>
-                    <div class="mt-3 text-xl sm:text-2xl font-bold text-[#444243]">Global Projects</div>
-                    <div class="mt-1 text-base sm:text-lg font-medium text-[#444243]">USA, UK, EU &amp; APAC</div>
+                    <div class="text-4xl sm:text-[44px] font-bold text-[#3F3F3F] leading-none"><span class="count-up" data-target="70" data-suffix="+">70+</span></div>
+                    <div class="mt-2.5 text-lg sm:text-xl font-bold text-[#444243]">Global Projects</div>
+                    <div class="mt-1 text-sm sm:text-base font-medium text-[#444243]">USA, UK, EU &amp; APAC</div>
                 </div>
 
                 <!-- Center Card: 15+ -->
-                <div class="excellence-reveal excellence-card w-full max-w-[390px] h-[400px] sm:h-[430px] rounded-[56px] flex flex-col items-center justify-center p-8">
-                    <div class="w-[104px] h-[110px] bg-white rounded-[24px] shadow-[0px_13px_15.3px_12px_rgba(0,0,0,0.04)] flex items-center justify-center mb-7">
-                        <img src="img/figma/task-management.png" alt="Years in Ops" class="w-[74px] h-[74px] object-contain">
+                <div class="excellence-reveal excellence-card w-full max-w-[340px] h-[320px] sm:h-[340px] rounded-[42px] flex flex-col items-center justify-center p-7">
+                    <div class="w-[84px] h-[88px] bg-white rounded-[20px] shadow-[0px_13px_15.3px_12px_rgba(0,0,0,0.04)] flex items-center justify-center mb-5">
+                        <img src="img/figma/task-management.png" alt="Years in Ops" class="w-[60px] h-[60px] object-contain">
                     </div>
-                    <div class="text-5xl sm:text-[56px] font-bold text-[#3F3F3F] leading-none"><span class="count-up" data-target="15" data-suffix="+">15+</span></div>
-                    <div class="mt-3 text-xl sm:text-2xl font-bold text-[#444243]">Years in Ops</div>
-                    <div class="mt-1 text-base sm:text-lg font-medium text-[#444243]">Est. 2011 in Tamil Nadu</div>
+                    <div class="text-4xl sm:text-[44px] font-bold text-[#3F3F3F] leading-none"><span class="count-up" data-target="15" data-suffix="+">15+</span></div>
+                    <div class="mt-2.5 text-lg sm:text-xl font-bold text-[#444243]">Years in Ops</div>
+                    <div class="mt-1 text-sm sm:text-base font-medium text-[#444243]">Est. 2011 in Tamil Nadu</div>
                 </div>
 
                 <!-- Right Card: 157M+ -->
-                <div class="excellence-reveal excellence-card w-full max-w-[390px] h-[400px] sm:h-[430px] rounded-[56px] flex flex-col items-center justify-center p-8 lg:rotate-[6.44deg] hover:rotate-0">
-                    <div class="w-[104px] h-[110px] bg-white rounded-[24px] shadow-[0px_13px_15.3px_12px_rgba(0,0,0,0.04)] flex items-center justify-center mb-7">
-                        <img src="img/figma/verified.png" alt="Verified Units" class="w-[78px] h-[78px] object-contain">
+                <div class="excellence-reveal excellence-card w-full max-w-[340px] h-[320px] sm:h-[340px] rounded-[42px] flex flex-col items-center justify-center p-7 lg:rotate-[6.44deg] hover:rotate-0">
+                    <div class="w-[84px] h-[88px] bg-white rounded-[20px] shadow-[0px_13px_15.3px_12px_rgba(0,0,0,0.04)] flex items-center justify-center mb-5">
+                        <img src="img/figma/verified.png" alt="Verified Units" class="w-[62px] h-[62px] object-contain">
                     </div>
-                    <div class="text-5xl sm:text-[56px] font-bold text-[#3F3F3F] leading-none"><span class="count-up" data-target="157" data-suffix="M+">157M+</span></div>
-                    <div class="mt-3 text-xl sm:text-2xl font-bold text-[#444243]">Verified Units</div>
-                    <div class="mt-1 text-base sm:text-lg font-medium text-[#444243]">Images, XML &amp; Leases</div>
+                    <div class="text-4xl sm:text-[44px] font-bold text-[#3F3F3F] leading-none"><span class="count-up" data-target="157" data-suffix="M+">157M+</span></div>
+                    <div class="mt-2.5 text-lg sm:text-xl font-bold text-[#444243]">Verified Units</div>
+                    <div class="mt-1 text-sm sm:text-base font-medium text-[#444243]">Images, XML &amp; Leases</div>
                 </div>
             </div>
         </div>
@@ -503,11 +503,11 @@
          ======================================================================= -->
     <section class="bg-white py-16 sm:py-24 px-4 sm:px-8">
         <div class="mx-auto max-w-[1440px]">
-            <div class="reveal-up text-center max-w-[920px] mx-auto">
-                <h2 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#3F3F3F] tracking-tight leading-tight">
+            <div class="reveal-up text-center max-w-[820px] mx-auto">
+                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#3F3F3F] tracking-tight leading-tight">
                     The 4-Stage <span class="text-[#1B45BD]">Precision Pipeline</span>
                 </h2>
-                <p class="mt-4 text-base sm:text-lg text-[#444243] leading-relaxed">
+                <p class="mt-3 text-base sm:text-lg text-[#444243] leading-relaxed">
                     How our human-in-the-loop architecture eliminates hallucinations, enforces zero-data-leakage cleanrooms, and guarantees 99.7% audited accuracy.
                 </p>
             </div>
@@ -650,11 +650,11 @@
          ======================================================================= -->
     <section class="bg-[#F3F6FA] py-20 sm:py-28 px-4 sm:px-8">
         <div class="mx-auto max-w-[1320px]">
-            <div class="reveal-up text-center max-w-[900px] mx-auto">
-                <h2 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#3F3F3F] tracking-tight leading-tight">
+            <div class="reveal-up text-center max-w-[820px] mx-auto">
+                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#3F3F3F] tracking-tight leading-tight">
                     Specialized <span class="text-[#1B45BD]">Enterprise Offerings</span>
                 </h2>
-                <p class="mt-4 text-base sm:text-lg text-[#444243] leading-relaxed">
+                <p class="mt-3 text-base sm:text-lg text-[#444243] leading-relaxed">
                     Dedicated operational pods trained on your custom tooling, strict taxonomy guidelines, and ISO 27001 cleanroom data security.
                 </p>
 
@@ -684,18 +684,18 @@
                             <img src="img/figma/offering-cv.png" alt="AI Data Annotation & Computer Vision" class="w-full h-[320px] sm:h-[420px] object-cover">
                         </div>
                     </div>
-                    <div class="lg:col-span-6 space-y-6">
-                        <h3 class="text-3xl sm:text-[40px] font-bold text-[#444243] leading-tight">
+                    <div class="lg:col-span-6 space-y-5">
+                        <h3 class="text-2xl sm:text-[32px] font-bold text-[#444243] leading-tight">
                             AI Data Annotation &amp; Computer Vision
                         </h3>
-                        <p class="text-base sm:text-xl text-[#444243] leading-relaxed">
+                        <p class="text-base sm:text-[17px] text-[#444243] leading-relaxed">
                             High-precision 2D/3D Bounding Boxes, Semantic Segmentation, Keypoint Rigging, Polygons, and LiDAR 3D Point Cloud cuboids for Autonomous Mobility and Robotics.
                         </p>
                         <div class="pt-2">
                             <a href="ai-data-annotation.html"
-                               class="btn-brand-gradient inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-semibold text-base sm:text-lg">
+                               class="btn-brand-gradient inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-white font-semibold text-sm sm:text-base">
                                 <span>View Dedicated Solution Page</span>
-                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
@@ -708,18 +708,18 @@
                             <img src="img/xml-publishing-desk.jpg" alt="STM XML & Digital Publishing" class="w-full h-[320px] sm:h-[420px] object-cover">
                         </div>
                     </div>
-                    <div class="lg:col-span-6 space-y-6">
-                        <h3 class="text-3xl sm:text-[40px] font-bold text-[#444243] leading-tight">
+                    <div class="lg:col-span-6 space-y-5">
+                        <h3 class="text-2xl sm:text-[32px] font-bold text-[#444243] leading-tight">
                             STM XML &amp; Digital Publishing
                         </h3>
-                        <p class="text-base sm:text-xl text-[#444243] leading-relaxed">
+                        <p class="text-base sm:text-[17px] text-[#444243] leading-relaxed">
                             JATS 1.3 / BITS XML conversion, MathML equation structuring, EPUB3 accessibility compliance, and multi-channel digital typesetting for global academic publishers.
                         </p>
                         <div class="pt-2">
                             <a href="xml-stm-publishing.html"
-                               class="btn-brand-gradient inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-semibold text-base sm:text-lg">
+                               class="btn-brand-gradient inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-white font-semibold text-sm sm:text-base">
                                 <span>View Dedicated Solution Page</span>
-                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
@@ -732,18 +732,18 @@
                             <img src="img/cleanroom-workstations.jpg" alt="Commercial Lease Abstraction" class="w-full h-[320px] sm:h-[420px] object-cover">
                         </div>
                     </div>
-                    <div class="lg:col-span-6 space-y-6">
-                        <h3 class="text-3xl sm:text-[40px] font-bold text-[#444243] leading-tight">
+                    <div class="lg:col-span-6 space-y-5">
+                        <h3 class="text-2xl sm:text-[32px] font-bold text-[#444243] leading-tight">
                             Commercial Lease Abstraction
                         </h3>
-                        <p class="text-base sm:text-xl text-[#444243] leading-relaxed">
+                        <p class="text-base sm:text-[17px] text-[#444243] leading-relaxed">
                             CRE lease abstraction, CAM reconciliation, critical date extraction, and multi-language legal document intelligence with 99.7% dual-pass audited accuracy.
                         </p>
                         <div class="pt-2">
                             <a href="lease-abstraction.html"
-                               class="btn-brand-gradient inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-semibold text-base sm:text-lg">
+                               class="btn-brand-gradient inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-white font-semibold text-sm sm:text-base">
                                 <span>View Dedicated Solution Page</span>
-                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
