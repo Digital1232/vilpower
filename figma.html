@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VilPower — Empowering Global Businesses Through People and Technology</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2457d6; --blue-2:#0a66db; --green:#029146; --green-soft:#f0f9f4;
+  --ink:#0f1738; --ink-2:#272727; --text:#526079; --muted:#667591;
+  --sky:#cfe9fb; --pale:#eff6ff; --line:#e8edf5; --card-bd:#d3eaea;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --container:1240px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;font-size:16px;line-height:1.7;color:var(--text);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--ink);line-height:1.2}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
+
+/* Type scale (web standard) */
+.h1{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:#3F3F3F}
+@media(min-width:640px){.h1{font-size:48px}}@media(min-width:1024px){.h1{font-size:56px}}
+.h2{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:#3F3F3F}
+@media(min-width:640px){.h2{font-size:36px}}@media(min-width:1024px){.h2{font-size:42px}}
+.display{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:#3F3F3F}
+@media(min-width:640px){.display{font-size:48px}}@media(min-width:1024px){.display{font-size:56px}}
+.lead{font-size:16px;font-weight:500;line-height:1.65;color:#444243}
+@media(min-width:640px){.lead{font-size:18px}}
+.body-lg{font-size:17px;line-height:1.7;color:var(--text);font-weight:500}
+.green{color:var(--green)} .blue{color:var(--blue-2)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 32px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s}
+.btn svg{width:15px;height:15px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(26,64,166,.18)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(26,64,166,.28);background:#1d4bc0}
+.btn-outline{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.btn-outline:hover{transform:translateY(-2px);background:#e2f4ea}
+.pill{display:inline-block;background:var(--green);color:#f8fcfe;font-weight:600;font-size:13px;letter-spacing:.06em;padding:5px 16px;border-radius:999px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.header.scrolled{box-shadow:0 6px 24px rgba(15,23,56,.06)}
+.nav > .btn{height:46px;padding:0 22px;font-size:14px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px}
+.logo img{height:40px;width:auto}
+.menu{display:flex;gap:28px;font-weight:600;font-size:14px;color:#000}
+.menu a{position:relative;padding:6px 0;display:inline-flex;align-items:center;gap:6px}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--blue);transition:width .35s var(--ease)}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.active{color:var(--blue)}
+.menu .caret{width:9px;height:9px}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--ink);margin:6px 8px;border-radius:2px}
+
+/* Hero */
+.hero{position:relative;padding:64px 0 88px;overflow:hidden;background:radial-gradient(60% 70% at 80% 40%,#eef6fe 0%,#fff 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;min-height:620px}
+.hero-copy{max-width:600px}
+.hero-copy .lead{margin:24px 0 32px;max-width:540px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.metrics{display:flex;gap:40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line);max-width:520px}
+.metrics strong{display:block;font-family:'Poppins';font-weight:700;font-size:28px;color:var(--blue-2);line-height:1.2}
+.metrics span{font-weight:500;font-size:14px;color:var(--muted)}
+
+.hero-visual{position:relative;width:100%;aspect-ratio:1/1;max-width:580px;justify-self:center}
+.globe{position:absolute;inset:0;animation:spin 120s linear infinite}
+.globe img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.globe .overlay{mix-blend-mode:overlay}
+.globe .lines{mix-blend-mode:hard-light;opacity:.9}
+.glow{position:absolute;inset:30% 0 -10% 5%;background:rgba(255,255,255,.85);filter:blur(70px);border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.card{position:absolute;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border:1px solid var(--card-bd);border-radius:12px;box-shadow:8px 10px 18px rgba(0,0,0,.09);padding:16px 18px;color:#000}
+.card .lbl{font-size:13px;color:#504c4c;font-weight:500;line-height:1.5}
+.card .val{font-family:'Poppins';font-weight:700;font-size:20px;white-space:nowrap;line-height:1.2}
+.card-row{display:flex;align-items:center;gap:14px}
+.card-row img{width:40px;height:40px;flex:none}
+.c-projects{top:2%;left:8%}
+.c-ops{top:10%;right:-2%;width:300px}
+.c-ops h4{font-family:'Montserrat';font-size:15px;font-weight:700;margin-bottom:10px}
+.c-ops .ops{display:flex;align-items:center;gap:18px}
+.donut{position:relative;width:96px;height:96px;flex:none}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:12}
+.donut .track{stroke:#e6eefc}
+.donut .bar{stroke:url(#dg);stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.8s var(--ease) .9s}
+.is-loaded .donut .bar{stroke-dashoffset:5.7}
+.donut b{position:absolute;inset:0;display:grid;place-items:center;font-family:'Poppins';font-size:20px}
+.ops ul{list-style:none;display:grid;gap:8px;font-size:14px;font-weight:500}
+.ops li{display:flex;gap:8px;align-items:center}
+.ops li img{width:16px}
+.c-teams{top:30%;left:0;width:240px;text-align:center}
+.c-teams > img{width:36px;margin:0 auto 6px}
+.c-teams h4{font-family:'Montserrat';font-size:15px;font-weight:700;margin-bottom:6px}
+.split{display:flex;justify-content:space-around;align-items:center}
+.split > div+div{border-left:1px solid #cbd5e1;padding-left:14px}
+.split .val{font-size:15px}
+.c-pages{top:62%;left:0}
+.c-people{top:54%;right:-2%;width:320px;padding:12px}
+.c-people .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c-people h4{font-family:'Montserrat';font-size:16px;font-weight:700;line-height:1.25;padding-left:4px}
+.c-people .top img{width:52%;border:1px solid var(--sky);border-radius:6px}
+.c-people .split{background:var(--pale);border-radius:10px;padding:14px 4px;margin-top:10px;text-align:center}
+.c-global{top:84%;left:6%}
+
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--blue);opacity:.5;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px);opacity:.15}}
+
+/* Floating cards idle */
+.bob{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px}}
+
+/* Section: growing */
+.grow{position:relative;padding:110px 0;background:linear-gradient(0deg,var(--sky),rgba(255,255,255,.76))}
+.grow-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.grow h2{margin:18px 0 22px}
+.hl{position:relative;display:inline-block;color:#fff;z-index:0;padding:0 8px}
+.hl::before{content:"";position:absolute;inset:6% 0;background:var(--blue);border-radius:8px;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .45s}
+.in .hl::before,.hl.in::before{transform:scaleX(1)}
+.checks{list-style:none;display:grid;gap:14px;margin-bottom:34px}
+.checks li{display:flex;gap:12px;align-items:center;font-weight:500;font-size:17px;color:#444243}
+.checks img{width:18px;flex:none}
+
+/* Section: solutions */
+.solutions{position:relative;padding:110px 0 0;text-align:center;background:linear-gradient(180deg,var(--sky),rgba(255,255,255,.76))}
+.solutions .body-lg{max-width:720px;margin:22px auto 32px}
+.team-img{max-width:1200px;margin:40px auto 0;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--pale);border-radius:999px;padding:34px 48px;margin:-6px auto 0;max-width:1240px;position:relative;z-index:2}
+.stat{display:flex;gap:18px;align-items:center;justify-content:center;text-align:left}
+.stat+.stat{border-left:1px solid #c9d6ea}
+.stat img{width:48px}
+.stat strong{display:block;font-family:'Poppins';font-weight:700;font-size:44px;color:#152656;line-height:1.1}
+.stat span{font-weight:500;color:#444243;font-size:15px}
+.grow-2{background:linear-gradient(180deg,rgba(255,255,255,.76),var(--sky) 140%);padding:110px 0}
+
+/* Services CTA */
+.services{padding:120px 0;text-align:center}
+.services h2{max-width:860px;margin:18px auto 18px}
+.services .lead{max-width:720px;margin:0 auto 32px}
+
+.footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-size:.875rem;color:var(--muted)}
+
+/* ===== Load & reveal animations ===== */
+.load{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.is-loaded .load{opacity:1;transform:none}
+.load-scale{opacity:0;transform:scale(.92);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease);transition-delay:var(--d,0s)}
+.is-loaded .load-scale{opacity:1;transform:none}
+.pop{opacity:0;scale:.85;transition:opacity .8s var(--ease),scale .8s var(--ease);transition-delay:var(--d,0s)}
+.is-loaded .pop{opacity:1;scale:1}
+.header .load{transform:translateY(-14px)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.reveal.left{transform:translateX(-40px)} .reveal.right{transform:translateX(40px)}
+.reveal.zoom{transform:scale(.94)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .load,.load-scale,.pop,.reveal{opacity:1;transform:none;scale:1}
+}
+
+/* Responsive */
+@media (max-width:1180px){
+  .menu{gap:20px}
+  .nav > .btn{display:none}
+}
+@media (max-width:1024px){
+  .hero{padding:48px 0 72px}
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:56px}
+  .hero-copy{max-width:680px;margin:0 auto;text-align:center}
+  .hero-copy .lead,.metrics{margin-left:auto;margin-right:auto}
+  .hero-ctas,.metrics{justify-content:center}
+  .hero-visual{max-width:560px}
+}
+@media (max-width:860px){
+  .menu{display:none;position:absolute;top:80px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;gap:14px;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .grow-grid{grid-template-columns:1fr;gap:40px}
+  .grow-2 .grow-grid > :first-child{order:2}
+  .stats{grid-template-columns:1fr;border-radius:28px;gap:22px;padding:28px}
+  .stat+.stat{border-left:0;border-top:1px solid #c9d6ea;padding-top:22px}
+}
+/* Mobile hero: cards become a tidy grid over a faint globe */
+@media (max-width:640px){
+  .metrics{gap:20px;justify-content:space-between}
+  .metrics strong{font-size:24px}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .hero-visual{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:100%}
+  .hero-visual > .load-scale{opacity:.35!important;inset:-10% -20%}
+  .glow,.particle{display:none}
+  .card{position:relative;inset:auto;width:auto!important}
+  .c-ops,.c-teams,.c-people{grid-column:1/-1}
+  .card .val{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="#" class="logo load" style="--d:.05s"><img src="assets/figma-home4/logo.png" alt="VilPower"></a>
+    <nav class="menu load" id="menu" style="--d:.15s">
+      <a href="#" class="active">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="#services">Services <svg class="caret" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+      <a href="industries.html">Industries We Serve <svg class="caret" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></a>
+      <a href="#">Careers</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <a href="contact.html" class="btn btn-primary load" style="--d:.25s">Claim 50-Record Pilot <svg viewBox="0 0 14 14"><path d="M1 7h11M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 class="h1 load" style="--d:.3s">Empowering Global Businesses Through <span class="green">People</span> and <span class="blue">Technology</span></h1>
+      <p class="lead load" style="--d:.45s">Secure, scalable BPO, ePublishing and AI-enabled business processes delivered from rural India.</p>
+      <div class="hero-ctas load" style="--d:.6s">
+        <a href="contact.html" class="btn btn-primary">Request a Proposal <svg viewBox="0 0 14 14"><path d="M1 7h11M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#services" class="btn btn-outline">Explore Our Services <svg viewBox="0 0 14 14"><path d="M1 7h11M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="metrics load" style="--d:.75s">
+        <div><strong data-count="16" data-suffix="+">0</strong><span>Years of Experience</span></div>
+        <div><strong data-count="10">0</strong><span>Countries Served</span></div>
+        <div><strong data-count="99" data-suffix="%">0</strong><span>Quality Accuracy</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="load-scale" style="--d:.2s;position:absolute;inset:0">
+        <div class="globe">
+          <img src="assets/figma-home4/globe.svg" alt="">
+          <img class="overlay" src="assets/figma-home4/globe-a.svg" alt="">
+          <img class="overlay" src="assets/figma-home4/globe-b.svg" alt="">
+          <img class="lines" src="assets/figma-home4/globe-lines.svg" alt="">
+        </div>
+      </div>
+      <div class="glow"></div>
+      <i class="particle" style="top:10%;left:30%"></i>
+      <i class="particle" style="top:22%;left:48%;animation-delay:1s"></i>
+      <i class="particle" style="top:40%;left:62%;animation-delay:2s"></i>
+      <i class="particle" style="top:55%;left:76%;animation-delay:3s"></i>
+      <i class="particle" style="top:70%;left:88%;animation-delay:4s"></i>
+
+      <div class="card c-projects pop" style="--d:.7s"><div class="card-row"><img src="assets/figma-home4/projects-icon.svg" alt=""><div><div class="lbl">Projects Delivered</div><div class="val" data-count="56000" data-suffix="+">0</div></div></div></div>
+
+      <div class="card c-ops pop" style="--d:.85s"><div class="bob" style="animation-delay:.5s">
+        <h4>Operational Excellence</h4>
+        <div class="ops">
+          <div class="donut"><svg viewBox="0 0 110 110"><defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#2457d6"/><stop offset="1" stop-color="#0a9bdb"/></linearGradient></defs><circle class="track" cx="55" cy="55" r="45"/><circle class="bar" cx="55" cy="55" r="45"/></svg><b data-count="98" data-suffix="%">0</b></div>
+          <ul><li><img src="assets/figma-home4/check.svg" alt="">Quality</li><li><img src="assets/figma-home4/check.svg" alt="">Accuracy</li><li><img src="assets/figma-home4/check.svg" alt="">On-time Delivery</li></ul>
+        </div>
+      </div></div>
+
+      <div class="card c-teams pop" style="--d:1s"><div class="bob" style="animation-delay:1.2s">
+        <img src="assets/figma-home4/teams-icon.svg" alt="">
+        <h4>Dedicated Teams</h4>
+        <div class="split"><div><div class="lbl">People</div><div class="val">2,000+</div></div><div><div class="lbl">Locations</div><div class="val">Rural India</div></div></div>
+      </div></div>
+
+      <div class="card c-pages pop" style="--d:1.15s"><div class="card-row bob" style="animation-delay:2s"><img src="assets/figma-home4/pages-icon.svg" alt=""><div><div class="lbl">Pages Processed</div><div class="val">10M+</div></div></div></div>
+
+      <div class="card c-people pop" style="--d:1.3s">
+        <div class="top"><h4>Our People<br>Your Advantage</h4><img src="assets/figma-home4/people.png" alt="VilPower team illustration"></div>
+        <div class="split"><div><div class="lbl">Skills</div><div class="val">Talent</div></div><div><div class="lbl">Long-Term</div><div class="val">Partnership</div></div><div><div class="lbl">Scalable</div><div class="val">Teams</div></div></div>
+      </div>
+
+      <div class="card c-global pop" style="--d:1.45s"><div class="card-row bob" style="animation-delay:3s"><img src="assets/figma-home4/global-icon.svg" alt=""><div><div class="lbl">Global Presence</div><div class="val">10 Countries</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY VILPOWER -->
+<section class="grow">
+  <div class="container grow-grid">
+    <img class="reveal left" src="assets/figma-home4/thinking-man.png" alt="Professional working with AI and publishing workflows">
+    <div>
+      <span class="pill reveal">WHY VILPOWER</span>
+      <h2 class="h2 reveal" style="--d:.1s">Your business is growing. Your operations need to <span class="hl">keep up</span></h2>
+      <ul class="checks">
+        <li class="reveal" style="--d:.2s"><img src="assets/figma-home4/check2.svg" alt="">Increasing operational workloads</li>
+        <li class="reveal" style="--d:.28s"><img src="assets/figma-home4/check2.svg" alt="">Complex data and publishing processes</li>
+        <li class="reveal" style="--d:.36s"><img src="assets/figma-home4/check2.svg" alt="">Maintaining consistent quality</li>
+        <li class="reveal" style="--d:.44s"><img src="assets/figma-home4/check2.svg" alt="">Scaling without increasing overheads</li>
+        <li class="reveal" style="--d:.52s"><img src="assets/figma-home4/check2.svg" alt="">Adapting to AI-driven workflows</li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary reveal" style="--d:.6s">Request a Proposal <svg viewBox="0 0 14 14"><path d="M1 7h11M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions">
+  <div class="container">
+    <h2 class="display reveal">BPO, ePublishing and<br>AI-Enabled Solutions</h2>
+    <p class="body-lg reveal" style="--d:.1s">Secure, scalable BPO, ePublishing and AI-enabled solutions powered by trained talent, structured processes and rigorous quality standards — delivered from Rural India to the world.</p>
+    <a href="contact.html" class="btn btn-primary reveal" style="--d:.2s;height:58px;padding:0 34px">REQUEST PRICING AND AVAILABILITY</a>
+    <img class="team-img reveal zoom" style="--d:.15s" src="assets/figma-home4/team.png" alt="United VilPower team celebrating success">
+    <div class="stats reveal" style="--d:.1s">
+      <div class="stat"><img src="assets/figma-home4/stat-icon.svg" alt=""><div><strong data-count="16" data-suffix="+">0</strong><span>Years of Experience</span></div></div>
+      <div class="stat"><img src="assets/figma-home4/stat-icon.svg" alt=""><div><strong data-count="2000" data-suffix="+">0</strong><span>Skilled Professionals</span></div></div>
+      <div class="stat"><img src="assets/figma-home4/stat-icon.svg" alt=""><div><strong data-count="10">0</strong><span>Countries Served</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="grow-2">
+  <div class="container grow-grid">
+    <div>
+      <h2 class="h2 reveal">Your business is growing.<br>Your operations need to keep up</h2>
+      <ul class="checks" style="margin-top:24px">
+        <li class="reveal" style="--d:.1s"><img src="assets/figma-home4/check2.svg" alt="">Increasing operational workloads</li>
+        <li class="reveal" style="--d:.18s"><img src="assets/figma-home4/check2.svg" alt="">Complex data and publishing processes</li>
+        <li class="reveal" style="--d:.26s"><img src="assets/figma-home4/check2.svg" alt="">Maintaining consistent quality</li>
+        <li class="reveal" style="--d:.34s"><img src="assets/figma-home4/check2.svg" alt="">Scaling without increasing overheads</li>
+        <li class="reveal" style="--d:.42s"><img src="assets/figma-home4/check2.svg" alt="">Adapting to AI-driven workflows</li>
+      </ul>
+    </div>
+    <img class="reveal right" src="assets/figma-home4/workspace.png" alt="Thoughtful learning and AI workspace">
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <span class="pill reveal">SERVICES</span>
+    <h2 class="h2 reveal" style="--d:.1s">Specialized Enterprise Offerings &amp; Mission <span class="hl">Critical Data Pods</span></h2>
+    <p class="lead reveal" style="--d:.2s">Secure, scalable BPO, ePublishing and AI-enabled business processes delivered from rural India.</p>
+    <a href="contact.html" class="btn btn-primary reveal" style="--d:.3s">Request a Proposal <svg viewBox="0 0 14 14"><path d="M1 7h11M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="container">© 2026 VilPower. All rights reserved.</div></footer>
+
+<script>
+(function(){
+  const fmt = n => n.toLocaleString('en-US');
+  function count(el){
+    if(el.dataset.done) return; el.dataset.done=1;
+    const end=+el.dataset.count, suf=el.dataset.suffix||'', dur=1600, t0=performance.now();
+    (function tick(t){const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(end*e))+suf;if(p<1)requestAnimationFrame(tick)})(t0);
+  }
+  // Load sequence
+  window.addEventListener('load',()=>{
+    requestAnimationFrame(()=>document.body.classList.add('is-loaded'));
+    setTimeout(()=>document.querySelectorAll('.hero [data-count]').forEach(count),800);
+  });
+  // Scroll reveals
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(count);
+    e.target.querySelectorAll('.hl').forEach(h=>h.classList.add('in'));
+    io.unobserve(e.target);
+  }),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // Header shadow + mobile menu
+  const h=document.getElementById('header');
+  addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});
+  document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+})();
+</script>
+</body>
+</html>
