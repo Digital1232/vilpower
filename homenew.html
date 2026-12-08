@@ -16,7 +16,9 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased}
-body{font-family:'Manrope',sans-serif;font-size:16px;line-height:1.7;color:var(--text);background:var(--bg);overflow-x:hidden}
+body{font-family:'Manrope',sans-serif;font-size:16px;line-height:1.7;color:var(--text);background:var(--bg)}
+html,body{overflow-x:clip}
+@media (max-width:640px){.orb-wrap{width:84%;margin-inline:auto}}
 body.loading{overflow:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -42,6 +44,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;color:var(--ink);font-weig
 .cursor span{font-size:12px;font-weight:700;color:#fff;opacity:0;transition:opacity .2s;letter-spacing:.04em}
 .cursor.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--blue);mix-blend-mode:normal}
 .cursor.big span{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor{display:none!important}}
 @media (hover:none){.cursor{display:none}}
 
 /* ---------- Header ---------- */
@@ -132,7 +135,8 @@ section{position:relative}
 .services{padding:140px 0;background:var(--paper)}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
 .acc{border-top:1px solid var(--line)}
-.acc-item{border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.acc-item{border-bottom:1px solid var(--line);position:relative}
+.acc-head{cursor:pointer}
 .acc-head{display:grid;grid-template-columns:80px 1fr auto;align-items:center;padding:34px 0;gap:20px}
 .acc-head em{font-style:normal;font-size:14px;color:var(--muted);font-weight:600}
 .acc-head h3{font-size:clamp(28px,3.6vw,52px);font-weight:600;transition:transform .5s var(--ease),color .3s}
@@ -147,9 +151,10 @@ section{position:relative}
 .acc-inner p{font-size:17px;max-width:520px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
 .tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink)}
-.hover-img{position:fixed;top:0;left:0;width:320px;height:220px;border-radius:16px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;transform:translate(-50%,-50%) scale(.7) rotate(-6deg);transition:opacity .35s var(--ease),transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(20,22,31,.35)}
-.hover-img.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.hover-img{position:fixed;top:0;left:0;width:280px;height:190px;border-radius:18px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;background:linear-gradient(160deg,#eaf1ff,#e6f6ee);border:1px solid #fff;transform:scale(.7) rotate(-6deg);transform-origin:left center;transition:opacity .35s var(--ease),transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(20,22,31,.35)}
+.hover-img.show{opacity:1;transform:scale(1) rotate(-2deg)}
 .hover-img img{width:100%;height:100%;object-fit:cover;transition:filter .4s}
+@media (max-width:1024px),(hover:none){.hover-img{display:none!important}}
 
 /* ---------- Process (pinned horizontal) ---------- */
 .process{height:300vh;background:var(--bg)}
@@ -170,7 +175,7 @@ section{position:relative}
 .card-w .meta{display:flex;gap:28px;font-size:14px}
 .card-w .meta b{display:block;font-family:'Bricolage Grotesque';font-size:32px;color:var(--ink)}
 .card-w .pic{background:linear-gradient(160deg,#eaf1ff,#e6f6ee);display:grid;place-items:center;overflow:hidden}
-.card-w .pic img{width:92%;transition:transform 1.2s var(--ease)}
+.card-w .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .card-w:hover .pic img{transform:scale(1.05)}
 
 /* ---------- Clients ---------- */
@@ -189,7 +194,7 @@ section{position:relative}
 .deck{position:relative;height:440px;margin-top:64px}
 .tcard{position:absolute;left:50%;top:0;width:280px;height:400px;margin-left:-140px;border-radius:24px;overflow:hidden;background:var(--bg);border:1px solid var(--line);transition:transform 1.1s var(--ease);transform:translateY(80px) rotate(0);box-shadow:0 30px 60px -30px rgba(20,22,31,.3)}
 .tcard .ph{height:72%;display:grid;place-items:end center;overflow:hidden}
-.tcard .ph img{width:120%;max-width:none}
+.tcard .ph img{width:100%;height:100%;object-fit:cover;object-position:center}
 .tcard .tx{padding:18px 22px}
 .tcard h4{font-family:'Bricolage Grotesque';font-size:22px;color:var(--ink)}
 .tcard small{font-size:13px;color:var(--muted)}
@@ -273,7 +278,7 @@ main{position:relative;z-index:2;background:var(--bg);box-shadow:0 40px 80px -40
   <div class="bar"><i id="pbar"></i></div>
 </div>
 <div class="cursor" id="cursor"><span>View</span></div>
-<div class="hover-img" id="himg"><img src="assets/figma-home4/workspace.png" alt=""></div>
+<div class="hover-img" id="himg"><img src="img/mobility-pod.jpg" alt="AI Data Annotation Pod"></div>
 
 <header class="header" id="header">
   <div class="wrap nav">
@@ -360,10 +365,10 @@ main{position:relative;z-index:2;background:var(--bg);box-shadow:0 40px 80px -40
       <p class="lead rv">Mission-critical data pods and specialised enterprise offerings, each run with structured processes and dual-pass quality review.</p>
     </div>
     <div class="acc">
-      <div class="acc-item open rv" data-img="assets/figma-home4/workspace.png"><div class="acc-head"><em>01</em><h3>AI Data Annotation</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Image, text and document labelling with AI pre-labelling and human verification for production-grade training data.</p><div class="tags"><span>Computer Vision</span><span>NLP</span><span>RLHF</span><span>QA Audits</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="assets/figma-home4/thinking-man.png"><div class="acc-head"><em>02</em><h3>ePublishing &amp; XML</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>STM and educational content conversion, XML tagging, accessibility remediation and end-to-end production for publishers.</p><div class="tags"><span>XML / JATS</span><span>EPUB3</span><span>Accessibility</span><span>Typesetting</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="assets/figma-home4/team.png"><div class="acc-head"><em>03</em><h3>Lease Abstraction</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Accurate abstraction of commercial leases into structured data your portfolio and finance teams can act on.</p><div class="tags"><span>CRE</span><span>Critical Dates</span><span>Financial Terms</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="assets/figma-home4/people.png"><div class="acc-head"><em>04</em><h3>Legal Data Intelligence</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Contract review support, clause extraction and legal document processing with secure, audited workflows.</p><div class="tags"><span>Contracts</span><span>Extraction</span><span>Compliance</span></div></div></div></div></div>
+      <div class="acc-item open rv" data-img="img/mobility-pod.jpg"><div class="acc-head"><em>01</em><h3>AI Data Annotation</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Image, text and document labelling with AI pre-labelling and human verification for production-grade training data.</p><div class="tags"><span>Computer Vision</span><span>NLP</span><span>RLHF</span><span>QA Audits</span></div></div></div></div></div>
+      <div class="acc-item rv" data-img="img/xml-publishing-desk.jpg"><div class="acc-head"><em>02</em><h3>ePublishing &amp; XML</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>STM and educational content conversion, XML tagging, accessibility remediation and end-to-end production for publishers.</p><div class="tags"><span>XML / JATS</span><span>EPUB3</span><span>Accessibility</span><span>Typesetting</span></div></div></div></div></div>
+      <div class="acc-item rv" data-img="img/cleanroom-workstations.jpg"><div class="acc-head"><em>03</em><h3>Lease Abstraction</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Accurate abstraction of commercial leases into structured data your portfolio and finance teams can act on.</p><div class="tags"><span>CRE</span><span>Critical Dates</span><span>Financial Terms</span></div></div></div></div></div>
+      <div class="acc-item rv" data-img="img/legal-intelligence.jpg"><div class="acc-head"><em>04</em><h3>Legal Data Intelligence</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Contract review support, clause extraction and legal document processing with secure, audited workflows.</p><div class="tags"><span>Contracts</span><span>Extraction</span><span>Compliance</span></div></div></div></div></div>
     </div>
   </div>
 </section>
@@ -388,9 +393,9 @@ main{position:relative;z-index:2;background:var(--bg);box-shadow:0 40px 80px -40
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow rv">Selected outcomes</span><h2 class="h2 rv" style="margin-top:18px">Work that <span class="serif grad">moves</span> the needle</h2></div></div>
     <div class="stack">
-      <article class="card-w"><div class="info"><div><span class="eyebrow">Global Publisher</span><h3 style="margin-top:16px">10M+ pages converted to accessible XML</h3></div><div class="meta"><div><b>40%</b>Faster turnaround</div><div><b>99.7%</b>Accuracy</div></div></div><div class="pic"><img src="assets/figma-home4/thinking-man.png" alt=""></div></article>
-      <article class="card-w"><div class="info"><div><span class="eyebrow">AI Company</span><h3 style="margin-top:16px">Training data pods for computer vision</h3></div><div class="meta"><div><b>2M</b>Images labelled</div><div><b>3×</b>Throughput</div></div></div><div class="pic"><img src="assets/figma-home4/workspace.png" alt=""></div></article>
-      <article class="card-w"><div class="info"><div><span class="eyebrow">CRE Portfolio</span><h3 style="margin-top:16px">Lease abstraction across 10 countries</h3></div><div class="meta"><div><b>8k</b>Leases</div><div><b>60%</b>Cost saved</div></div></div><div class="pic"><img src="assets/figma-home4/team.png" alt=""></div></article>
+      <article class="card-w"><div class="info"><div><span class="eyebrow">Global Publisher</span><h3 style="margin-top:16px">10M+ pages converted to accessible XML</h3></div><div class="meta"><div><b>40%</b>Faster turnaround</div><div><b>99.7%</b>Accuracy</div></div></div><div class="pic"><img src="img/xml-publishing-desk.jpg" alt="Scholarly JATS XML conversion and ePublishing workstation"></div></article>
+      <article class="card-w"><div class="info"><div><span class="eyebrow">AI Company</span><h3 style="margin-top:16px">Training data pods for computer vision</h3></div><div class="meta"><div><b>2M</b>Images labelled</div><div><b>3×</b>Throughput</div></div></div><div class="pic"><img src="img/hero/autonomous-street-clean.jpg" alt="Street scene training data for computer vision models"></div></article>
+      <article class="card-w"><div class="info"><div><span class="eyebrow">CRE Portfolio</span><h3 style="margin-top:16px">Lease abstraction across 10 countries</h3></div><div class="meta"><div><b>8k</b>Leases</div><div><b>60%</b>Cost saved</div></div></div><div class="pic"><img src="img/cleanroom-workstations.jpg" alt="ISO-certified cleanroom workstations for commercial lease abstraction"></div></article>
     </div>
   </div>
 </section>
@@ -419,11 +424,11 @@ main{position:relative;z-index:2;background:var(--bg);box-shadow:0 40px 80px -40
     <span class="eyebrow rv">Our people</span>
     <h2 class="h2 rv" style="margin-top:18px">Your <span class="serif grad">advantage</span></h2>
     <div class="deck" id="deck">
-      <div class="tcard" style="--i:-2"><div class="ph"><img src="assets/figma-home4/people.png" alt=""></div><div class="tx"><h4>Skilled Talent</h4><small>Trained in-house specialists</small></div></div>
-      <div class="tcard" style="--i:-1"><div class="ph"><img src="assets/figma-home4/team.png" alt=""></div><div class="tx"><h4>Dedicated Pods</h4><small>Teams that know your work</small></div></div>
-      <div class="tcard" style="--i:0"><div class="ph"><img src="assets/figma-home4/thinking-man.png" alt=""></div><div class="tx"><h4>AI-Enabled</h4><small>Human + machine workflows</small></div></div>
-      <div class="tcard" style="--i:1"><div class="ph"><img src="assets/figma-home4/workspace.png" alt=""></div><div class="tx"><h4>Quality First</h4><small>Dual-pass review</small></div></div>
-      <div class="tcard" style="--i:2"><div class="ph"><img src="assets/figma-home4/people.png" alt=""></div><div class="tx"><h4>Long-Term</h4><small>Partnerships that last</small></div></div>
+      <div class="tcard" style="--i:-2"><div class="ph"><img src="img/rural-academy.jpg" alt="Trained specialists at the VilPower rural academy"></div><div class="tx"><h4>Skilled Talent</h4><small>Trained in-house specialists</small></div></div>
+      <div class="tcard" style="--i:-1"><div class="ph"><img src="img/mobility-pod.jpg" alt="Dedicated annotation pod collaborating at dual-monitor desks"></div><div class="tx"><h4>Dedicated Pods</h4><small>Teams that know your work</small></div></div>
+      <div class="tcard" style="--i:0"><div class="ph"><img src="img/banner-dark-tech.jpg" alt="Specialist using AI-assisted analytics and workflows"></div><div class="tx"><h4>AI-Enabled</h4><small>Human + machine workflows</small></div></div>
+      <div class="tcard" style="--i:1"><div class="ph"><img src="img/legal-intelligence.jpg" alt="Specialist performing dual-pass quality review"></div><div class="tx"><h4>Quality First</h4><small>Dual-pass review</small></div></div>
+      <div class="tcard" style="--i:2"><div class="ph"><img src="img/graduation-ceremony.jpg" alt="VilPower Impact Incubation graduation ceremony"></div><div class="tx"><h4>Long-Term</h4><small>Partnerships that last</small></div></div>
     </div>
   </div>
 </section>
@@ -433,9 +438,9 @@ main{position:relative;z-index:2;background:var(--bg);box-shadow:0 40px 80px -40
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow rv">Insights</span><h2 class="h2 rv" style="margin-top:18px">From the <span class="serif grad">journal</span></h2></div><a href="#" class="btn ghost magnetic rv">All articles <span class="ic">↗</span></a></div>
     <div class="posts">
-      <a href="#" class="post"><div class="im"><img src="assets/figma-home4/team.png" alt=""><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>Impact · 6 min read</small><h3>How rural talent is powering global AI pipelines</h3></a>
-      <a href="#" class="post"><div class="im"><img src="assets/figma-home4/workspace.png" alt=""><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>AI · 4 min read</small><h3>Human-in-the-loop: why QA still matters</h3></a>
-      <a href="#" class="post"><div class="im"><img src="assets/figma-home4/thinking-man.png" alt=""><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>Publishing · 5 min read</small><h3>Accessible ePublishing in 2027</h3></a>
+      <a href="#" class="post"><div class="im"><img src="img/rural-academy.jpg" alt="Rural India talent training for global AI pipelines"><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>Impact · 6 min read</small><h3>How rural talent is powering global AI pipelines</h3></a>
+      <a href="#" class="post"><div class="im"><img src="img/server-vault.jpg" alt="Secure ISO 27001 operations vault and QA infrastructure"><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>AI · 4 min read</small><h3>Human-in-the-loop: why QA still matters</h3></a>
+      <a href="#" class="post"><div class="im"><img src="img/modern-specialist.jpg" alt="Digital ePublishing and accessibility specialist"><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>Publishing · 5 min read</small><h3>Accessible ePublishing in 2027</h3></a>
     </div>
   </div>
 </section>
@@ -501,10 +506,14 @@ orbW.addEventListener('mousemove',e=>{const r=orbW.getBoundingClientRect(),px=(e
 orbW.addEventListener('mouseleave',()=>orbT.style.transform='');
 /* Accordion + hover image */
 const himg=$('#himg'),hi=himg.querySelector('img');
-$$('.acc-item').forEach(it=>{it.addEventListener('click',()=>{const o=it.classList.contains('open');$$('.acc-item').forEach(a=>a.classList.remove('open'));if(!o)it.classList.add('open')});
-  it.addEventListener('mouseenter',()=>{hi.src=it.dataset.img;himg.classList.add('show')});it.addEventListener('mouseleave',()=>himg.classList.remove('show'));
-  it.addEventListener('mousemove',e=>{himg.style.left=e.clientX+'px';himg.style.top=e.clientY+'px'})});
-
+$$('.acc-item').forEach(it=>{const head=it.querySelector('.acc-head');
+  head.addEventListener('click',()=>{const o=it.classList.contains('open');$$('.acc-item').forEach(x=>x.classList.remove('open'));if(!o)it.classList.add('open')});
+  head.addEventListener('mouseenter',()=>{if(innerWidth<1025)return;hi.src=it.dataset.img;const t=head.querySelector('h3'),rg=document.createRange();rg.selectNodeContents(t);minX=rg.getBoundingClientRect().right+56;himg.classList.add('show')});
+  head.addEventListener('mouseleave',()=>himg.classList.remove('show'));
+  head.addEventListener('mousemove',e=>{hx=e.clientX;hy=e.clientY})});
+let hx=0,hy=0,ix=0,iy=0,minX=0;
+addEventListener('scroll',()=>himg.classList.remove('show'),{passive:true});
+(function follow(){ix+=(hx-ix)*.12;iy+=(hy-iy)*.12;const w=280,h=190,x=Math.max(20,Math.min(Math.max(ix+40,minX),innerWidth-w-20)),y=Math.min(Math.max(iy-h/2,90),innerHeight-h-20);himg.style.left=x+'px';himg.style.top=y+'px';requestAnimationFrame(follow)})();
 /* Logo tile glow */
 $$('.tile').forEach(t=>t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-r.left+'px');t.style.setProperty('--y',e.clientY-r.top+'px')}));
 
