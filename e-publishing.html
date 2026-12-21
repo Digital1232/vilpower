@@ -1,460 +1,367 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ePublishing &amp; XML — VilPower</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ePublishing Services: ePUB3, Typesetting &amp; Accessibility | VilPower</title>
+<meta name="description" content="eBook conversion to ePUB3 and Kindle, InDesign typesetting, interactive eBooks, WCAG accessibility, pre-press and archive digitisation for publishers worldwide.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VilPower">
+<meta property="og:title" content="VilPower ePublishing | Every Screen. Every Reader.">
+<meta property="og:description" content="ePUB3 and Kindle conversion, typesetting, accessibility and archive digitisation for publishers.">
+<meta property="og:url" content="https://vilpower-v2.vercel.app/e-publishing.html">
+<meta property="og:image" content="https://vilpower-v2.vercel.app/assets/cinematic/img/og-epub.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#faf8f5; --paper:#fff; --ink:#14161f; --text:#4a4f5c; --muted:#8a8f9c; --line:#e7e3dc;
-  --blue:#2457d6; --green:#029146; --ember:#ff6a3d; --grad:linear-gradient(110deg,#2457d6 0%,#0aa3c2 45%,#029146 100%);
-  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.76,0,.24,1);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-font-smoothing:antialiased}
-body{font-family:'Manrope',sans-serif;font-size:16px;line-height:1.7;color:var(--text);background:var(--bg)}
-html,body{overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;color:var(--ink);font-weight:700;letter-spacing:-.035em;line-height:1.05}
-.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
-.h2{font-size:clamp(36px,5vw,72px)}
-.lead{font-size:18px;max-width:540px}
-
-/* ---------- Cursor ---------- */
-.cursor{position:fixed;top:0;left:0;z-index:999;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s;display:grid;place-items:center;mix-blend-mode:multiply}
-.cursor span{font-size:12px;font-weight:700;color:#fff;opacity:0;transition:opacity .2s;letter-spacing:.04em}
-.cursor.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--blue);mix-blend-mode:normal}
-.cursor.big span{opacity:1}
-@media (hover:none),(pointer:coarse){.cursor{display:none!important}}
-
-/* ---------- Header ---------- */
-.header{position:fixed;top:0;left:0;right:0;z-index:100;transition:transform .5s var(--ease),background .3s,box-shadow .3s}
-.header.hide{transform:translateY(-100%)}
-.header.solid{background:rgba(250,248,245,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
-.nav img{height:38px;width:auto}
-.menu{display:flex;gap:32px;font-size:14px;font-weight:600;color:var(--ink)}
-.menu a{position:relative;overflow:hidden;display:inline-block;height:1.7em}
-.menu a span{display:block;transition:transform .45s var(--ease)}
-.menu a span::after{content:attr(data-t);display:block;color:var(--blue)}
-.menu a:hover span,.menu a.active span{transform:translateY(-50%)}
-.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 10px 0 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;position:relative;overflow:hidden;isolation:isolate}
-.btn::before{content:"";position:absolute;inset:0;background:var(--grad);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1;border-radius:inherit}
-.btn:hover::before{transform:none}
-.btn .ic{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .45s var(--ease)}
-.btn:hover .ic{transform:rotate(-45deg)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn.ghost .ic{background:var(--ink);color:#fff}
-.btn.ghost:hover{color:#fff;border-color:transparent}
-.nav .btn{height:46px;font-size:14px;padding-left:22px}
-.nav .btn .ic{width:30px;height:30px}
-.burger{display:none;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
-.mobile-nav{position:fixed;inset:0;z-index:99;background:rgba(250,248,245,.98);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;gap:20px;padding:100px 32px 48px;opacity:0;pointer-events:none;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.mobile-nav.open{opacity:1;pointer-events:auto;transform:none}
-.mobile-nav a.m-link{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,6vw,40px);font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.15}
-.mobile-nav .btn{margin-top:12px;align-self:flex-start}
-@media (min-width:1025px){.mobile-nav{display:none!important}}
-
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:92vh;padding:150px 0 72px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-#silk{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero h1{font-size:clamp(48px,8vw,124px);font-weight:800;letter-spacing:-.05em;line-height:.94}
-.hero h1 .serif{font-weight:400;letter-spacing:-.02em}
-.line{display:block;overflow:hidden;padding-bottom:.06em}
-.line > span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
-.ready .line > span{transform:none}
-.hero-bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:20px;align-items:end;margin-top:56px}
-.hero-bottom .lead{margin-bottom:24px}
-.stat-card{background:rgba(255,255,255,.68);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.92);border-radius:20px;padding:24px;box-shadow:0 20px 40px -24px rgba(20,22,31,.2)}
-.stat-card b{display:block;font-family:'Bricolage Grotesque';font-size:44px;font-weight:700;color:var(--ink);letter-spacing:-.04em;line-height:1}
-.stat-card small{font-size:14px;color:var(--text)}
-.fade{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
-.ready .fade,.fade.in{opacity:1;transform:none}
-
-/* ---------- Marquee ---------- */
-.marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--paper)}
-.track{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.track span{font-family:'Bricolage Grotesque';font-size:clamp(26px,3.2vw,44px);font-weight:600;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:56px}
-.track span::after{content:"✦";font-size:.6em;background:var(--grad);-webkit-background-clip:text;color:transparent}
-.track .serif{font-weight:400}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* ---------- Fidelity Feature ---------- */
-section{position:relative}
-.feature{padding:140px 0}
-.feat-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
-.feat-media{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line);box-shadow:0 36px 80px -36px rgba(20,22,31,.3)}
-.feat-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-.feat-media:hover img{transform:scale(1.04)}
-.feat-badge{position:absolute;left:24px;bottom:24px;padding:12px 18px;border-radius:16px;background:rgba(20,22,31,.82);backdrop-filter:blur(12px);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px}
-.feat-badge i{width:8px;height:8px;border-radius:50%;background:#029146;display:block}
-.pills{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
-.pill-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
-.pill-card b{display:block;font-family:'Bricolage Grotesque';font-size:17px;color:var(--ink);margin-bottom:4px}
-.pill-card small{font-size:13px;color:var(--text);line-height:1.5;display:block}
-
-/* ---------- Capabilities Accordion ---------- */
-.services{padding:140px 0;background:var(--paper)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
-.acc{border-top:1px solid var(--line)}
-.acc-item{border-bottom:1px solid var(--line);position:relative}
-.acc-head{cursor:pointer;display:grid;grid-template-columns:80px 1fr auto;align-items:center;padding:32px 0;gap:20px}
-.acc-head em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
-.acc-head h3{font-size:clamp(26px,3.2vw,44px);transition:transform .5s var(--ease),color .3s}
-.acc-item:hover h3{transform:translateX(14px)}
-.acc-item.open h3{color:var(--blue)}
-.plus{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,border-color .3s}
-.acc-item.open .plus{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:#fff}
-.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
-.acc-item.open .acc-body{grid-template-rows:1fr}
-.acc-body > div{overflow:hidden}
-.acc-inner{display:grid;grid-template-columns:80px 1fr 1fr;gap:20px;padding-bottom:36px}
-.acc-inner p{font-size:16px;max-width:520px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
-.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink)}
-.hover-img{position:fixed;top:0;left:0;width:280px;height:190px;border-radius:18px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;background:linear-gradient(160deg,#eaf1ff,#e6f6ee);border:1px solid #fff;transform:scale(.7) rotate(-6deg);transform-origin:left center;transition:opacity .35s var(--ease),transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(20,22,31,.35)}
-.hover-img.show{opacity:1;transform:scale(1) rotate(-2deg)}
-.hover-img img{width:100%;height:100%;object-fit:cover;transition:filter .4s}
-@media (max-width:1024px),(hover:none){.hover-img{display:none!important}}
-
-/* ---------- 4-Stage Pipeline (pinned horizontal) ---------- */
-.process{height:260vh;background:var(--bg)}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.hstrip{display:flex;gap:28px;padding-left:max(32px,calc((100vw - 1320px)/2 + 32px));will-change:transform}
-.step{flex:0 0 min(440px,80vw);height:420px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:38px;display:flex;flex-direction:column;justify-content:space-between}
-.step b{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:100px;line-height:.8;background:var(--grad);-webkit-background-clip:text;color:transparent}
-.step h3{font-size:32px;margin-bottom:10px}
-.step .badge{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:var(--green);letter-spacing:.04em}
-.progress{height:2px;background:var(--line);margin:48px max(32px,calc((100vw - 1320px)/2 + 32px)) 0}
-.progress i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
-
-/* ---------- Channels / Formats Wall ---------- */
-.clients{padding:120px 0}
-.logo-wall{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:56px}
-.tile{aspect-ratio:2/1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);perspective:800px;position:relative;overflow:hidden}
-.tile .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
-.tile:hover .in{transform:rotateX(180deg)}
-.tile .f,.tile .b{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;color:var(--ink);letter-spacing:-.02em;padding:12px;text-align:center}
-.tile .b{transform:rotateX(180deg);background:var(--ink);color:#fff;font-family:'Manrope';font-size:14px;font-weight:600}
-.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),rgba(36,87,214,.12),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
-.tile:hover::after{opacity:1}
-
-/* ---------- FAQ ---------- */
-.faq{padding:120px 0 140px;background:var(--paper)}
-.faq-list{margin-top:48px;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line);padding:26px 0}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'Bricolage Grotesque';font-size:clamp(20px,2.2vw,28px);font-weight:700;color:var(--ink);letter-spacing:-.02em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary span.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;font-size:18px;transition:transform .35s var(--ease),background .3s,color .3s}
-.faq details[open] summary span.ic{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:#fff}
-.faq details p{margin-top:16px;max-width:760px;font-size:16px;color:var(--text)}
-
-/* ---------- Footer curtain ---------- */
-main{position:relative;z-index:2;background:var(--bg);box-shadow:0 40px 80px -40px rgba(20,22,31,.25);border-radius:0 0 40px 40px}
-.footer{position:sticky;bottom:0;z-index:1;background:var(--ink);color:#c5c9d4;padding:120px 0 40px;overflow:hidden}
-.footer h2{color:#fff;font-size:clamp(44px,7vw,110px)}
-.foot-top{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
-.footer .btn{background:#fff;color:var(--ink)}
-.footer .btn .ic{background:var(--ink);color:#fff}
-.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:80px 0 60px;font-size:15px}
-.foot-cols h5{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7d8394;margin-bottom:16px;font-weight:600}
-.foot-cols a{display:block;padding:4px 0;transition:color .3s,transform .3s}
-.foot-cols a:hover{color:#fff;transform:translateX(4px)}
-.clock{font-family:'Bricolage Grotesque';font-size:28px;color:#fff}
-.wordmark{display:flex;justify-content:space-between;font-family:'Bricolage Grotesque';font-size:clamp(70px,17vw,280px);line-height:.8;color:#fff;letter-spacing:-.05em;user-select:none}
-.wordmark span{font-variation-settings:"wght" var(--w,300);font-weight:var(--w,300);transition:font-weight .25s}
-.foot-bottom{display:flex;justify-content:space-between;margin-top:40px;font-size:13px;color:#7d8394}
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:1024px){
-  .menu,.nav .btn{display:none}
-  .burger{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink)}
-  .hero-bottom{grid-template-columns:1fr 1fr}
-  .hero-bottom > div:first-child{grid-column:1/-1}
-  .feat-grid{grid-template-columns:1fr;gap:40px}
-  .logo-wall{grid-template-columns:repeat(2,1fr)}
-  .foot-cols{grid-template-columns:1fr 1fr;margin:48px 0 40px}
-  .footer{position:relative;padding:80px 0 32px}
-}
-@media (max-width:640px){
-  .wrap{padding:0 20px}
-  .hero{padding:120px 0 40px}
-  .hero-bottom{grid-template-columns:1fr;margin-top:36px}
-  .feature,.services,.clients,.faq{padding:72px 0}
-  .sec-head{margin-bottom:36px;gap:20px}
-  .pills{grid-template-columns:1fr}
-  .acc-head{grid-template-columns:36px 1fr auto;padding:22px 0;gap:12px}
-  .acc-head h3{font-size:22px}
-  .plus{width:40px;height:40px}
-  .acc-inner{grid-template-columns:1fr}
-  .acc-inner > :first-child{display:none}
-  .step{height:320px;padding:28px}
-  .step b{font-size:72px}
-  .step h3{font-size:26px}
-  .progress{margin:28px 20px 0}
-  .foot-cols{grid-template-columns:1fr;gap:24px}
-  .foot-bottom{flex-direction:column;gap:8px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .line > span,.fade,.rv{transform:none;opacity:1}
-  .process{height:auto}.pin{position:relative;height:auto;padding:80px 0}.hstrip{overflow-x:auto}
-}
-</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preload" href="assets/cinematic/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/cinematic/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/cinematic/css/cinematic.css">
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/scroll-trigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="assets/cinematic/js/cinematic.js" defer></script>
 </head>
-<body class="ready">
+<body class="page-epub">
+<a class="skip" href="#formats">Skip to content</a>
 
-<div class="cursor" id="cursor"><span>View</span></div>
-<div class="hover-img" id="himg"><img src="img/xml-publishing-desk.jpg" alt="ePublishing &amp; XML Production"></div>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="rings" viewBox="0 0 200 180"><g fill="none" stroke="currentColor"><ellipse class="r1" pathLength="1" cx="100" cy="90" rx="92" ry="74" transform="rotate(-24 100 90)"/><ellipse class="r2" pathLength="1" cx="103" cy="92" rx="86" ry="76" transform="rotate(-40 103 92)"/></g></symbol>
+  <clipPath id="wordClip" data-width="2870" data-pivot="769.5 1094 221 688" data-solid="0" data-row="4" clipPathUnits="userSpaceOnUse">
+    <path clip-rule="evenodd" d="M595 424V458H199Q199 515 224 544Q250 573 305 573Q355 573 378 552Q402 531 402 496H595Q595 592 522 646Q449 700 309 700Q162 700 81 632Q0 563 0 424Q0 288 79 218Q158 148 297 148Q442 148 518 216Q595 284 595 424Z"/>
+    <path clip-rule="evenodd" d="M1293 226V239Q1293 303 1265 355Q1237 407 1187 436Q1137 466 1073 466H908V688H687V0H1073Q1137 0 1187 30Q1237 59 1265 110Q1293 162 1293 226ZM908 305H999Q1034 305 1052 287Q1069 269 1069 238V230Q1069 198 1052 180Q1034 163 999 163H908Z"/>
+    <path clip-rule="evenodd" d="M1734 700Q1570 700 1480 626Q1391 552 1391 411V0H1612V408Q1612 466 1643 500Q1674 535 1733 535Q1792 535 1824 500Q1855 465 1855 408V0H2076V411Q2076 552 1987 626Q1898 700 1734 700Z"/>
+    <path clip-rule="evenodd" d="M2854 169Q2854 296 2739 329V333Q2870 363 2870 505Q2870 559 2844 600Q2817 642 2771 665Q2725 688 2670 688H2206V0H2664Q2716 0 2760 22Q2803 43 2828 82Q2854 121 2854 169ZM2427 268H2579Q2601 268 2616 252Q2630 237 2630 214V204Q2630 182 2615 166Q2600 151 2579 151H2427ZM2427 528H2595Q2617 528 2632 512Q2646 497 2646 474V464Q2646 441 2632 426Q2617 410 2595 410H2427Z"/>
+    <path clip-rule="evenodd" d="M0 750H221V1262H574V1438H0Z"/>
+    <path clip-rule="evenodd" d="M659 1438V750H880V1438Z"/>
+    <path clip-rule="evenodd" d="M1613 950V962H1406V958Q1406 928 1384 908Q1362 888 1317 888Q1273 888 1250 901Q1226 914 1226 933Q1226 960 1258 973Q1290 986 1361 1000Q1444 1017 1498 1036Q1551 1054 1591 1096Q1631 1138 1632 1210Q1632 1332 1550 1391Q1467 1450 1329 1450Q1168 1450 1078 1396Q989 1342 989 1205H1198Q1198 1257 1225 1274Q1252 1292 1309 1292Q1351 1292 1378 1283Q1406 1274 1406 1246Q1406 1221 1376 1208Q1345 1196 1276 1182Q1192 1164 1137 1144Q1082 1125 1041 1080Q1000 1035 1000 958Q1000 845 1088 792Q1175 738 1309 738Q1441 738 1526 792Q1611 845 1613 950Z"/>
+    <path clip-rule="evenodd" d="M2188 1438V1177H1945V1438H1724V750H1945V1001H2188V750H2409V1438Z"/>
+  </clipPath>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/cinematic/img/vilpower-logo.webp" width="640" height="141" alt="">
+  <span class="loader-line"></span>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
 <header class="header" id="header">
-  <div class="wrap nav">
-    <a href="home-cinematic.html"><img src="assets/figma-home4/logo.png" alt="VilPower"></a>
-    <nav class="menu">
-      <a href="home-cinematic.html"><span data-t="Home">Home</span></a>
-      <a href="home-cinematic.html#about"><span data-t="About">About</span></a>
-      <a href="e-publishing.html" class="active"><span data-t="ePublishing">ePublishing</span></a>
-      <a href="home-cinematic.html#work"><span data-t="Work">Work</span></a>
-      <a href="https://vilpower.vercel.app/industries.html"><span data-t="Industries">Industries</span></a>
-      <a href="https://vilpower.vercel.app/contact.html"><span data-t="Contact">Contact</span></a>
+  <div class="header-in">
+    <a class="logo" href="./" aria-label="VilPower home"><img src="assets/cinematic/img/vilpower-logo.webp" width="640" height="141" alt="VilPower, Empowering Rural Women"></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="./">Home</a>
+      <a href="./#about">About Us</a>
+      <button type="button" class="is-current" id="megaBtn" aria-expanded="false" aria-controls="mega">Services <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      <a href="./#industries">Industries</a>
+      <a href="./#careers">Careers</a>
     </nav>
-    <a href="https://vilpower.vercel.app/contact.html" class="btn magnetic">Free 1-Chapter Pilot <span class="ic">↗</span></a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav">Menu</button>
+    <a class="btn btn-dark header-cta" href="#contact" data-magnetic>Let's Connect <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+  <div class="mega" id="mega">
+    <div class="mega-in wrap">
+      <div class="mega-intro">
+        <p class="mega-title">Solutions that move businesses forward.</p>
+        <a class="link" href="./#services">See all capabilities <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+      <ul>
+        <li><a href="#contact" data-interest="Business Process Outsourcing"><b>01</b>Business Process Outsourcing <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li><a href="#top" aria-current="page"><b>02</b>ePublishing Services <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li><a href="https://vilpower-eight.vercel.app/ai-data-annotation.html"><b>03</b>Data Annotation <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li><a href="#contact" data-interest="Synthetic Data Creation"><b>04</b>Synthetic Data Creation <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li><a href="#contact" data-interest="Human-in-the-Loop"><b>05</b>Human-in-the-Loop <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      </ul>
+    </div>
   </div>
 </header>
-<nav class="mobile-nav" id="mnav" aria-label="Mobile navigation">
-  <a href="home-cinematic.html" class="m-link">Home</a>
-  <a href="home-cinematic.html#about" class="m-link">About</a>
-  <a href="e-publishing.html" class="m-link">ePublishing</a>
-  <a href="home-cinematic.html#work" class="m-link">Work</a>
-  <a href="https://vilpower.vercel.app/industries.html" class="m-link">Industries</a>
-  <a href="https://vilpower.vercel.app/contact.html" class="m-link">Contact</a>
-  <a href="https://vilpower.vercel.app/contact.html" class="btn">Free 1-Chapter Pilot <span class="ic">↗</span></a>
-</nav>
 
-<main>
-<!-- HERO -->
-<section class="hero">
-  <canvas id="silk"></canvas>
-  <div class="wrap">
-    <span class="eyebrow fade" style="--d:.15s">ePublishing · XML / JATS · Accessibility</span>
-    <h1 style="margin-top:24px">
-      <span class="line"><span style="transition-delay:.08s">Enterprise</span></span>
-      <span class="line"><span style="transition-delay:.16s">ePublishing &amp; <span class="serif grad">XML</span></span></span>
-      <span class="line"><span style="transition-delay:.24s">conversion</span></span>
-    </h1>
-  </div>
-  <div class="wrap hero-bottom">
-    <div class="fade" style="--d:.45s">
-      <p class="lead">From raw manuscripts and legacy print archives to certified ePUB3, JATS XML, InDesign master spreads, and WCAG-accessible digital editions.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a href="https://vilpower.vercel.app/contact.html" class="btn magnetic">Request 1-Chapter Pilot <span class="ic">↗</span></a>
-        <a href="#capabilities" class="btn ghost magnetic">Capabilities <span class="ic">↓</span></a>
-      </div>
-    </div>
-    <div class="stat-card fade" style="--d:.55s"><b data-count="10" data-suf="M+">0</b><small>Pages converted to XML</small></div>
-    <div class="stat-card fade" style="--d:.65s"><b data-count="99" data-suf=".7%">0</b><small>Quality accuracy</small></div>
-    <div class="stat-card fade" style="--d:.75s"><b data-count="24" data-suf="h">0</b><small>Pilot turnaround</small></div>
-  </div>
-</section>
-
-<div class="marquee">
-  <div class="track">
-    <span>ePUB 3.2 Reflowable</span><span class="serif">JATS &amp; NLM XML</span><span>WCAG 2.1 AA / EAA</span><span class="serif">InDesign Master Spreads</span><span>MathML &amp; SVG</span><span class="serif">Pre-Press &amp; POD</span>
-    <span>ePUB 3.2 Reflowable</span><span class="serif">JATS &amp; NLM XML</span><span>WCAG 2.1 AA / EAA</span><span class="serif">InDesign Master Spreads</span><span>MathML &amp; SVG</span><span class="serif">Pre-Press &amp; POD</span>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="Mobile">
+    <a href="./">Home</a>
+    <a href="./#about">About Us</a>
+    <a href="./#services">Services</a>
+    <a href="./#industries">Industries</a>
+    <a href="./#careers">Careers</a>
+  </nav>
+  <div class="menu-foot">
+    <p>Rooted in Rural India.<br>Connected to the World.</p>
+    <a class="btn btn-dark" href="#contact">Let's Connect <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
   </div>
 </div>
 
-<!-- MULTI-DEVICE FIDELITY -->
-<section class="feature">
-  <div class="wrap feat-grid">
-    <div class="feat-media rv">
-      <img src="img/xml-publishing-desk.jpg" alt="Multi-device ePublishing quality audit and XML typesetting desk">
-      <div class="feat-badge"><i></i> Multi-Device Quality Audit &amp; Assistive Tech Lab</div>
+<main id="top">
+
+<section class="hero" id="hero" aria-label="ePublishing">
+  <div class="stage" id="stage">
+    <div class="hero-panel" id="heroPanel" aria-hidden="true"></div>
+    <div class="hero-media" id="heroMedia">
+      <picture>
+        <source type="image/avif" media="(max-width: 700px)" srcset="assets/cinematic/img/epub-poster-854.avif">
+        <source type="image/webp" media="(max-width: 700px)" srcset="assets/cinematic/img/epub-poster-854.webp">
+        <source type="image/avif" srcset="assets/cinematic/img/epub-poster-1600.avif">
+        <img src="assets/cinematic/img/epub-poster-1600.webp" width="1600" height="900" alt="" fetchpriority="high">
+      </picture>
+      <video id="film" muted loop playsinline preload="none" aria-label="Film of an open book, an e-reader and an eBook on a laptop" data-src="assets/cinematic/video/epub-film-1600.mp4" data-src-small="assets/cinematic/video/epub-film-854.mp4"></video>
+      <div class="hero-tint" id="heroTint"></div>
+      <div class="hero-dim" id="heroDim"></div>
     </div>
-    <div>
-      <span class="eyebrow rv">Multi-Device Fidelity</span>
-      <h2 class="h2 rv" style="margin-top:16px">Pixel-perfect on <span class="serif grad">every</span> screen</h2>
-      <p class="lead rv" style="margin-top:20px">Our dedicated e-publishing teams review every digital edition across real tablets, e-ink e-readers, and assistive screen readers — ensuring consistent typography, responsive CSS, and flawless navigation hierarchies.</p>
-      <div class="pills rv">
-        <div class="pill-card"><b>Dual-Pass Visual QC</b><small>Inspected on iPad, Kindle Oasis, Kobo &amp; Android tablets</small></div>
-        <div class="pill-card"><b>Certified Ace &amp; DAISY Audits</b><small>Automated and manual screen-reader accessibility verification</small></div>
+    <svg class="hero-o" id="heroO" aria-hidden="true"><path d="M595 424V458H199Q199 515 224 544Q250 573 305 573Q355 573 378 552Q402 531 402 496H595Q595 592 522 646Q449 700 309 700Q162 700 81 632Q0 563 0 424Q0 288 79 218Q158 148 297 148Q442 148 518 216Q595 284 595 424ZM200 364H394Q394 323 370 299Q347 275 305 275Q211 275 200 364Z"/></svg>
+
+    <div class="hero-rings" id="heroRings" aria-hidden="true">
+      <svg class="ring-small"><use href="#rings"/></svg>
+      <svg class="ring-big"><use href="#rings"/></svg>
+    </div>
+
+    <div class="hero-content" id="heroContent">
+      <div class="hero-type" id="heroType">
+        <svg class="hero-fallback" viewBox="0 0 2870 1450" aria-hidden="true"><path fill="#029146" fill-rule="evenodd" d="M595 424V458H199Q199 515 224 544Q250 573 305 573Q355 573 378 552Q402 531 402 496H595Q595 592 522 646Q449 700 309 700Q162 700 81 632Q0 563 0 424Q0 288 79 218Q158 148 297 148Q442 148 518 216Q595 284 595 424ZM200 364H394Q394 323 370 299Q347 275 305 275Q211 275 200 364Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M1293 226V239Q1293 303 1265 355Q1237 407 1187 436Q1137 466 1073 466H908V688H687V0H1073Q1137 0 1187 30Q1237 59 1265 110Q1293 162 1293 226ZM908 305H999Q1034 305 1052 287Q1069 269 1069 238V230Q1069 198 1052 180Q1034 163 999 163H908Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M1734 700Q1570 700 1480 626Q1391 552 1391 411V0H1612V408Q1612 466 1643 500Q1674 535 1733 535Q1792 535 1824 500Q1855 465 1855 408V0H2076V411Q2076 552 1987 626Q1898 700 1734 700Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M2854 169Q2854 296 2739 329V333Q2870 363 2870 505Q2870 559 2844 600Q2817 642 2771 665Q2725 688 2670 688H2206V0H2664Q2716 0 2760 22Q2803 43 2828 82Q2854 121 2854 169ZM2427 268H2579Q2601 268 2616 252Q2630 237 2630 214V204Q2630 182 2615 166Q2600 151 2579 151H2427ZM2427 528H2595Q2617 528 2632 512Q2646 497 2646 474V464Q2646 441 2632 426Q2617 410 2595 410H2427Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M0 750H221V1262H574V1438H0Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M659 1438V750H880V1438Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M1613 950V962H1406V958Q1406 928 1384 908Q1362 888 1317 888Q1273 888 1250 901Q1226 914 1226 933Q1226 960 1258 973Q1290 986 1361 1000Q1444 1017 1498 1036Q1551 1054 1591 1096Q1631 1138 1632 1210Q1632 1332 1550 1391Q1467 1450 1329 1450Q1168 1450 1078 1396Q989 1342 989 1205H1198Q1198 1257 1225 1274Q1252 1292 1309 1292Q1351 1292 1378 1283Q1406 1274 1406 1246Q1406 1221 1376 1208Q1345 1196 1276 1182Q1192 1164 1137 1144Q1082 1125 1041 1080Q1000 1035 1000 958Q1000 845 1088 792Q1175 738 1309 738Q1441 738 1526 792Q1611 845 1613 950Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M2188 1438V1177H1945V1438H1724V750H1945V1001H2188V750H2409V1438Z"/></svg>
+      </div>
+      <p class="hero-side"><span>From raw manuscript<br>to every reader.</span></p>
+      <div class="hero-foot">
+        <h1><span class="sr">VilPower ePublishing: </span>eBook Conversion, InDesign Typesetting and WCAG Accessibility for Global Publishers.</h1>
+        <div class="hero-text">
+          <p>We turn manuscripts, print files and legacy archives into validated ePUB3, Kindle and print-ready editions, with people checking every title.</p>
+          <div class="actions">
+            <a class="btn btn-dark" href="#contact" data-interest="Free sample conversion" data-magnetic>Request a Free Sample</a>
+            <a class="link" href="#capabilities">Capabilities</a>
+          </div>
+        </div>
+      </div>
+      <button class="play hero-play" id="heroPlay" type="button" aria-label="Watch the film"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <span class="scroll-cue" aria-hidden="true"><i></i>Scroll</span>
+    </div>
+
+    <div class="film-copy" id="filmCopy">
+      <div class="wrap">
+        <h2><span>Every&nbsp;Screen.</span> <span>Every&nbsp;Reader.</span></h2>
+        <button class="play film-toggle" id="filmToggle" type="button" aria-label="Pause film"><span class="i-pause"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></span><span class="i-play"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span></button>
+      </div>
+      <span class="film-cue" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="reader-sec sec" id="formats" aria-labelledby="rd-h">
+  <svg class="corner-ring" aria-hidden="true"><use href="#rings"/></svg>
+  <div class="wrap">
+    <div class="head-center">
+      <p class="label" data-rv>Reflowable or Fixed Layout</p>
+      <h2 id="rd-h" data-blur>One Book.<br>Two Ways to <span class="u">Read.<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14C70 5 190 3 296 9"/></svg></span></h2>
+    </div>
+    <div class="reader" id="reader">
+      <div class="reader-ctl" data-rv>
+        <fieldset>
+          <legend>Layout</legend>
+          <div class="seg">
+            <label><input type="radio" name="rd-mode" value="flow" checked><span>Reflowable</span></label>
+            <label><input type="radio" name="rd-mode" value="fixed"><span>Fixed layout</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Screen</legend>
+          <div class="seg">
+            <label><input type="radio" name="rd-dev" value="phone"><span>Phone</span></label>
+            <label><input type="radio" name="rd-dev" value="ereader" checked><span>E-reader</span></label>
+            <label><input type="radio" name="rd-dev" value="tablet"><span>Tablet</span></label>
+          </div>
+        </fieldset>
+        <div class="reader-size">
+          <label for="rd-size">Text size</label>
+          <input type="range" id="rd-size" min="12" max="25" step="1" value="15">
+        </div>
+        <p class="reader-note" id="rdNote" aria-live="polite">Text adapts to the screen and the reader's chosen size. Best for novels, non-fiction and text-led books.</p>
+      </div>
+      <div class="reader-stage" data-rv>
+        <div class="device" id="device" data-dev="ereader">
+          <div class="screen" id="screen">
+            <div class="page-flow" id="pageFlow">
+              <p class="pg-ch">Chapter One</p>
+              <p class="pg-t">The Living Page</p>
+              <p>A printed page is settled the day it leaves the press. A digital one is settled again each time it is opened, by the width of a screen and the eyes of the person holding it.</p>
+              <p>Make the letters larger and the lines break somewhere new. Turn the device and the margins move. The words stay in order, the headings keep their rank, and nothing is lost off the edge.</p>
+              <p>Good structure makes that possible. It is invisible when it works, and it is the first thing a reader notices when it does not.</p>
+            </div>
+            <div class="page-fixed" id="pageFixed" aria-hidden="true">
+              <img src="assets/cinematic/img/epub-type-560.webp" width="560" height="398" alt="" loading="lazy">
+              <p class="pg-t">The Living Page</p>
+              <div class="pg-cols"><p>A printed page is settled the day it leaves the press. The picture sits where the artist placed it.</p><p>Every caption keeps its position over the artwork, on every screen, at every size.</p></div>
+              <p class="pg-no">12</p>
+            </div>
+          </div>
+        </div>
+        <p class="reader-count" id="rdCount"></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CAPABILITIES ACCORDION -->
-<section class="services" id="capabilities">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow rv">Our Capabilities</span><h2 class="h2 rv" style="margin-top:18px">Engineered for <span class="serif grad">global</span> publishers</h2></div>
-      <p class="lead rv">Six end-to-end production tracks backed by ISO 9001 checks, dual human proofing, and automated W3C &amp; DAISY validation gates.</p>
+<section class="about" id="quality" aria-labelledby="q-h">
+  <div class="about-grid">
+    <div class="about-copy">
+      <p class="label" data-rv>Multi-Device Fidelity</p>
+      <h2 id="q-h" data-blur>Checked by People, on Real Devices.</h2>
+      <p class="lead" data-rv>Our e-publishing teams review each digital edition on tablets, e-ink readers and assistive screen readers. We look for consistent typography, clear images and navigation that works.</p>
+      <div data-rv><a class="btn btn-blue" href="#contact" data-interest="ePublishing Services" data-magnetic>Discuss Your Titles <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
     </div>
-    <div class="acc">
-      <div class="acc-item open rv" data-img="img/xml-publishing-desk.jpg"><div class="acc-head"><em>01</em><h3>ePUB3 &amp; Reflowable</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Intuitive, validated reflowable and fixed-layout ePUB3 editions that adapt cleanly across viewports while preserving typographic hierarchy.</p><div class="tags"><span>ePUB 3.2</span><span>Kindle KF8 / KFX</span><span>ePUBCheck Validated</span><span>CSS3</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="img/modern-specialist.jpg"><div class="acc-head"><em>02</em><h3>InDesign &amp; Typesetting</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Publication-grade editorial composition, master spreads, STM journals, and complex multilingual or mathematical typesetting.</p><div class="tags"><span>INDD / IDML</span><span>JATS / NLM XML</span><span>MathML</span><span>LaTeX</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="img/cleanroom-workstations.jpg"><div class="acc-head"><em>03</em><h3>Interactive &amp; Enhanced Media</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Read-aloud SMIL audio overlays, interactive STEM widgets, embedded media, and fixed-layout children's &amp; textbook editions.</p><div class="tags"><span>Fixed Layout</span><span>SMIL Audio</span><span>HTML5 Widgets</span><span>Interactive STEM</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="img/server-vault.jpg"><div class="acc-head"><em>04</em><h3>Accessible Publishing</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Full European Accessibility Act (EAA) and WCAG 2.1 AA remediation with semantic landmarks, structural ARIA, and contextual alt-text.</p><div class="tags"><span>WCAG 2.1 AA</span><span>EAA Compliant</span><span>Ace by DAISY</span><span>JAWS / VoiceOver</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="img/banner-dark-tech.jpg"><div class="acc-head"><em>05</em><h3>Pre-Press &amp; POD</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Print-ready CMYK PDF/X packaging, cover bleed calibration, ISBN/ONIX metadata, and instant IngramSpark &amp; KDP ingestion.</p><div class="tags"><span>PDF/X-1a</span><span>ONIX 3.0</span><span>IngramSpark</span><span>KDP Print</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="img/rural-academy.jpg"><div class="acc-head"><em>06</em><h3>Archive Digitization</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>High-accuracy OCR, double-keying, and XML/ePUB conversion of legacy print backlists, out-of-print books, and scholarly archives.</p><div class="tags"><span>Backlist Conversion</span><span>OCR + Human Proof</span><span>PDF/UA</span><span>XML Tagging</span></div></div></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 4-STAGE PIPELINE -->
-<section class="process" id="process">
-  <div class="pin">
-    <div class="wrap" style="margin-bottom:44px"><span class="eyebrow">4-Stage Precision Pipeline</span><h2 class="h2" style="margin-top:16px">Workflows built for <span class="serif grad">zero-defect</span> delivery</h2></div>
-    <div class="hstrip" id="hstrip">
-      <div class="step"><b>01</b><div><h3>Asset Audit &amp; Structuring</h3><p>Manuscript intake (Word, InDesign, PDF), CSS style mapping, image optimization, and editorial taxonomy definition.</p><span class="badge">✓ Style Hierarchy Tagged</span></div></div>
-      <div class="step"><b>02</b><div><h3>Semantic Coding &amp; Layout</h3><p>Clean HTML5/CSS3 coding, reflowable or pixel-accurate fixed layout, metadata, MathML/SVG equations, and interactive widgets.</p><span class="badge">✓ ePUB 3.2 Compliant</span></div></div>
-      <div class="step"><b>03</b><div><h3>Multi-Device &amp; QA Audit</h3><p>Automated ePUBCheck and Ace by DAISY pass, followed by manual review on iPad, Kindle, Kobo, and screen readers.</p><span class="badge">✓ 100% Zero-Defect QA</span></div></div>
-      <div class="step"><b>04</b><div><h3>Packaging &amp; Ingestion</h3><p>Master distribution archive packaging with validated ONIX metadata, ISBN records, barcodes, and instant bookstore ingestion.</p><span class="badge">✓ Instant Bookstore Pass</span></div></div>
-    </div>
-    <div class="progress"><i id="hprog"></i></div>
-  </div>
-</section>
-
-<!-- TARGET FORMATS & CHANNELS -->
-<section class="clients">
-  <div class="wrap">
-    <span class="eyebrow rv">Global Distribution</span>
-    <h2 class="h2 rv" style="margin-top:18px">Target formats &amp; <span class="serif grad">channels</span></h2>
-    <div class="logo-wall">
-      <div class="tile rv"><div class="in"><div class="f">Apple Books</div><div class="b">ePUB3 &amp; Fixed Layout</div></div></div>
-      <div class="tile rv" style="--d:.05s"><div class="in"><div class="f">Amazon Kindle</div><div class="b">KF8, KFX &amp; MOBI</div></div></div>
-      <div class="tile rv" style="--d:.1s"><div class="in"><div class="f">Kobo &amp; Nook</div><div class="b">Standard Reflowable</div></div></div>
-      <div class="tile rv" style="--d:.15s"><div class="in"><div class="f">Google Play</div><div class="b">PDF &amp; ePUB Packages</div></div></div>
-      <div class="tile rv"><div class="in"><div class="f">Print on Demand</div><div class="b">IngramSpark &amp; KDP</div></div></div>
-      <div class="tile rv" style="--d:.05s"><div class="in"><div class="f">Accessible Readers</div><div class="b">VoiceOver &amp; JAWS</div></div></div>
-      <div class="tile rv" style="--d:.1s"><div class="in"><div class="f">STM &amp; JATS XML</div><div class="b">PubMed &amp; Crossref</div></div></div>
-      <div class="tile rv" style="--d:.15s"><div class="in"><div class="f">Ace by DAISY</div><div class="b">WCAG 2.1 AA · EAA</div></div></div>
+    <div class="about-right">
+      <svg class="about-ring" aria-hidden="true"><use href="#rings"/></svg>
+      <div class="shot" data-shot>
+        <picture>
+          <source type="image/avif" srcset="assets/cinematic/img/epub-devices-956.avif">
+          <img src="assets/cinematic/img/epub-devices-956.webp" width="956" height="720" loading="lazy" alt="A woman making notes while checking a typeset page on screen">
+        </picture>
+      </div>
+      <dl class="checks">
+        <div data-rv><dt>Devices</dt><dd>iPad, Kindle, Kobo, Android tablets</dd></div>
+        <div data-rv><dt>Validation</dt><dd>ePUBCheck, Ace by DAISY</dd></div>
+        <div data-rv><dt>Screen readers</dt><dd>VoiceOver, NVDA, JAWS</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq">
+<section class="industries caps sec" id="capabilities" aria-labelledby="cap-h">
   <div class="wrap">
-    <span class="eyebrow rv">Frequently Asked Questions</span>
-    <h2 class="h2 rv" style="margin-top:18px">ePublishing <span class="serif grad">inquiries</span></h2>
-    <div class="faq-list rv">
-      <details open>
-        <summary>What source file formats do you accept for eBook conversion?<span class="ic">+</span></summary>
-        <p>We accept Adobe InDesign files (INDD, IDML), Microsoft Word (DOCX), print PDFs, hardcopy scanned books, QuarkXPress, LaTeX, and existing HTML or XML files. Our team handles complete font extraction, vector re-linking, and CSS cleanup.</p>
-      </details>
-      <details>
-        <summary>How do you guarantee European Accessibility Act (EAA) and WCAG compliance?<span class="ic">+</span></summary>
-        <p>Every title is audited using automated checkers (Ace by DAISY and SMART tool) and tested manually with screen readers (JAWS, NVDA, Apple VoiceOver). We enforce structured landmarks, semantic tags, complete metadata disclosures, and write contextual descriptive alt-text for all diagrams and artwork.</p>
-      </details>
-      <details>
-        <summary>When should I choose Fixed Layout versus Reflowable ePUB?<span class="ic">+</span></summary>
-        <p>Reflowable ePUB is best for novels, non-fiction, and text-centric books because reader font size and screen orientation adjust seamlessly. Fixed-layout ePUB is required for children's illustrated storybooks, comic books, graphic novels, and textbooks where exact text placement over artwork must remain locked.</p>
-      </details>
-      <details>
-        <summary>What is included in the free 1-chapter pilot?<span class="ic">+</span></summary>
-        <p>Submit a sample chapter or up to 25 pages of your manuscript in any format. Within 24 to 48 hours, we return a production-grade ePUB3 and Kindle file along with a full ePUBCheck validation report and accessibility score — completely free with zero obligation.</p>
-      </details>
+    <div class="head-split">
+      <div>
+        <p class="label" data-rv>ePublishing Capabilities</p>
+        <h2 id="cap-h" data-blur>From First Draft<br>to Finished Edition.</h2>
+      </div>
+      <p class="lead" data-rv>Six services, taken together or one at a time.</p>
     </div>
+    <ul class="ind-list" id="indList">
+      <li class="ind" data-img="assets/cinematic/img/svc-epub-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="cap-0" id="cap-b0"><span class="ind-n">01</span><span class="ind-t">ePUB3 and Kindle Conversion</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="cap-0" role="region" aria-labelledby="cap-b0"><div><div class="ind-body"><div><p>Validated reflowable and fixed-layout eBooks that read well on every screen.</p><ul class="incl"><li>Reflowable ePUB 3.2</li><li>Kindle KF8 and KFX</li><li>Fixed layout for illustrated books</li><li>Font licensing and subsetting</li><li>CSS for multiple devices</li><li>ePUBCheck validation</li></ul></div><picture><source type="image/avif" srcset="assets/cinematic/img/svc-epub-560.avif"><img src="assets/cinematic/img/svc-epub-560.webp" width="560" height="630" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/epub-type-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="cap-1" id="cap-b1"><span class="ind-n">02</span><span class="ind-t">InDesign Typesetting</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="cap-1" role="region" aria-labelledby="cap-b1"><div><div class="ind-body"><div><p>Multi-column layouts composed with consistent styles and careful line endings.</p><ul class="incl"><li>Adobe InDesign and LaTeX</li><li>Paragraph and character styles</li><li>Orphan, widow and kerning control</li><li>Multilingual composition</li><li>Indexes and bibliographies</li><li>Print-ready PDF/X</li></ul></div><picture><source type="image/avif" srcset="assets/cinematic/img/epub-type-560.avif"><img src="assets/cinematic/img/epub-type-560.webp" width="560" height="398" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/ind-edtech-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="cap-2" id="cap-b2"><span class="ind-n">03</span><span class="ind-t">Interactive eBooks</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="cap-2" role="region" aria-labelledby="cap-b2"><div><div class="ind-body"><div><p>Manuscripts enriched with read-aloud audio, video and quizzes.</p><ul class="incl"><li>Synchronised read-aloud audio (SMIL)</li><li>HTML5 interactive widgets</li><li>Self-grading quizzes</li><li>Video and audio encoding</li><li>Pop-up notes and tooltips</li><li>Apple Books and Android support</li></ul></div><picture><source type="image/avif" srcset="assets/cinematic/img/ind-edtech-560.avif"><img src="assets/cinematic/img/ind-edtech-560.webp" width="560" height="404" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/about-900.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="cap-3" id="cap-b3"><span class="ind-n">04</span><span class="ind-t">Accessible Publishing</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="cap-3" role="region" aria-labelledby="cap-b3"><div><div class="ind-body"><div><p>Remediation for the European Accessibility Act, Section 508 and PDF/UA.</p><ul class="incl"><li>European Accessibility Act</li><li>WCAG 2.1 AA and AAA audits</li><li>Ace by DAISY testing</li><li>Semantic roles and landmarks</li><li>Alt text written by subject specialists</li><li>Screen-reader proofing</li></ul></div><picture><source type="image/avif" srcset="assets/cinematic/img/about-900.avif"><img src="assets/cinematic/img/about-900.webp" width="900" height="670" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/epub-press-520.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="cap-4" id="cap-b4"><span class="ind-n">05</span><span class="ind-t">Pre-Press and Print on Demand</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="cap-4" role="region" aria-labelledby="cap-b4"><div><div class="ind-body"><div><p>Press-ready masters with colour, bleed and spine worked out.</p><ul class="incl"><li>PDF/X-1a and PDF/X-4</li><li>Spine calculation</li><li>CMYK colour profiling</li><li>Bleed and crop marks</li><li>Amazon KDP and IngramSpark specs</li><li>ISBN and EAN-13 barcodes</li></ul></div><picture><source type="image/avif" srcset="assets/cinematic/img/epub-press-520.avif"><img src="assets/cinematic/img/epub-press-520.webp" width="520" height="400" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/epub-archive-460.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="cap-5" id="cap-b5"><span class="ind-n">06</span><span class="ind-t">Archive Digitisation</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="cap-5" role="region" aria-labelledby="cap-b5"><div><div class="ind-body"><div><p>Printed backlists scanned, keyed, proofread and brought back into circulation.</p><ul class="incl"><li>High-resolution capture</li><li>OCR with dual-key entry</li><li>Specialist proofreading</li><li>Illustration retouching</li><li>XML, JATS and BITS conversion</li><li>ONIX metadata</li></ul></div><picture><source type="image/avif" srcset="assets/cinematic/img/epub-archive-460.avif"><img src="assets/cinematic/img/epub-archive-460.webp" width="460" height="450" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+
+    </ul>
+  </div>
+  <div class="ind-float" id="indFloat" aria-hidden="true"><div></div></div>
+</section>
+
+<section class="flow" id="workflow" aria-labelledby="fl-h">
+  <div class="wrap">
+    <p class="label" data-rv>How It Works</p>
+    <h2 id="fl-h" data-blur>Four Stages, Start to Store.</h2>
+    <ol class="stages" id="stages">
+      <li data-rv><span>01</span><h3>Audit and Structure</h3><p>We take in Word, InDesign or PDF files, map styles, optimise images and define the editorial structure.</p></li>
+      <li data-rv><span>02</span><h3>Markup and Layout</h3><p>Clean HTML5 and CSS3, reflowable or fixed layout, with metadata, MathML and SVG equations, and interactive elements.</p></li>
+      <li data-rv><span>03</span><h3>Device and Access Review</h3><p>ePUBCheck and Ace by DAISY run first. People then review on iPad, Kindle, Kobo and screen readers.</p></li>
+      <li data-rv><span>04</span><h3>Package and Deliver</h3><p>Final files packaged with ONIX metadata, ISBN records and barcodes, ready to submit to bookstores.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="channels sec" id="channels" aria-labelledby="ch-h">
+  <div class="wrap channels-grid">
+    <div>
+      <p class="label" data-rv>Formats and Channels</p>
+      <h2 id="ch-h" data-blur>Ready for the Stores Your Readers Use.</h2>
+    </div>
+    <dl class="ch-list" data-rv>
+      <div><dt>Apple Books</dt><dd>ePUB3 and fixed layout</dd></div>
+      <div><dt>Amazon Kindle</dt><dd>KF8 and KFX</dd></div>
+      <div><dt>Kobo and Nook</dt><dd>Reflowable ePUB</dd></div>
+      <div><dt>Google Play</dt><dd>PDF and ePUB</dd></div>
+      <div><dt>Print on Demand</dt><dd>IngramSpark and KDP</dd></div>
+      <div><dt>Accessible Readers</dt><dd>VoiceOver and JAWS</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap channels-grid">
+    <h2 id="faq-h" data-blur>Questions Publishers Ask.</h2>
+    <div class="faq-list" data-rv>
+      <details name="faq" open><summary>What source files do you accept?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Adobe InDesign (INDD, IDML), Microsoft Word, print PDFs, scanned books, QuarkXPress, LaTeX, and existing HTML or XML. Our team handles font extraction, image re-linking and CSS cleanup.</p></details>
+      <details name="faq"><summary>How do you handle the European Accessibility Act and WCAG?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>We audit each title with automated checkers, then test by hand with JAWS, NVDA and VoiceOver. We structure landmarks and headings, complete the accessibility metadata, and write descriptive alt text for diagrams and artwork.</p></details>
+      <details name="faq"><summary>When should I choose fixed layout?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Choose it when text must stay in an exact position over artwork, as in illustrated children's books, comics, graphic novels and some textbooks. Reflowable ePUB suits novels, non-fiction and other text-led books.</p></details>
+      <details name="faq"><summary>What is in the free sample?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Send one chapter, or up to 25 pages, in any format. Within 24 to 48 hours we return an ePUB3 and a Kindle file, with a validation report and accessibility results. There is no obligation.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="con-h">
+  <svg class="contact-ring" aria-hidden="true"><use href="#rings"/></svg>
+  <div class="wrap">
+    <h2 id="con-h" class="h-xl" data-blur>Send One Chapter. See What Comes Back.</h2>
+    <div class="contact-row">
+      <p class="lead" data-rv>We convert one chapter, or up to 25 pages, free of charge. You get an ePUB3 and a Kindle file with a validation report within 24 to 48 hours.</p>
+      <div class="actions" data-rv>
+        <a class="btn btn-blue" href="#enquiry" data-magnetic>Request a Free Sample <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="link" href="#capabilities">Explore Our Capabilities</a>
+      </div>
+    </div>
+    <form class="form" id="enquiry" data-page="ePublishing enquiry" novalidate aria-label="Enquiry form">
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+      <div class="field"><label for="f-role">Your role</label><input id="f-role" name="role" autocomplete="organization-title" required aria-describedby="e-role"><p class="err" id="e-role"></p></div>
+      <div class="field"><label for="f-company">Company (optional)</label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div class="field wide"><label for="f-interest">I'm interested in</label>
+        <select id="f-interest" name="interest">
+          <option>Free sample conversion</option><option>ePublishing Services</option><option>ePUB3 and Kindle Conversion</option><option>InDesign Typesetting</option><option>Interactive eBooks</option><option>Accessible Publishing</option><option>Pre-Press and Print on Demand</option><option>Archive Digitisation</option><option>General enquiry</option><option>Business Process Outsourcing</option><option>Synthetic Data Creation</option><option>Human-in-the-Loop</option>
+        </select><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+      <div class="field wide"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="3" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-end wide">
+        <button class="btn btn-dark" type="submit" id="fSend">Send Enquiry <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+        <p class="form-status" id="fStatus" role="status"></p>
+      </div>
+    </form>
   </div>
 </section>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <div class="foot-top">
-      <h2>Test our<br><span class="serif">ePublishing</span> precision</h2>
-      <a href="https://vilpower.vercel.app/contact.html" class="btn magnetic">Request Free 1-Chapter Pilot <span class="ic">↗</span></a>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/cinematic/img/vilpower-logo.webp" width="640" height="141" loading="lazy" alt="VilPower, Empowering Rural Women">
+        <p>A global BPO, ePublishing and AI-enabled business solutions provider operating from rural India.</p>
+      </div>
+      <nav aria-label="Quick links"><h3>Quick Links</h3><a href="./">Home</a><a href="https://vilpower-eight.vercel.app/about.html">About Us</a><a href="https://vilpower-eight.vercel.app/industries.html">Industries</a><a href="./#careers">Careers</a></nav>
+      <nav aria-label="Services"><h3>Services</h3><a href="#contact" data-interest="Business Process Outsourcing">Business Process Outsourcing</a><a href="#top" aria-current="page">ePublishing Services</a><a href="https://vilpower-eight.vercel.app/ai-data-annotation.html">Data Annotation</a><a href="#contact" data-interest="Synthetic Data Creation">Synthetic Data Creation</a><a href="#contact" data-interest="Human-in-the-Loop">Human-in-the-Loop</a></nav>
+      <div><h3>Contact</h3><a href="mailto:contact@vilpower.com">contact@vilpower.com</a><p>Tamil Nadu, India</p><a href="https://www.linkedin.com/company/vilpower" target="_blank" rel="noopener">LinkedIn <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
     </div>
-    <div class="foot-cols">
-      <div><h5>Company</h5><a href="home-cinematic.html">Home</a><a href="https://vilpower.vercel.app/about.html">About</a><a href="https://vilpower.vercel.app/contact.html">Contact</a></div>
-      <div><h5>Services</h5><a href="https://vilpower.vercel.app/ai-data-annotation.html">AI Data Annotation</a><a href="e-publishing.html">ePublishing</a><a href="https://vilpower.vercel.app/lease-abstraction.html">Lease Abstraction</a></div>
-      <div><h5>Industries</h5><a href="https://vilpower.vercel.app/industries.html">Publishing</a><a href="https://vilpower.vercel.app/industries.html">Legal</a><a href="https://vilpower.vercel.app/industries.html">Real Estate</a></div>
-      <div><h5>Studio time · India</h5><div class="clock" id="clock">--:--:--</div></div>
+    <div class="foot-base">
+      <p>&copy; <span id="year">2026</span> VilPower. All rights reserved.</p>
+      <!-- Turn these into links once the approved policy pages exist. -->
+      <p><span>Privacy Policy</span><span>Terms and Conditions</span></p>
+      <a class="top-btn" href="#top" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
     </div>
-    <div class="wordmark" id="wordmark"></div>
-    <div class="foot-bottom"><span>© 2026 VilPower. All rights reserved.</span><span>Rural India → The World</span></div>
   </div>
 </footer>
-
-<script>
-(()=>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Count up */
-function count(el){if(el.dataset.done)return;el.dataset.done=1;const e=+el.dataset.count,s=el.dataset.suf||'',t0=performance.now();
-  (function f(t){const p=Math.min((t-t0)/1600,1),v=Math.round(e*(1-Math.pow(1-p,4)));el.textContent=v.toLocaleString()+s;if(p<1)requestAnimationFrame(f)})(t0)}
-$$('.hero [data-count]').forEach(count);
-
-/* Silk gradient canvas */
-const c=$('#silk'),x=c.getContext('2d');let W,H,t=0;
-function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener('resize',rs);
-const blobs=[{c:'36,87,214',r:.55,s:.7},{c:'2,145,70',r:.45,s:.5},{c:'10,163,194',r:.5,s:.9},{c:'255,106,61',r:.25,s:.6}];
-let mx=.5,my=.5;
-(function draw(){t+=reduce?0:.004;x.fillStyle='#faf8f5';x.fillRect(0,0,W,H);
-  blobs.forEach((b,i)=>{const cx=W*(.55+.32*Math.sin(t*b.s+i*1.7)+(mx-.5)*.08),cy=H*(.45+.3*Math.cos(t*b.s*1.2+i)+(my-.5)*.08),r=Math.max(W,H)*b.r;
-    const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${b.c},.22)`);g.addColorStop(1,`rgba(${b.c},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)});
-  requestAnimationFrame(draw)})();
-
-/* Cursor + magnetic */
-const cur=$('#cursor');let cx=0,cy=0,tx=0,ty=0;
-addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
-(function m(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(m)})();
-$$('.magnetic').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
-  b.addEventListener('mouseleave',()=>{b.style.transition='transform .6s cubic-bezier(.22,1,.36,1)';b.style.transform='';setTimeout(()=>b.style.transition='',600)})});
-
-/* Accordion + hover image */
-const himg=$('#himg'),hi=himg.querySelector('img');
-$$('.acc-item').forEach(it=>{const head=it.querySelector('.acc-head');
-  head.addEventListener('click',()=>{const o=it.classList.contains('open');$$('.acc-item').forEach(x=>x.classList.remove('open'));if(!o)it.classList.add('open')});
-  head.addEventListener('mouseenter',()=>{if(innerWidth<1025)return;hi.src=it.dataset.img;const t=head.querySelector('h3'),rg=document.createRange();rg.selectNodeContents(t);minX=rg.getBoundingClientRect().right+56;himg.classList.add('show')});
-  head.addEventListener('mouseleave',()=>himg.classList.remove('show'));
-  head.addEventListener('mousemove',e=>{hx=e.clientX;hy=e.clientY})});
-let hx=0,hy=0,ix=0,iy=0,minX=0;
-addEventListener('scroll',()=>himg.classList.remove('show'),{passive:true});
-(function follow(){ix+=(hx-ix)*.12;iy+=(hy-iy)*.12;const w=280,h=190,x=Math.max(20,Math.min(Math.max(ix+40,minX),innerWidth-w-20)),y=Math.min(Math.max(iy-h/2,90),innerHeight-h-20);himg.style.left=x+'px';himg.style.top=y+'px';requestAnimationFrame(follow)})();
-
-/* Tile glow */
-$$('.tile').forEach(t=>t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-r.left+'px');t.style.setProperty('--y',e.clientY-r.top+'px')}));
-
-/* Wordmark + clock */
-const wm=$('#wordmark');wm.innerHTML=[...'VILPOWER'].map(l=>`<span>${l}</span>`).join('');const wl=$$('#wordmark span');
-addEventListener('mousemove',e=>wl.forEach(s=>{const r=s.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));s.style.setProperty('--w',Math.round(Math.max(300,800-d*1.6)))}));
-setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'}),1000);
-
-/* Reveals */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.18});
-$$('.rv').forEach(el=>io.observe(el));
-
-/* Mobile menu */
-const bg=$('#burger'),mn=$('#mnav');
-if(bg&&mn){
-  const setMenu=o=>{mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''};
-  bg.addEventListener('click',()=>setMenu(!mn.classList.contains('open')));
-  mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-}
-
-/* Scroll-driven: header + process strip */
-const hd=$('#header'),proc=$('#process'),strip=$('#hstrip'),prog=$('#hprog');let last=0;
-function onScroll(){const y=scrollY;
-  hd.classList.toggle('solid',y>40);hd.classList.toggle('hide',y>last&&y>300);last=y;
-  if(!reduce){const r=proc.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1),max=Math.max(0,strip.scrollWidth-innerWidth+64);strip.style.transform=`translateX(${-p*max}px)`;prog.style.transform=`scaleX(${p})`}
-}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-})();
-</script>
 </body>
 </html>

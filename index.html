@@ -1,594 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VilPower — People-Powered BPO, ePublishing &amp; AI Solutions</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VilPower | BPO, ePublishing &amp; AI-Enabled Solutions from Rural India</title>
+<meta name="description" content="VilPower delivers secure, scalable BPO, ePublishing and AI-enabled business process solutions from rural India, backed by 16+ years of structured execution.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VilPower">
+<meta property="og:title" content="VilPower | Rooted in Rural India. Connected to the World.">
+<meta property="og:description" content="Secure, scalable BPO, ePublishing and AI-enabled business process solutions delivered from rural India.">
+<meta property="og:url" content="https://vilpower-v2.vercel.app/">
+<meta property="og:image" content="https://vilpower-v2.vercel.app/assets/cinematic/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#faf8f5; --paper:#fff; --ink:#14161f; --text:#4a4f5c; --muted:#8a8f9c; --line:#e7e3dc;
-  --blue:#2457d6; --green:#029146; --ember:#ff6a3d; --grad:linear-gradient(110deg,#2457d6 0%,#0aa3c2 45%,#029146 100%);
-  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.76,0,.24,1);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-font-smoothing:antialiased}
-body{font-family:'Manrope',sans-serif;font-size:16px;line-height:1.7;color:var(--text);background:var(--bg)}
-html,body{overflow-x:clip}
-@media (max-width:640px){.orb-wrap{width:84%;margin-inline:auto}}
-body.loading{overflow:hidden}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;color:var(--ink);font-weight:700;letter-spacing:-.035em;line-height:1.02}
-.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
-.h2{font-size:clamp(36px,5vw,72px)}
-.lead{font-size:18px;max-width:520px}
-
-/* ---------- Preloader ---------- */
-.preloader{position:fixed;inset:0;z-index:1000;background:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:40px;transition:clip-path 1.1s var(--ease-io)}
-.preloader.done{clip-path:inset(0 0 100% 0)}
-.preloader .count{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(80px,16vw,220px);color:var(--ink);line-height:.85;letter-spacing:-.05em}
-.preloader .bar{height:2px;background:var(--line);margin-top:24px;position:relative;overflow:hidden}
-.preloader .bar i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(0)}
-.preloader .tag{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-
-/* ---------- Cursor ---------- */
-.cursor{position:fixed;top:0;left:0;z-index:999;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s;display:grid;place-items:center;mix-blend-mode:multiply}
-.cursor span{font-size:12px;font-weight:700;color:#fff;opacity:0;transition:opacity .2s;letter-spacing:.04em}
-.cursor.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--blue);mix-blend-mode:normal}
-.cursor.big span{opacity:1}
-@media (hover:none),(pointer:coarse){.cursor{display:none!important}}
-@media (hover:none){.cursor{display:none}}
-
-/* ---------- Header ---------- */
-.header{position:fixed;top:0;left:0;right:0;z-index:100;transition:transform .5s var(--ease),background .3s,box-shadow .3s}
-.header.hide{transform:translateY(-100%)}
-.header.solid{background:rgba(250,248,245,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
-.nav img{height:38px;width:auto}
-.menu{display:flex;gap:32px;font-size:14px;font-weight:600;color:var(--ink)}
-.menu a{position:relative;overflow:hidden;display:inline-block;height:1.7em}
-.menu a span{display:block;transition:transform .45s var(--ease)}
-.menu a span::after{content:attr(data-t);display:block;color:var(--blue)}
-.menu a:hover span{transform:translateY(-50%)}
-.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 10px 0 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;position:relative;overflow:hidden;isolation:isolate}
-.btn::before{content:"";position:absolute;inset:0;background:var(--grad);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1;border-radius:inherit}
-.btn:hover::before{transform:none}
-.btn .ic{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .45s var(--ease)}
-.btn:hover .ic{transform:rotate(-45deg)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn.ghost .ic{background:var(--ink);color:#fff}
-.btn.ghost:hover{color:#fff;border-color:transparent}
-.nav .btn{height:46px;font-size:14px;padding-left:22px}
-.nav .btn .ic{width:30px;height:30px}
-.burger{display:none;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
-.mobile-nav{position:fixed;inset:0;z-index:99;background:rgba(250,248,245,.98);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;gap:20px;padding:100px 32px 48px;opacity:0;pointer-events:none;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.mobile-nav.open{opacity:1;pointer-events:auto;transform:none}
-.mobile-nav a.m-link{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,6vw,40px);font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.15}
-.mobile-nav .btn{margin-top:12px;align-self:flex-start}
-@media (min-width:1025px){.mobile-nav{display:none!important}}
-
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:100vh;padding:150px 0 60px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-#silk{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero h1{font-size:clamp(52px,9.2vw,148px);font-weight:800;letter-spacing:-.05em;line-height:.92}
-.hero h1 .serif{font-weight:400;letter-spacing:-.02em}
-.line{display:block;overflow:hidden;padding-bottom:.06em}
-.line > span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
-.ready .line > span{transform:none}
-.hero-bottom{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:20px;align-items:end;margin-top:60px}
-.hero-bottom .lead{margin-bottom:24px}
-.stat-card{background:rgba(255,255,255,.65);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:24px;box-shadow:0 20px 40px -24px rgba(20,22,31,.2)}
-.stat-card b{display:block;font-family:'Bricolage Grotesque';font-size:48px;font-weight:700;color:var(--ink);letter-spacing:-.04em;line-height:1}
-.stat-card small{font-size:14px;color:var(--text)}
-.fade{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
-.ready .fade,.fade.in{opacity:1;transform:none}
-
-/* ---------- Marquee ---------- */
-.marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--paper)}
-.track{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.track span{font-family:'Bricolage Grotesque';font-size:clamp(28px,3.4vw,48px);font-weight:600;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:56px}
-.track span::after{content:"✦";font-size:.6em;background:var(--grad);-webkit-background-clip:text;color:transparent}
-.track .serif{font-weight:400}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* ---------- About ---------- */
-section{position:relative}
-.about{padding:160px 0}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.orb-wrap{position:relative;aspect-ratio:1;max-width:520px;width:100%;perspective:900px}
-.orb-tilt{position:absolute;inset:0;transition:transform .8s var(--ease);transform-style:preserve-3d}
-.orb{position:absolute;inset:14%;animation:morph 9s ease-in-out infinite,floaty 7s ease-in-out infinite;overflow:hidden;box-shadow:0 70px 120px -40px rgba(36,87,214,.55),inset -30px -40px 80px rgba(2,60,40,.35),inset 30px 30px 60px rgba(255,255,255,.5)}
-.orb .liq{position:absolute;inset:-40%;background:conic-gradient(from 0deg,#2457d6,#0aa3c2,#029146,#7fb3ff,#2457d6,#ff8a5c,#2457d6);filter:blur(30px);animation:spin 10s linear infinite}
-.orb .liq.two{inset:-20%;background:radial-gradient(circle at 30% 70%,#029146 0,transparent 45%),radial-gradient(circle at 75% 30%,#a9c8ff 0,transparent 40%);filter:blur(20px);animation:spin 14s linear infinite reverse;mix-blend-mode:screen}
-.orb .shine{position:absolute;width:45%;height:35%;left:18%;top:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent);filter:blur(6px);animation:shine 6s ease-in-out infinite}
-.ring{position:absolute;inset:4%;border-radius:50%;border:1.5px dashed rgba(36,87,214,.35);animation:spin 30s linear infinite}
-.ring.r2{inset:-2%;border:1px solid rgba(2,145,70,.18);border-top-color:rgba(2,145,70,.7);animation-duration:12s;animation-direction:reverse}
-.sat{position:absolute;inset:0;animation:spin var(--t,14s) linear infinite;animation-delay:var(--dl,0s)}
-.sat i{position:absolute;top:var(--top,2%);left:50%;width:var(--s,18px);height:var(--s,18px);border-radius:50%;background:var(--c,#2457d6);box-shadow:0 0 0 6px rgba(255,255,255,.6),0 8px 20px rgba(36,87,214,.4)}
-.orb-label{position:absolute;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border:1px solid #fff;box-shadow:0 12px 30px -12px rgba(20,22,31,.25);font-size:13px;font-weight:700;color:var(--ink);animation:floaty 6s ease-in-out infinite;white-space:nowrap}
-.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.route path{fill:none;stroke:url(#none);stroke:#2457d6;stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:6 8;animation:dash 3s linear infinite}
-.route circle{fill:#029146;filter:drop-shadow(0 0 6px rgba(2,145,70,.8))}
-@keyframes dash{to{stroke-dashoffset:-56}}
-.mini-chart{position:absolute;left:-6%;top:48%;width:170px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid #fff;box-shadow:0 12px 30px -12px rgba(20,22,31,.25);animation:floaty 7s ease-in-out infinite -2s}
-.mini-chart small{display:block;font-size:11px;font-weight:700;color:var(--ink);margin-bottom:8px}
-.mini-chart .bars{display:flex;align-items:end;gap:6px;height:56px}
-.mini-chart i{flex:1;border-radius:4px 4px 2px 2px;background:var(--grad);height:var(--h);transform-origin:bottom;animation:grow 2.4s var(--ease) infinite alternate}
-.mini-chart i:nth-child(2){animation-delay:.15s}.mini-chart i:nth-child(3){animation-delay:.3s}.mini-chart i:nth-child(4){animation-delay:.45s}.mini-chart i:nth-child(5){animation-delay:.6s}
-@keyframes grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-@media(max-width:640px){.mini-chart{display:none}.orb-label{font-size:11px;padding:7px 11px}}
-@keyframes morph{0%,100%{border-radius:50% 50% 50% 50%/50% 50% 50% 50%}25%{border-radius:60% 40% 55% 45%/45% 60% 40% 55%}50%{border-radius:42% 58% 40% 60%/58% 42% 60% 40%}75%{border-radius:55% 45% 62% 38%/40% 55% 45% 60%}}
-@keyframes floaty{50%{translate:0 -16px}}
-@keyframes shine{50%{transform:translate(18%,10%) scale(1.15);opacity:.7}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.about .scrub{font-family:'Bricolage Grotesque';font-size:clamp(26px,2.8vw,40px);font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
-.scrub .w{opacity:.15;transition:opacity .25s linear}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
-.nums b{display:block;font-family:'Bricolage Grotesque';font-size:44px;color:var(--ink);line-height:1;letter-spacing:-.04em}
-.nums small{font-size:14px}
-
-/* ---------- Services accordion ---------- */
-.services{padding:140px 0;background:var(--paper)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
-.acc{border-top:1px solid var(--line)}
-.acc-item{border-bottom:1px solid var(--line);position:relative}
-.acc-head{cursor:pointer}
-.acc-head{display:grid;grid-template-columns:80px 1fr auto;align-items:center;padding:34px 0;gap:20px}
-.acc-head em{font-style:normal;font-size:14px;color:var(--muted);font-weight:600}
-.acc-head h3{font-size:clamp(28px,3.6vw,52px);font-weight:600;transition:transform .5s var(--ease),color .3s}
-.acc-item:hover h3{transform:translateX(16px)}
-.acc-item.open h3{color:var(--blue)}
-.plus{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,border-color .3s}
-.acc-item.open .plus{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:#fff}
-.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
-.acc-item.open .acc-body{grid-template-rows:1fr}
-.acc-body > div{overflow:hidden}
-.acc-inner{display:grid;grid-template-columns:80px 1fr 1fr;gap:20px;padding-bottom:40px}
-.acc-inner p{font-size:17px;max-width:520px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
-.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink)}
-.hover-img{position:fixed;top:0;left:0;width:280px;height:190px;border-radius:18px;overflow:hidden;pointer-events:none;z-index:90;opacity:0;background:linear-gradient(160deg,#eaf1ff,#e6f6ee);border:1px solid #fff;transform:scale(.7) rotate(-6deg);transform-origin:left center;transition:opacity .35s var(--ease),transform .5s var(--ease);box-shadow:0 30px 60px -20px rgba(20,22,31,.35)}
-.hover-img.show{opacity:1;transform:scale(1) rotate(-2deg)}
-.hover-img img{width:100%;height:100%;object-fit:cover;transition:filter .4s}
-@media (max-width:1024px),(hover:none){.hover-img{display:none!important}}
-
-/* ---------- Process (pinned horizontal) ---------- */
-.process{height:300vh;background:var(--bg)}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.hstrip{display:flex;gap:28px;padding-left:max(32px,calc((100vw - 1320px)/2 + 32px));will-change:transform}
-.step{flex:0 0 min(440px,80vw);height:440px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
-.step b{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:110px;line-height:.8;background:var(--grad);-webkit-background-clip:text;color:transparent}
-.step h3{font-size:34px;margin-bottom:12px}
-.progress{height:2px;background:var(--line);margin:56px max(32px,calc((100vw - 1320px)/2 + 32px)) 0}
-.progress i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
-
-/* ---------- Work stack ---------- */
-.work{padding:140px 0 60px}
-.stack{display:grid;gap:0}
-.card-w{position:sticky;top:110px;height:72vh;min-height:480px;border-radius:32px;overflow:hidden;margin-bottom:6vh;display:grid;grid-template-columns:1fr 1.1fr;background:var(--paper);border:1px solid var(--line);box-shadow:0 -20px 60px -30px rgba(20,22,31,.25);transform-origin:center top}
-.card-w .info{padding:48px;display:flex;flex-direction:column;justify-content:space-between}
-.card-w h3{font-size:clamp(32px,3.6vw,56px)}
-.card-w .meta{display:flex;gap:28px;font-size:14px}
-.card-w .meta b{display:block;font-family:'Bricolage Grotesque';font-size:32px;color:var(--ink)}
-.card-w .pic{background:linear-gradient(160deg,#eaf1ff,#e6f6ee);display:grid;place-items:center;overflow:hidden}
-.card-w .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.card-w:hover .pic img{transform:scale(1.05)}
-
-/* ---------- Clients ---------- */
-.clients{padding:120px 0}
-.logo-wall{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:56px}
-.tile{aspect-ratio:2/1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);perspective:800px;position:relative;overflow:hidden}
-.tile .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--ease)}
-.tile:hover .in{transform:rotateX(180deg)}
-.tile .f,.tile .b{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;color:var(--ink);letter-spacing:-.02em}
-.tile .b{transform:rotateX(180deg);background:var(--ink);color:#fff;font-family:'Manrope';font-size:14px;font-weight:600}
-.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),rgba(36,87,214,.12),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
-.tile:hover::after{opacity:1}
-
-/* ---------- Team deck ---------- */
-.team{padding:120px 0 160px;background:var(--paper);overflow:hidden}
-.deck{position:relative;height:440px;margin-top:64px}
-.tcard{position:absolute;left:50%;top:0;width:280px;height:400px;margin-left:-140px;border-radius:24px;overflow:hidden;background:var(--bg);border:1px solid var(--line);transition:transform 1.1s var(--ease);transform:translateY(80px) rotate(0);box-shadow:0 30px 60px -30px rgba(20,22,31,.3)}
-.tcard .ph{height:72%;display:grid;place-items:end center;overflow:hidden}
-.tcard .ph img{width:100%;height:100%;object-fit:cover;object-position:center}
-.tcard .tx{padding:18px 22px}
-.tcard h4{font-family:'Bricolage Grotesque';font-size:22px;color:var(--ink)}
-.tcard small{font-size:13px;color:var(--muted)}
-.deck.dealt .tcard{transform:translateX(calc(var(--i) * 300px)) rotate(calc(var(--i) * 3deg)) translateY(calc(var(--i) * var(--i) * 6px))}
-.deck.dealt .tcard:hover{transform:translateX(calc(var(--i) * 300px)) translateY(-16px) rotate(0)}
-
-/* ---------- Journal ---------- */
-.journal{padding:140px 0}
-.posts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-top:56px}
-.post .im{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(160deg,#eaf1ff,#e6f6ee);position:relative}
-.post:first-child .im{aspect-ratio:auto;height:calc(100% - 120px)}
-.post .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.post:hover .im img{transform:scale(1.06)}
-.post .im::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--paper) 0 calc(100%/8));transform-origin:right;}
-.slices{position:absolute;inset:0;display:flex;z-index:2;pointer-events:none}
-.slices i{flex:1;background:var(--bg);transform-origin:top;transition:transform .9s var(--ease-io);transition-delay:calc(var(--k) * 60ms)}
-.post.in .slices i{transform:scaleY(0)}
-.post .im::after{display:none}
-.post small{display:block;margin-top:20px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.post h3{font-size:26px;margin-top:8px;line-height:1.15;transition:color .3s}
-.post:hover h3{color:var(--blue)}
-
-/* ---------- CTA + Footer curtain ---------- */
-main{position:relative;z-index:2;background:var(--bg);box-shadow:0 40px 80px -40px rgba(20,22,31,.25);border-radius:0 0 40px 40px}
-.footer{position:sticky;bottom:0;z-index:1;background:var(--ink);color:#c5c9d4;padding:120px 0 40px;overflow:hidden}
-.footer h2{color:#fff;font-size:clamp(44px,7vw,110px)}
-.foot-top{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
-.footer .btn{background:#fff;color:var(--ink)}
-.footer .btn .ic{background:var(--ink);color:#fff}
-.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:80px 0 60px;font-size:15px}
-.foot-cols h5{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7d8394;margin-bottom:16px;font-weight:600}
-.foot-cols a{display:block;padding:4px 0;transition:color .3s,transform .3s}
-.foot-cols a:hover{color:#fff;transform:translateX(4px)}
-.clock{font-family:'Bricolage Grotesque';font-size:28px;color:#fff}
-.wordmark{display:flex;justify-content:space-between;font-family:'Bricolage Grotesque';font-size:clamp(70px,17vw,280px);line-height:.8;color:#fff;letter-spacing:-.05em;user-select:none}
-.wordmark span{font-variation-settings:"wght" var(--w,300);font-weight:var(--w,300);transition:font-weight .25s}
-.foot-bottom{display:flex;justify-content:space-between;margin-top:40px;font-size:13px;color:#7d8394}
-.totop{position:fixed;right:28px;bottom:28px;z-index:95;width:56px;height:56px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(20,22,31,.3);opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s var(--ease);cursor:pointer;border:0}
-.totop.show{opacity:1;transform:none}
-.totop svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
-.totop circle{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:163;stroke-dashoffset:163}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:1024px){
-  .menu,.nav .btn{display:none}
-  .burger{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink)}
-  .hero-bottom{grid-template-columns:1fr 1fr}
-  .hero-bottom > div:first-child{grid-column:1/-1}
-  .about-grid,.card-w{grid-template-columns:1fr}
-  .card-w{position:relative;top:auto;height:auto;min-height:0;margin-bottom:28px;transform:none!important;filter:none!important}
-  .card-w .info{padding:32px;gap:24px}
-  .card-w .pic{aspect-ratio:16/10;min-height:220px}
-  .posts{grid-template-columns:1fr}
-  .post:first-child .im{aspect-ratio:4/3;height:auto}
-  .logo-wall{grid-template-columns:repeat(2,1fr)}
-  .foot-cols{grid-template-columns:1fr 1fr;margin:48px 0 40px}
-  .deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;height:auto;padding:8px 4px 20px;-webkit-overflow-scrolling:touch}
-  .tcard{position:relative;left:auto;top:auto;margin-left:0;flex:0 0 260px;height:360px;transform:none!important;scroll-snap-align:center}
-  .footer{position:relative;padding:80px 0 32px}
-}
-@media (max-width:640px){
-  .wrap{padding:0 20px}
-  .hero{padding:120px 0 40px}
-  .hero-bottom{grid-template-columns:1fr;margin-top:36px}
-  .about,.services,.clients,.journal{padding:72px 0}
-  .work{padding:72px 0 32px}
-  .team{padding:72px 0 80px}
-  .sec-head{margin-bottom:36px;gap:20px}
-  .orb-wrap{width:100%;max-width:320px;margin-inline:auto}
-  .orb-label{font-size:11px;padding:6px 10px}
-  .acc-head{grid-template-columns:36px 1fr auto;padding:22px 0;gap:12px}
-  .acc-head h3{font-size:22px}
-  .plus{width:40px;height:40px}
-  .acc-inner{grid-template-columns:1fr}
-  .acc-inner > :first-child{display:none}
-  .step{height:320px;padding:28px}
-  .step b{font-size:72px}
-  .step h3{font-size:26px}
-  .progress{margin:28px 20px 0}
-  .nums{grid-template-columns:1fr 1fr 1fr;gap:12px}
-  .nums b{font-size:30px}
-  .card-w .info{padding:24px}
-  .card-w .meta{gap:18px;flex-wrap:wrap}
-  .foot-cols{grid-template-columns:1fr;gap:24px}
-  .foot-bottom{flex-direction:column;gap:8px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .line > span,.fade,.rv{transform:none;opacity:1}
-  .process{height:auto}.pin{position:relative;height:auto;padding:100px 0}.hstrip{overflow-x:auto}
-}
-</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.className='js';</script>
+<link rel="preload" href="assets/cinematic/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/cinematic/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/cinematic/css/cinematic.css">
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/scroll-trigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="assets/cinematic/js/cinematic.js" defer></script>
 </head>
-<body class="loading">
+<body>
+<a class="skip" href="#why">Skip to content</a>
 
-<div class="preloader" id="pre">
-  <div class="tag"><span>VilPower</span><span>People × Technology</span></div>
-  <div class="count"><span id="pct">0</span>%</div>
-  <div class="bar"><i id="pbar"></i></div>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><polyline points="16 11 18 13 22 9" /></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+  <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+  <symbol id="rings" viewBox="0 0 200 180"><g fill="none" stroke="currentColor"><ellipse class="r1" pathLength="1" cx="100" cy="90" rx="92" ry="74" transform="rotate(-24 100 90)"/><ellipse class="r2" pathLength="1" cx="103" cy="92" rx="86" ry="76" transform="rotate(-40 103 92)"/></g></symbol>
+  <clipPath id="wordClip" data-width="3878" data-pivot="937.5 344 221 688" data-solid="4" data-row="3" clipPathUnits="userSpaceOnUse">
+    <path clip-rule="evenodd" d="M244 688 0 0H236L374 460H378L517 0H743L500 688Z"/>
+    <path clip-rule="evenodd" d="M827 688V0H1048V688Z"/>
+    <path clip-rule="evenodd" d="M1188 0H1409V512H1762V688H1188Z"/>
+    <path clip-rule="evenodd" d="M606 976V989Q606 1053 578 1105Q550 1157 500 1186Q450 1216 386 1216H221V1438H0V750H386Q450 750 500 780Q550 809 578 860Q606 912 606 976ZM221 1055H312Q347 1055 364 1037Q382 1019 382 988V980Q382 948 364 930Q347 913 312 913H221Z"/>
+    <path clip-rule="evenodd" d="M1418 1094Q1418 1268 1321 1359Q1224 1450 1046 1450Q868 1450 772 1360Q675 1269 675 1094Q675 919 772 828Q868 738 1046 738Q1224 738 1321 829Q1418 920 1418 1094Z"/>
+    <path clip-rule="evenodd" d="M2036 1438 1947 1019H1943L1854 1438H1611L1450 750H1680L1759 1140H1763L1841 750H2059L2142 1140H2146L2220 750H2440L2279 1438Z"/>
+    <path clip-rule="evenodd" d="M2501 750H3096V915H2722V1010H3042V1168H2722V1273H3103V1438H2501Z"/>
+    <path clip-rule="evenodd" d="M3725 1150 3878 1438H3630L3508 1187H3426V1438H3205V750H3626Q3700 750 3752 778Q3805 807 3832 856Q3858 904 3858 961Q3858 1024 3824 1075Q3790 1126 3725 1150ZM3571 907H3426V1034H3571Q3597 1034 3615 1016Q3633 997 3633 970Q3633 943 3615 925Q3597 907 3571 907Z"/>
+
+  </clipPath>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/cinematic/img/vilpower-logo.webp" width="640" height="141" alt="">
+  <span class="loader-line"></span>
 </div>
-<div class="cursor" id="cursor"><span>View</span></div>
-<div class="hover-img" id="himg"><img src="img/mobility-pod.jpg" alt="AI Data Annotation Pod"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
 <header class="header" id="header">
-  <div class="wrap nav">
-    <a href="#"><img src="assets/figma-home4/logo.png" alt="VilPower"></a>
-    <nav class="menu">
-      <a href="home-cinematic.html"><span data-t="Home">Home</span></a>
-      <a href="#about"><span data-t="About">About</span></a>
-      <a href="#services"><span data-t="Services">Services</span></a>
-      <a href="e-publishing.html"><span data-t="ePublishing">ePublishing</span></a>
-      <a href="#work"><span data-t="Work">Work</span></a>
-      <a href="https://vilpower.vercel.app/industries.html"><span data-t="Industries">Industries</span></a>
-      <a href="https://vilpower.vercel.app/contact.html"><span data-t="Contact">Contact</span></a>
+  <div class="header-in">
+    <a class="logo" href="#top" aria-label="VilPower home"><img src="assets/cinematic/img/vilpower-logo.webp" width="640" height="141" alt="VilPower, Empowering Rural Women"></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" data-nav="top" class="is-current">Home</a>
+      <a href="#about" data-nav="about">About Us</a>
+      <button type="button" data-nav="services" id="megaBtn" aria-expanded="false" aria-controls="mega">Services <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      <a href="#industries" data-nav="industries">Industries</a>
+      <a href="#careers" data-nav="careers">Careers</a>
     </nav>
-    <a href="https://vilpower.vercel.app/contact.html" class="btn magnetic">Claim 50-Record Pilot <span class="ic">↗</span></a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav">Menu</button>
+    <a class="btn btn-dark header-cta" href="#contact" data-magnetic>Let's Connect <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+  <div class="mega" id="mega">
+    <div class="mega-in wrap">
+      <div class="mega-intro">
+        <p class="mega-title">Solutions that move businesses forward.</p>
+        <a class="link" href="#services">See all capabilities <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+      <ul>
+        <li><a href="#contact" data-interest="Business Process Outsourcing"><b>01</b>Business Process Outsourcing <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li><a href="e-publishing.html"><b>02</b>ePublishing Services <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li><a href="https://vilpower-eight.vercel.app/ai-data-annotation.html"><b>03</b>Data Annotation <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li><a href="#contact" data-interest="Synthetic Data Creation"><b>04</b>Synthetic Data Creation <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li><a href="#contact" data-interest="Human-in-the-Loop"><b>05</b>Human-in-the-Loop <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+      </ul>
+    </div>
   </div>
 </header>
-<nav class="mobile-nav" id="mnav" aria-label="Mobile navigation">
-  <a href="home-cinematic.html" class="m-link">Home</a>
-  <a href="#about" class="m-link">About</a>
-  <a href="#services" class="m-link">Services</a>
-  <a href="e-publishing.html" class="m-link">ePublishing</a>
-  <a href="#work" class="m-link">Work</a>
-  <a href="https://vilpower.vercel.app/industries.html" class="m-link">Industries</a>
-  <a href="https://vilpower.vercel.app/contact.html" class="m-link">Contact</a>
-  <a href="https://vilpower.vercel.app/contact.html" class="btn">Claim 50-Record Pilot <span class="ic">↗</span></a>
-</nav>
 
-<main>
-<!-- HERO -->
-<section class="hero">
-  <canvas id="silk"></canvas>
-  <div class="wrap">
-    <span class="eyebrow fade" style="--d:.2s">BPO · ePublishing · AI-Enabled Delivery</span>
-    <h1 style="margin-top:28px">
-      <span class="line"><span style="transition-delay:.1s">Empowering global</span></span>
-      <span class="line"><span style="transition-delay:.2s">business through</span></span>
-      <span class="line"><span style="transition-delay:.3s"><span class="serif grad">people</span> &amp; technology</span></span>
-    </h1>
-  </div>
-  <div class="wrap hero-bottom">
-    <div class="fade" style="--d:.6s">
-      <p class="lead">Secure, scalable BPO, ePublishing and AI-enabled business processes — delivered by trained talent from rural India to the world.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a href="https://vilpower.vercel.app/contact.html" class="btn magnetic">Request a Proposal <span class="ic">↗</span></a>
-        <a href="#services" class="btn ghost magnetic">Our Services <span class="ic">↓</span></a>
-      </div>
-    </div>
-    <div class="stat-card fade" style="--d:.75s"><b data-count="16" data-suf="+">0</b><small>Years of experience</small></div>
-    <div class="stat-card fade" style="--d:.85s"><b data-count="56000" data-suf="+">0</b><small>Projects delivered</small></div>
-    <div class="stat-card fade" style="--d:.95s"><b data-count="99" data-suf="%">0</b><small>Quality accuracy</small></div>
-  </div>
-</section>
-
-<div class="marquee">
-  <div class="track">
-    <span>Data Annotation</span><span class="serif">ePublishing</span><span>Lease Abstraction</span><span class="serif">XML &amp; STM</span><span>Legal Data Intelligence</span><span class="serif">Content Operations</span>
-    <span>Data Annotation</span><span class="serif">ePublishing</span><span>Lease Abstraction</span><span class="serif">XML &amp; STM</span><span>Legal Data Intelligence</span><span class="serif">Content Operations</span>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <nav aria-label="Mobile">
+    <a href="#top">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#services">Services</a>
+    <a href="#industries">Industries</a>
+    <a href="#careers">Careers</a>
+  </nav>
+  <div class="menu-foot">
+    <p>Rooted in Rural India.<br>Connected to the World.</p>
+    <a class="btn btn-dark" href="#contact">Let's Connect <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
   </div>
 </div>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="wrap about-grid">
-    <div class="orb-wrap rv" id="orbwrap"><div class="orb-tilt" id="orbtilt">
-      <div class="ring"></div><div class="ring r2"></div>
-      <div class="sat" style="--t:16s"><i></i></div>
-      <div class="sat" style="--t:22s;--dl:-8s"><i style="--s:12px;--c:#029146;--top:6%"></i></div>
-      <div class="sat" style="--t:28s;--dl:-15s"><i style="--s:10px;--c:#ff6a3d;--top:0"></i></div>
-      <div class="orb" id="orb"><div class="liq"></div><div class="liq two"></div><div class="shine"></div></div>
-      <span class="orb-label" style="top:16%;left:-2%">🤝 Human judgement</span>
-      <span class="orb-label" style="bottom:14%;right:-4%;animation-delay:-3s">⚡ AI-powered workflows</span>
-      <span class="orb-label" style="top:-2%;right:10%;animation-delay:-1.5s">✅ 99% quality</span>
-      <span class="orb-label" style="bottom:-2%;left:8%;animation-delay:-4.5s">📍 Rural India → 🌍 10 countries</span>
-      <svg class="route" viewBox="0 0 520 520" aria-hidden="true"><path d="M60 470 C 120 300, 380 560, 470 90"/><circle r="6"><animateMotion dur="5s" repeatCount="indefinite" path="M60 470 C 120 300, 380 560, 470 90"/></circle></svg>
-      <div class="mini-chart"><small>Scale without overheads</small><div class="bars"><i style="--h:30%"></i><i style="--h:48%"></i><i style="--h:62%"></i><i style="--h:80%"></i><i style="--h:96%"></i></div></div>
-    </div></div>
-    <div>
-      <span class="eyebrow rv">About VilPower</span>
-      <p class="scrub" id="scrub" style="margin-top:24px">We build dedicated teams in rural India that combine human judgement with AI-powered workflows — so global businesses can scale operations without scaling overheads, and without compromising on quality.</p>
-      <div class="nums rv">
-        <div><b data-count="2000" data-suf="+">0</b><small>Skilled people</small></div>
-        <div><b data-count="10">0</b><small>Countries served</small></div>
-        <div><b data-count="10" data-suf="M+">0</b><small>Pages processed</small></div>
+<main id="top">
+
+<!-- Hero and corporate film share one pinned stage. The word is a clip on the film; scrolling opens it to full screen. -->
+<section class="hero" id="hero" aria-label="VilPower">
+  <div class="stage" id="stage">
+    <div class="hero-panel" id="heroPanel" aria-hidden="true"></div>
+    <div class="hero-media" id="heroMedia">
+      <picture>
+        <source type="image/avif" media="(max-width: 700px)" srcset="assets/cinematic/img/film-poster-854.avif">
+        <source type="image/webp" media="(max-width: 700px)" srcset="assets/cinematic/img/film-poster-854.webp">
+        <source type="image/avif" srcset="assets/cinematic/img/film-poster-1600.avif">
+        <img src="assets/cinematic/img/film-poster-1600.webp" width="1600" height="900" alt="" fetchpriority="high">
+      </picture>
+      <video id="film" muted loop playsinline preload="none" aria-label="Film of teams at work on annotation, publishing and data processing" data-src="assets/cinematic/video/vilpower-film-1600.mp4" data-src-small="assets/cinematic/video/vilpower-film-854.mp4"></video>
+      <div class="hero-tint" id="heroTint"></div>
+      <div class="hero-dim" id="heroDim"></div>
+    </div>
+    <svg class="hero-o" id="heroO" aria-hidden="true"><path d="M1418 1094Q1418 1268 1321 1359Q1224 1450 1046 1450Q868 1450 772 1360Q675 1269 675 1094Q675 919 772 828Q868 738 1046 738Q1224 738 1321 829Q1418 920 1418 1094ZM901 1062V1126Q901 1199 938 1242Q975 1285 1046 1285Q1117 1285 1154 1242Q1192 1199 1192 1126V1062Q1192 989 1154 946Q1117 903 1046 903Q975 903 938 946Q901 989 901 1062Z"/></svg>
+
+    <div class="hero-rings" id="heroRings" aria-hidden="true">
+      <svg class="ring-small"><use href="#rings"/></svg>
+      <svg class="ring-big"><use href="#rings"/></svg>
+    </div>
+
+    <div class="hero-content" id="heroContent">
+      <div class="hero-type" id="heroType">
+        <svg class="hero-fallback" viewBox="0 0 3878 1450" aria-hidden="true"><path fill="#1b45bd" fill-rule="evenodd" d="M244 688 0 0H236L374 460H378L517 0H743L500 688Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M827 688V0H1048V688Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M1188 0H1409V512H1762V688H1188Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M606 976V989Q606 1053 578 1105Q550 1157 500 1186Q450 1216 386 1216H221V1438H0V750H386Q450 750 500 780Q550 809 578 860Q606 912 606 976ZM221 1055H312Q347 1055 364 1037Q382 1019 382 988V980Q382 948 364 930Q347 913 312 913H221Z"/><path fill="#029146" fill-rule="evenodd" d="M1418 1094Q1418 1268 1321 1359Q1224 1450 1046 1450Q868 1450 772 1360Q675 1269 675 1094Q675 919 772 828Q868 738 1046 738Q1224 738 1321 829Q1418 920 1418 1094ZM901 1062V1126Q901 1199 938 1242Q975 1285 1046 1285Q1117 1285 1154 1242Q1192 1199 1192 1126V1062Q1192 989 1154 946Q1117 903 1046 903Q975 903 938 946Q901 989 901 1062Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M2036 1438 1947 1019H1943L1854 1438H1611L1450 750H1680L1759 1140H1763L1841 750H2059L2142 1140H2146L2220 750H2440L2279 1438Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M2501 750H3096V915H2722V1010H3042V1168H2722V1273H3103V1438H2501Z"/><path fill="#1b45bd" fill-rule="evenodd" d="M3725 1150 3878 1438H3630L3508 1187H3426V1438H3205V750H3626Q3700 750 3752 778Q3805 807 3832 856Q3858 904 3858 961Q3858 1024 3824 1075Q3790 1126 3725 1150ZM3571 907H3426V1034H3571Q3597 1034 3615 1016Q3633 997 3633 970Q3633 943 3615 925Q3597 907 3571 907Z"/></svg>
+      </div>
+      <p class="hero-side"><span>Rooted in Rural India.<br>Connected to the World.</span></p>
+      <div class="hero-foot">
+        <h1><span class="sr">VilPower: </span>Secure, Scalable BPO, ePublishing, and AI-Enabled Business Process Solutions Delivered from Rural India.</h1>
+        <div class="hero-text">
+          <p>Built on structured processes, trained talent, and stringent quality frameworks, VilPower delivers secure, timely, and cost-effective execution across BPO, ePublishing, and AI services.</p>
+          <div class="actions">
+            <a class="btn btn-dark" href="#services" data-magnetic>Explore Our Services</a>
+            <a class="link" href="#contact">Let's Connect <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <button class="play hero-play" id="heroPlay" type="button" aria-label="Watch the film"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <span class="scroll-cue" aria-hidden="true"><i></i>Scroll</span>
+    </div>
+
+    <div class="film-copy" id="filmCopy">
+      <div class="wrap">
+        <h2><span>People.</span> <span>Process.</span> <span>Technology.</span></h2>
+        <button class="play film-toggle" id="filmToggle" type="button" aria-label="Pause film"><span class="i-pause"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></span><span class="i-play"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span></button>
+      </div>
+      <span class="film-cue" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="why sec" id="why" aria-labelledby="why-h">
+  <svg class="corner-ring" aria-hidden="true"><use href="#rings"/></svg>
+  <div class="wrap">
+    <div class="head-center">
+      <p class="label" data-rv>The VilPower Advantage</p>
+      <h2 id="why-h" data-blur>Built on Trust.<br>Driven by Excellence.</h2>
+    </div>
+    <div class="feats" id="feats">
+      <article class="feat is-active" data-rv>
+        <svg class="feat-ring" viewBox="0 0 380 360" aria-hidden="true"><path class="r1" pathLength="1" d="M200 14C300 8 372 78 366 178C360 278 262 350 160 342C66 334 8 262 16 172C24 84 104 20 200 14Z"/><path class="r2" pathLength="1" d="M196 26C290 16 356 92 354 180C352 272 256 338 166 334C78 328 24 256 28 178C34 98 110 34 196 26Z"/></svg>
+        <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+        <h3>Proven Operational &amp; Quality Discipline</h3>
+        <p>16+ years of structured execution, quality controls, and reliable delivery across data, traditional BPO services, and publishing workflows.</p>
+        <a class="orb" href="#services" aria-label="Explore our capabilities">Explore</a>
+      </article>
+      <article class="feat" data-rv>
+        <svg class="feat-ring" viewBox="0 0 380 360" aria-hidden="true"><path class="r1" pathLength="1" d="M200 14C300 8 372 78 366 178C360 278 262 350 160 342C66 334 8 262 16 172C24 84 104 20 200 14Z"/><path class="r2" pathLength="1" d="M196 26C290 16 356 92 354 180C352 272 256 338 166 334C78 328 24 256 28 178C34 98 110 34 196 26Z"/></svg>
+        <span class="icon icon-blue"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>
+        <h3>Purpose-Driven Team</h3>
+        <p>Experience supporting projects across 10 countries—including the US, UK, France, Australia, and Germany—with a dedicated workforce focused on a smooth delivery experience.</p>
+        <a class="orb" href="#global" aria-label="Explore our global reach">Explore</a>
+      </article>
+      <article class="feat" data-rv>
+        <svg class="feat-ring" viewBox="0 0 380 360" aria-hidden="true"><path class="r1" pathLength="1" d="M200 14C300 8 372 78 366 178C360 278 262 350 160 342C66 334 8 262 16 172C24 84 104 20 200 14Z"/><path class="r2" pathLength="1" d="M196 26C290 16 356 92 354 180C352 272 256 338 166 334C78 328 24 256 28 178C34 98 110 34 196 26Z"/></svg>
+        <span class="icon icon-blue"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+        <h3>Evolving Digital &amp; AI Capabilities</h3>
+        <p>Expanding from core data services into ePublishing, data annotation, synthetic data creation, and Human-in-the-Loop solutions.</p>
+        <a class="orb" href="https://vilpower-eight.vercel.app/ai-data-annotation.html" aria-label="Explore our AI services">Explore</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="about-grid">
+    <div class="about-copy">
+      <p class="label" data-rv>About VilPower</p>
+      <h2 id="about-h" data-blur>Local Roots.<br>Global Impact.</h2>
+      <p class="lead" data-rv>From rural India to global businesses, VilPower brings together skilled people, structured processes and evolving technology to deliver dependable business solutions.</p>
+      <div data-rv><a class="btn btn-blue" href="https://vilpower-eight.vercel.app/about.html" data-magnetic>Discover Our Story <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+    </div>
+    <div class="about-right">
+      <svg class="about-ring" aria-hidden="true"><use href="#rings"/></svg>
+      <div class="shot" data-shot>
+        <picture>
+          <source type="image/avif" srcset="assets/cinematic/img/about-640.avif 640w, assets/cinematic/img/about-900.avif 900w" sizes="(max-width: 900px) 100vw, 58vw">
+          <img src="assets/cinematic/img/about-900.webp" width="900" height="670" loading="lazy" alt="Two colleagues working on laptops in a bright open office">
+        </picture>
+      </div>
+      <dl class="stats">
+        <div data-rv><dt>Years of Experience</dt><dd><span data-count="16">16</span>+</dd></div>
+        <div data-rv><dt>Countries Supported</dt><dd><span data-count="10">10</span></dd></div>
+        <div data-rv><dt>Core Service Areas</dt><dd><span data-count="3">3</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="services sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap head-center">
+    <p class="label" data-rv>Our Capabilities</p>
+    <h2 id="svc-h" data-blur>Solutions That Move<br>Businesses <span class="u">Forward.<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14C70 5 190 3 296 9"/></svg></span></h2>
+  </div>
+  <div class="swiper" id="svcSwiper" data-cursor="Drag" aria-label="Services carousel" role="region">
+    <ul class="swiper-wrapper">
+      <li class="swiper-slide"><a class="card" href="#contact" data-interest="Business Process Outsourcing" draggable="false">
+        <span class="card-media"><picture><source type="image/avif" srcset="assets/cinematic/img/svc-bpo-560.avif"><img src="assets/cinematic/img/svc-bpo-560.webp" width="560" height="653" loading="lazy" alt="" draggable="false"></picture></span>
+        <span class="card-num">01</span>
+        <span class="card-body"><span class="icon"><svg class="i" aria-hidden="true"><use href="#i-workflow"/></svg></span><span class="card-t" role="heading" aria-level="3">Business Process Outsourcing</span><span class="card-d">Reliable, structured and scalable business process execution.</span></span>
+        <span class="card-go"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+      <li class="swiper-slide"><a class="card" href="e-publishing.html" draggable="false">
+        <span class="card-media"><picture><source type="image/avif" srcset="assets/cinematic/img/svc-epub-560.avif"><img src="assets/cinematic/img/svc-epub-560.webp" width="560" height="630" loading="lazy" alt="" draggable="false"></picture></span>
+        <span class="card-num">02</span>
+        <span class="card-body"><span class="icon icon-blue"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="card-t" role="heading" aria-level="3">ePublishing Services</span><span class="card-d">Digital publishing and content transformation solutions.</span></span>
+        <span class="card-go"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+      <li class="swiper-slide"><a class="card" href="https://vilpower-eight.vercel.app/ai-data-annotation.html" draggable="false">
+        <span class="card-media"><picture><source type="image/avif" srcset="assets/cinematic/img/svc-annotation-560.avif"><img src="assets/cinematic/img/svc-annotation-560.webp" width="560" height="651" loading="lazy" alt="" draggable="false"></picture></span>
+        <span class="card-num">03</span>
+        <span class="card-body"><span class="icon"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg></span><span class="card-t" role="heading" aria-level="3">Data Annotation</span><span class="card-d">Human-led data preparation supporting AI applications.</span></span>
+        <span class="card-go"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+      <li class="swiper-slide"><a class="card" href="#contact" data-interest="Synthetic Data Creation" draggable="false">
+        <span class="card-media"><picture><source type="image/avif" srcset="assets/cinematic/img/svc-synthetic-520.avif"><img src="assets/cinematic/img/svc-synthetic-520.webp" width="520" height="597" loading="lazy" alt="" draggable="false"></picture></span>
+        <span class="card-num">04</span>
+        <span class="card-body"><span class="icon icon-blue"><svg class="i" aria-hidden="true"><use href="#i-database"/></svg></span><span class="card-t" role="heading" aria-level="3">Synthetic Data Creation</span><span class="card-d">Data creation supporting evolving AI requirements.</span></span>
+        <span class="card-go"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+      <li class="swiper-slide"><a class="card" href="#contact" data-interest="Human-in-the-Loop" draggable="false">
+        <span class="card-media"><picture><source type="image/avif" srcset="assets/cinematic/img/svc-hitl-550.avif"><img src="assets/cinematic/img/svc-hitl-550.webp" width="550" height="599" loading="lazy" alt="" draggable="false"></picture></span>
+        <span class="card-num">05</span>
+        <span class="card-body"><span class="icon"><svg class="i" aria-hidden="true"><use href="#i-user-check"/></svg></span><span class="card-t" role="heading" aria-level="3">Human-in-the-Loop</span><span class="card-d">Combining human expertise with AI-enabled workflows.</span></span>
+        <span class="card-go"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+
+    </ul>
+  </div>
+  <div class="wrap svc-nav">
+    <div class="svc-progress" aria-hidden="true"><i id="svcBar"></i></div>
+    <div class="svc-arrows">
+      <button class="round" id="svcPrev" type="button" aria-label="Previous services"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+      <button class="round" id="svcNext" type="button" aria-label="Next services"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="global sec" id="global" aria-labelledby="glob-h">
+  <div class="wrap">
+    <div class="head-split">
+      <div>
+        <p class="label" data-rv>Global Reach</p>
+        <h2 id="glob-h" data-blur>Rooted in India.<br>Trusted Across Borders.</h2>
+      </div>
+      <p class="lead" data-rv>Experience supporting projects across 10 countries.</p>
+    </div>
+    <svg class="map" id="map" viewBox="0 0 1000 460" role="img" aria-label="Dotted world map with lines from India to the United States, United Kingdom, France, Germany and Australia">
+<path class="dots" d="M168 4h0M176.2 4h0M184.4 4h0M233.6 4h0M250 4h0M258.2 4h0M266.4 4h0M274.6 4h0M282.8 4h0M307.4 4h0M315.6 4h0M323.8 4h0M332 4h0M340.2 4h0M348.4 4h0M356.6 4h0M364.8 4h0M373 4h0M381.2 4h0M389.4 4h0M397.6 4h0M405.8 4h0M414 4h0M422.2 4h0M430.4 4h0M438.6 4h0M545.2 4h0M684.6 4h0M783 4h0M791.2 4h0M188.5 11.1h0M237.7 11.1h0M245.9 11.1h0M254.1 11.1h0M262.3 11.1h0M270.5 11.1h0M344.3 11.1h0M352.5 11.1h0M360.7 11.1h0M368.9 11.1h0M377.1 11.1h0M385.3 11.1h0M393.5 11.1h0M401.7 11.1h0M409.9 11.1h0M418.1 11.1h0M426.3 11.1h0M434.5 11.1h0M442.7 11.1h0M655.9 11.1h0M664.1 11.1h0M737.9 11.1h0M746.1 11.1h0M754.3 11.1h0M762.5 11.1h0M770.7 11.1h0M778.9 11.1h0M787.1 11.1h0M795.3 11.1h0M803.5 11.1h0M885.5 11.1h0M159.8 18.2h0M168 18.2h0M176.2 18.2h0M184.4 18.2h0M200.8 18.2h0M217.2 18.2h0M225.4 18.2h0M258.2 18.2h0M266.4 18.2h0M274.6 18.2h0M348.4 18.2h0M356.6 18.2h0M364.8 18.2h0M373 18.2h0M381.2 18.2h0M389.4 18.2h0M397.6 18.2h0M405.8 18.2h0M414 18.2h0M422.2 18.2h0M430.4 18.2h0M438.6 18.2h0M651.8 18.2h0M692.8 18.2h0M701 18.2h0M709.2 18.2h0M725.6 18.2h0M733.8 18.2h0M742 18.2h0M750.2 18.2h0M758.4 18.2h0M766.6 18.2h0M774.8 18.2h0M783 18.2h0M791.2 18.2h0M799.4 18.2h0M807.6 18.2h0M815.8 18.2h0M824 18.2h0M832.2 18.2h0M840.4 18.2h0M848.6 18.2h0M856.8 18.2h0M897.8 18.2h0M180.3 25.3h0M188.5 25.3h0M196.7 25.3h0M204.9 25.3h0M213.1 25.3h0M221.3 25.3h0M237.7 25.3h0M254.1 25.3h0M262.3 25.3h0M270.5 25.3h0M278.7 25.3h0M286.9 25.3h0M295.1 25.3h0M303.3 25.3h0M352.5 25.3h0M360.7 25.3h0M368.9 25.3h0M377.1 25.3h0M385.3 25.3h0M393.5 25.3h0M401.7 25.3h0M409.9 25.3h0M418.1 25.3h0M426.3 25.3h0M434.5 25.3h0M565.7 25.3h0M573.9 25.3h0M582.1 25.3h0M655.9 25.3h0M688.7 25.3h0M696.9 25.3h0M713.3 25.3h0M721.5 25.3h0M729.7 25.3h0M737.9 25.3h0M746.1 25.3h0M754.3 25.3h0M762.5 25.3h0M770.7 25.3h0M778.9 25.3h0M787.1 25.3h0M795.3 25.3h0M803.5 25.3h0M811.7 25.3h0M819.9 25.3h0M828.1 25.3h0M836.3 25.3h0M844.5 25.3h0M852.7 25.3h0M860.9 25.3h0M869.1 25.3h0M877.3 25.3h0M885.5 25.3h0M893.7 25.3h0M901.9 25.3h0M910.1 25.3h0M918.3 25.3h0M926.5 25.3h0M934.7 25.3h0M942.9 25.3h0M951.1 25.3h0M4 32.4h0M110.6 32.4h0M118.8 32.4h0M127 32.4h0M135.2 32.4h0M143.4 32.4h0M151.6 32.4h0M159.8 32.4h0M168 32.4h0M176.2 32.4h0M192.6 32.4h0M200.8 32.4h0M209 32.4h0M217.2 32.4h0M241.8 32.4h0M266.4 32.4h0M291 32.4h0M299.2 32.4h0M307.4 32.4h0M364.8 32.4h0M373 32.4h0M381.2 32.4h0M389.4 32.4h0M397.6 32.4h0M405.8 32.4h0M414 32.4h0M422.2 32.4h0M545.2 32.4h0M553.4 32.4h0M561.6 32.4h0M569.8 32.4h0M578 32.4h0M586.2 32.4h0M594.4 32.4h0M602.6 32.4h0M660 32.4h0M668.2 32.4h0M676.4 32.4h0M684.6 32.4h0M692.8 32.4h0M701 32.4h0M709.2 32.4h0M717.4 32.4h0M725.6 32.4h0M733.8 32.4h0M742 32.4h0M750.2 32.4h0M758.4 32.4h0M766.6 32.4h0M774.8 32.4h0M783 32.4h0M791.2 32.4h0M799.4 32.4h0M807.6 32.4h0M815.8 32.4h0M824 32.4h0M832.2 32.4h0M840.4 32.4h0M848.6 32.4h0M856.8 32.4h0M865 32.4h0M873.2 32.4h0M881.4 32.4h0M889.6 32.4h0M897.8 32.4h0M906 32.4h0M914.2 32.4h0M922.4 32.4h0M930.6 32.4h0M938.8 32.4h0M947 32.4h0M955.2 32.4h0M963.4 32.4h0M971.6 32.4h0M979.8 32.4h0M988 32.4h0M996.2 32.4h0M8.1 39.5h0M16.3 39.5h0M24.5 39.5h0M114.7 39.5h0M122.9 39.5h0M131.1 39.5h0M139.3 39.5h0M147.5 39.5h0M155.7 39.5h0M163.9 39.5h0M172.1 39.5h0M180.3 39.5h0M188.5 39.5h0M196.7 39.5h0M204.9 39.5h0M213.1 39.5h0M221.3 39.5h0M229.5 39.5h0M237.7 39.5h0M245.9 39.5h0M254.1 39.5h0M295.1 39.5h0M303.3 39.5h0M311.5 39.5h0M319.7 39.5h0M327.9 39.5h0M352.5 39.5h0M360.7 39.5h0M368.9 39.5h0M377.1 39.5h0M385.3 39.5h0M393.5 39.5h0M401.7 39.5h0M541.1 39.5h0M549.3 39.5h0M557.5 39.5h0M565.7 39.5h0M573.9 39.5h0M582.1 39.5h0M590.3 39.5h0M598.5 39.5h0M606.7 39.5h0M623.1 39.5h0M631.3 39.5h0M639.5 39.5h0M647.7 39.5h0M655.9 39.5h0M664.1 39.5h0M672.3 39.5h0M680.5 39.5h0M688.7 39.5h0M705.1 39.5h0M713.3 39.5h0M721.5 39.5h0M729.7 39.5h0M737.9 39.5h0M746.1 39.5h0M754.3 39.5h0M762.5 39.5h0M770.7 39.5h0M778.9 39.5h0M787.1 39.5h0M795.3 39.5h0M803.5 39.5h0M811.7 39.5h0M819.9 39.5h0M828.1 39.5h0M836.3 39.5h0M844.5 39.5h0M852.7 39.5h0M860.9 39.5h0M869.1 39.5h0M877.3 39.5h0M885.5 39.5h0M893.7 39.5h0M901.9 39.5h0M910.1 39.5h0M918.3 39.5h0M926.5 39.5h0M934.7 39.5h0M942.9 39.5h0M951.1 39.5h0M959.3 39.5h0M967.5 39.5h0M975.7 39.5h0M983.9 39.5h0M992.1 39.5h0M20.4 46.6h0M110.6 46.6h0M118.8 46.6h0M127 46.6h0M135.2 46.6h0M143.4 46.6h0M151.6 46.6h0M159.8 46.6h0M168 46.6h0M176.2 46.6h0M184.4 46.6h0M192.6 46.6h0M200.8 46.6h0M209 46.6h0M217.2 46.6h0M225.4 46.6h0M233.6 46.6h0M241.8 46.6h0M250 46.6h0M266.4 46.6h0M299.2 46.6h0M307.4 46.6h0M315.6 46.6h0M356.6 46.6h0M364.8 46.6h0M373 46.6h0M381.2 46.6h0M446.8 46.6h0M455 46.6h0M537 46.6h0M545.2 46.6h0M553.4 46.6h0M569.8 46.6h0M578 46.6h0M586.2 46.6h0M594.4 46.6h0M610.8 46.6h0M619 46.6h0M627.2 46.6h0M635.4 46.6h0M643.6 46.6h0M651.8 46.6h0M660 46.6h0M668.2 46.6h0M676.4 46.6h0M684.6 46.6h0M692.8 46.6h0M701 46.6h0M709.2 46.6h0M717.4 46.6h0M725.6 46.6h0M733.8 46.6h0M742 46.6h0M750.2 46.6h0M758.4 46.6h0M766.6 46.6h0M774.8 46.6h0M783 46.6h0M791.2 46.6h0M799.4 46.6h0M807.6 46.6h0M815.8 46.6h0M824 46.6h0M832.2 46.6h0M840.4 46.6h0M848.6 46.6h0M856.8 46.6h0M865 46.6h0M873.2 46.6h0M881.4 46.6h0M889.6 46.6h0M897.8 46.6h0M906 46.6h0M914.2 46.6h0M922.4 46.6h0M930.6 46.6h0M938.8 46.6h0M947 46.6h0M955.2 46.6h0M963.4 46.6h0M971.6 46.6h0M979.8 46.6h0M988 46.6h0M114.7 53.7h0M122.9 53.7h0M131.1 53.7h0M139.3 53.7h0M147.5 53.7h0M155.7 53.7h0M163.9 53.7h0M172.1 53.7h0M180.3 53.7h0M188.5 53.7h0M196.7 53.7h0M204.9 53.7h0M213.1 53.7h0M221.3 53.7h0M229.5 53.7h0M237.7 53.7h0M270.5 53.7h0M278.7 53.7h0M286.9 53.7h0M295.1 53.7h0M311.5 53.7h0M360.7 53.7h0M368.9 53.7h0M377.1 53.7h0M516.5 53.7h0M524.7 53.7h0M532.9 53.7h0M541.1 53.7h0M565.7 53.7h0M573.9 53.7h0M582.1 53.7h0M590.3 53.7h0M598.5 53.7h0M606.7 53.7h0M614.9 53.7h0M623.1 53.7h0M631.3 53.7h0M639.5 53.7h0M647.7 53.7h0M655.9 53.7h0M664.1 53.7h0M672.3 53.7h0M680.5 53.7h0M688.7 53.7h0M696.9 53.7h0M705.1 53.7h0M713.3 53.7h0M721.5 53.7h0M729.7 53.7h0M737.9 53.7h0M746.1 53.7h0M754.3 53.7h0M762.5 53.7h0M770.7 53.7h0M778.9 53.7h0M787.1 53.7h0M795.3 53.7h0M803.5 53.7h0M811.7 53.7h0M819.9 53.7h0M828.1 53.7h0M836.3 53.7h0M844.5 53.7h0M852.7 53.7h0M860.9 53.7h0M869.1 53.7h0M877.3 53.7h0M885.5 53.7h0M893.7 53.7h0M901.9 53.7h0M910.1 53.7h0M918.3 53.7h0M926.5 53.7h0M934.7 53.7h0M942.9 53.7h0M951.1 53.7h0M959.3 53.7h0M967.5 53.7h0M975.7 53.7h0M983.9 53.7h0M110.6 60.8h0M118.8 60.8h0M127 60.8h0M135.2 60.8h0M143.4 60.8h0M151.6 60.8h0M159.8 60.8h0M168 60.8h0M176.2 60.8h0M184.4 60.8h0M192.6 60.8h0M200.8 60.8h0M209 60.8h0M217.2 60.8h0M225.4 60.8h0M233.6 60.8h0M291 60.8h0M299.2 60.8h0M520.6 60.8h0M528.8 60.8h0M537 60.8h0M545.2 60.8h0M561.6 60.8h0M569.8 60.8h0M586.2 60.8h0M594.4 60.8h0M602.6 60.8h0M610.8 60.8h0M619 60.8h0M627.2 60.8h0M635.4 60.8h0M643.6 60.8h0M651.8 60.8h0M660 60.8h0M668.2 60.8h0M676.4 60.8h0M684.6 60.8h0M692.8 60.8h0M701 60.8h0M709.2 60.8h0M717.4 60.8h0M725.6 60.8h0M733.8 60.8h0M742 60.8h0M750.2 60.8h0M758.4 60.8h0M766.6 60.8h0M774.8 60.8h0M783 60.8h0M791.2 60.8h0M799.4 60.8h0M807.6 60.8h0M815.8 60.8h0M824 60.8h0M832.2 60.8h0M840.4 60.8h0M848.6 60.8h0M856.8 60.8h0M865 60.8h0M873.2 60.8h0M881.4 60.8h0M889.6 60.8h0M897.8 60.8h0M906 60.8h0M914.2 60.8h0M922.4 60.8h0M955.2 60.8h0M963.4 60.8h0M971.6 60.8h0M131.1 67.9h0M139.3 67.9h0M147.5 67.9h0M155.7 67.9h0M163.9 67.9h0M172.1 67.9h0M180.3 67.9h0M188.5 67.9h0M196.7 67.9h0M204.9 67.9h0M213.1 67.9h0M221.3 67.9h0M229.5 67.9h0M237.7 67.9h0M286.9 67.9h0M295.1 67.9h0M303.3 67.9h0M311.5 67.9h0M319.7 67.9h0M532.9 67.9h0M541.1 67.9h0M573.9 67.9h0M582.1 67.9h0M590.3 67.9h0M598.5 67.9h0M606.7 67.9h0M614.9 67.9h0M623.1 67.9h0M631.3 67.9h0M639.5 67.9h0M647.7 67.9h0M655.9 67.9h0M664.1 67.9h0M672.3 67.9h0M680.5 67.9h0M688.7 67.9h0M696.9 67.9h0M705.1 67.9h0M713.3 67.9h0M721.5 67.9h0M729.7 67.9h0M737.9 67.9h0M746.1 67.9h0M754.3 67.9h0M762.5 67.9h0M770.7 67.9h0M778.9 67.9h0M787.1 67.9h0M795.3 67.9h0M803.5 67.9h0M811.7 67.9h0M819.9 67.9h0M828.1 67.9h0M836.3 67.9h0M844.5 67.9h0M852.7 67.9h0M860.9 67.9h0M869.1 67.9h0M877.3 67.9h0M885.5 67.9h0M942.9 67.9h0M143.4 75h0M151.6 75h0M159.8 75h0M168 75h0M176.2 75h0M184.4 75h0M192.6 75h0M200.8 75h0M209 75h0M217.2 75h0M225.4 75h0M233.6 75h0M241.8 75h0M250 75h0M291 75h0M299.2 75h0M307.4 75h0M315.6 75h0M323.8 75h0M537 75h0M561.6 75h0M569.8 75h0M578 75h0M586.2 75h0M594.4 75h0M602.6 75h0M610.8 75h0M619 75h0M627.2 75h0M635.4 75h0M643.6 75h0M651.8 75h0M660 75h0M668.2 75h0M676.4 75h0M684.6 75h0M692.8 75h0M701 75h0M709.2 75h0M717.4 75h0M725.6 75h0M733.8 75h0M742 75h0M750.2 75h0M758.4 75h0M766.6 75h0M774.8 75h0M783 75h0M791.2 75h0M799.4 75h0M807.6 75h0M815.8 75h0M824 75h0M832.2 75h0M840.4 75h0M848.6 75h0M856.8 75h0M865 75h0M873.2 75h0M881.4 75h0M938.8 75h0M947 75h0M131.1 82.1h0M139.3 82.1h0M147.5 82.1h0M155.7 82.1h0M163.9 82.1h0M172.1 82.1h0M180.3 82.1h0M188.5 82.1h0M196.7 82.1h0M204.9 82.1h0M213.1 82.1h0M221.3 82.1h0M229.5 82.1h0M237.7 82.1h0M245.9 82.1h0M254.1 82.1h0M262.3 82.1h0M270.5 82.1h0M286.9 82.1h0M295.1 82.1h0M303.3 82.1h0M311.5 82.1h0M319.7 82.1h0M327.9 82.1h0M336.1 82.1h0M475.5 82.1h0M549.3 82.1h0M557.5 82.1h0M565.7 82.1h0M573.9 82.1h0M582.1 82.1h0M590.3 82.1h0M598.5 82.1h0M606.7 82.1h0M614.9 82.1h0M623.1 82.1h0M631.3 82.1h0M639.5 82.1h0M647.7 82.1h0M655.9 82.1h0M664.1 82.1h0M672.3 82.1h0M680.5 82.1h0M688.7 82.1h0M696.9 82.1h0M705.1 82.1h0M713.3 82.1h0M721.5 82.1h0M729.7 82.1h0M737.9 82.1h0M746.1 82.1h0M754.3 82.1h0M762.5 82.1h0M770.7 82.1h0M778.9 82.1h0M787.1 82.1h0M795.3 82.1h0M803.5 82.1h0M811.7 82.1h0M819.9 82.1h0M828.1 82.1h0M836.3 82.1h0M844.5 82.1h0M852.7 82.1h0M860.9 82.1h0M869.1 82.1h0M877.3 82.1h0M885.5 82.1h0M934.7 82.1h0M942.9 82.1h0M143.4 89.2h0M151.6 89.2h0M159.8 89.2h0M168 89.2h0M176.2 89.2h0M184.4 89.2h0M192.6 89.2h0M200.8 89.2h0M209 89.2h0M217.2 89.2h0M225.4 89.2h0M233.6 89.2h0M241.8 89.2h0M250 89.2h0M258.2 89.2h0M266.4 89.2h0M274.6 89.2h0M282.8 89.2h0M291 89.2h0M299.2 89.2h0M307.4 89.2h0M315.6 89.2h0M323.8 89.2h0M332 89.2h0M340.2 89.2h0M512.4 89.2h0M545.2 89.2h0M553.4 89.2h0M561.6 89.2h0M569.8 89.2h0M578 89.2h0M586.2 89.2h0M594.4 89.2h0M602.6 89.2h0M610.8 89.2h0M619 89.2h0M627.2 89.2h0M635.4 89.2h0M643.6 89.2h0M651.8 89.2h0M660 89.2h0M668.2 89.2h0M676.4 89.2h0M684.6 89.2h0M692.8 89.2h0M701 89.2h0M709.2 89.2h0M717.4 89.2h0M725.6 89.2h0M733.8 89.2h0M742 89.2h0M750.2 89.2h0M758.4 89.2h0M766.6 89.2h0M774.8 89.2h0M783 89.2h0M791.2 89.2h0M799.4 89.2h0M807.6 89.2h0M815.8 89.2h0M824 89.2h0M832.2 89.2h0M840.4 89.2h0M848.6 89.2h0M856.8 89.2h0M865 89.2h0M873.2 89.2h0M881.4 89.2h0M889.6 89.2h0M938.8 89.2h0M147.5 96.3h0M155.7 96.3h0M163.9 96.3h0M172.1 96.3h0M180.3 96.3h0M188.5 96.3h0M196.7 96.3h0M204.9 96.3h0M213.1 96.3h0M221.3 96.3h0M229.5 96.3h0M237.7 96.3h0M245.9 96.3h0M254.1 96.3h0M262.3 96.3h0M270.5 96.3h0M278.7 96.3h0M286.9 96.3h0M295.1 96.3h0M303.3 96.3h0M311.5 96.3h0M344.3 96.3h0M516.5 96.3h0M541.1 96.3h0M549.3 96.3h0M557.5 96.3h0M565.7 96.3h0M573.9 96.3h0M582.1 96.3h0M590.3 96.3h0M598.5 96.3h0M606.7 96.3h0M614.9 96.3h0M623.1 96.3h0M631.3 96.3h0M639.5 96.3h0M647.7 96.3h0M655.9 96.3h0M664.1 96.3h0M672.3 96.3h0M680.5 96.3h0M688.7 96.3h0M696.9 96.3h0M705.1 96.3h0M713.3 96.3h0M721.5 96.3h0M729.7 96.3h0M737.9 96.3h0M746.1 96.3h0M754.3 96.3h0M762.5 96.3h0M770.7 96.3h0M778.9 96.3h0M787.1 96.3h0M795.3 96.3h0M803.5 96.3h0M811.7 96.3h0M819.9 96.3h0M828.1 96.3h0M836.3 96.3h0M844.5 96.3h0M852.7 96.3h0M860.9 96.3h0M869.1 96.3h0M877.3 96.3h0M885.5 96.3h0M258.2 103.4h0M266.4 103.4h0M274.6 103.4h0M282.8 103.4h0M291 103.4h0M299.2 103.4h0M307.4 103.4h0M315.6 103.4h0M340.2 103.4h0M348.4 103.4h0M537 103.4h0M545.2 103.4h0M553.4 103.4h0M561.6 103.4h0M569.8 103.4h0M578 103.4h0M586.2 103.4h0M594.4 103.4h0M602.6 103.4h0M610.8 103.4h0M619 103.4h0M627.2 103.4h0M635.4 103.4h0M643.6 103.4h0M651.8 103.4h0M660 103.4h0M668.2 103.4h0M676.4 103.4h0M684.6 103.4h0M692.8 103.4h0M701 103.4h0M709.2 103.4h0M717.4 103.4h0M725.6 103.4h0M733.8 103.4h0M742 103.4h0M750.2 103.4h0M758.4 103.4h0M766.6 103.4h0M774.8 103.4h0M783 103.4h0M791.2 103.4h0M799.4 103.4h0M807.6 103.4h0M815.8 103.4h0M824 103.4h0M832.2 103.4h0M840.4 103.4h0M848.6 103.4h0M856.8 103.4h0M865 103.4h0M873.2 103.4h0M881.4 103.4h0M270.5 110.5h0M278.7 110.5h0M286.9 110.5h0M295.1 110.5h0M303.3 110.5h0M319.7 110.5h0M327.9 110.5h0M524.7 110.5h0M532.9 110.5h0M541.1 110.5h0M549.3 110.5h0M557.5 110.5h0M565.7 110.5h0M573.9 110.5h0M582.1 110.5h0M606.7 110.5h0M614.9 110.5h0M623.1 110.5h0M631.3 110.5h0M647.7 110.5h0M655.9 110.5h0M664.1 110.5h0M672.3 110.5h0M680.5 110.5h0M688.7 110.5h0M696.9 110.5h0M705.1 110.5h0M713.3 110.5h0M721.5 110.5h0M729.7 110.5h0M737.9 110.5h0M746.1 110.5h0M754.3 110.5h0M762.5 110.5h0M770.7 110.5h0M778.9 110.5h0M787.1 110.5h0M795.3 110.5h0M803.5 110.5h0M811.7 110.5h0M819.9 110.5h0M828.1 110.5h0M836.3 110.5h0M844.5 110.5h0M852.7 110.5h0M860.9 110.5h0M869.1 110.5h0M877.3 110.5h0M274.6 117.6h0M282.8 117.6h0M528.8 117.6h0M537 117.6h0M545.2 117.6h0M553.4 117.6h0M561.6 117.6h0M569.8 117.6h0M578 117.6h0M610.8 117.6h0M619 117.6h0M627.2 117.6h0M643.6 117.6h0M651.8 117.6h0M660 117.6h0M668.2 117.6h0M676.4 117.6h0M684.6 117.6h0M692.8 117.6h0M701 117.6h0M709.2 117.6h0M717.4 117.6h0M725.6 117.6h0M733.8 117.6h0M742 117.6h0M750.2 117.6h0M758.4 117.6h0M766.6 117.6h0M774.8 117.6h0M783 117.6h0M791.2 117.6h0M799.4 117.6h0M807.6 117.6h0M815.8 117.6h0M824 117.6h0M832.2 117.6h0M840.4 117.6h0M848.6 117.6h0M856.8 117.6h0M865 117.6h0M873.2 117.6h0M897.8 117.6h0M475.5 124.7h0M483.7 124.7h0M491.9 124.7h0M500.1 124.7h0M541.1 124.7h0M557.5 124.7h0M565.7 124.7h0M573.9 124.7h0M590.3 124.7h0M623.1 124.7h0M631.3 124.7h0M655.9 124.7h0M664.1 124.7h0M672.3 124.7h0M680.5 124.7h0M688.7 124.7h0M696.9 124.7h0M705.1 124.7h0M713.3 124.7h0M721.5 124.7h0M729.7 124.7h0M737.9 124.7h0M746.1 124.7h0M754.3 124.7h0M762.5 124.7h0M770.7 124.7h0M778.9 124.7h0M787.1 124.7h0M795.3 124.7h0M803.5 124.7h0M811.7 124.7h0M819.9 124.7h0M828.1 124.7h0M836.3 124.7h0M844.5 124.7h0M852.7 124.7h0M479.6 131.8h0M487.8 131.8h0M496 131.8h0M545.2 131.8h0M561.6 131.8h0M578 131.8h0M586.2 131.8h0M594.4 131.8h0M602.6 131.8h0M610.8 131.8h0M619 131.8h0M627.2 131.8h0M635.4 131.8h0M651.8 131.8h0M660 131.8h0M668.2 131.8h0M676.4 131.8h0M684.6 131.8h0M692.8 131.8h0M701 131.8h0M709.2 131.8h0M717.4 131.8h0M725.6 131.8h0M733.8 131.8h0M742 131.8h0M750.2 131.8h0M758.4 131.8h0M766.6 131.8h0M774.8 131.8h0M783 131.8h0M791.2 131.8h0M799.4 131.8h0M807.6 131.8h0M815.8 131.8h0M824 131.8h0M840.4 131.8h0M848.6 131.8h0M889.6 131.8h0M483.7 138.9h0M491.9 138.9h0M541.1 138.9h0M582.1 138.9h0M590.3 138.9h0M598.5 138.9h0M606.7 138.9h0M614.9 138.9h0M623.1 138.9h0M631.3 138.9h0M655.9 138.9h0M664.1 138.9h0M672.3 138.9h0M680.5 138.9h0M688.7 138.9h0M696.9 138.9h0M705.1 138.9h0M713.3 138.9h0M721.5 138.9h0M729.7 138.9h0M737.9 138.9h0M746.1 138.9h0M754.3 138.9h0M762.5 138.9h0M770.7 138.9h0M778.9 138.9h0M787.1 138.9h0M795.3 138.9h0M803.5 138.9h0M811.7 138.9h0M819.9 138.9h0M828.1 138.9h0M836.3 138.9h0M852.7 138.9h0M885.5 138.9h0M504.2 146h0M512.4 146h0M520.6 146h0M528.8 146h0M594.4 146h0M602.6 146h0M610.8 146h0M619 146h0M627.2 146h0M635.4 146h0M643.6 146h0M651.8 146h0M660 146h0M668.2 146h0M676.4 146h0M684.6 146h0M692.8 146h0M701 146h0M725.6 146h0M733.8 146h0M742 146h0M750.2 146h0M758.4 146h0M766.6 146h0M774.8 146h0M783 146h0M791.2 146h0M799.4 146h0M807.6 146h0M815.8 146h0M824 146h0M832.2 146h0M856.8 146h0M873.2 146h0M881.4 146h0M889.6 146h0M483.7 153.1h0M491.9 153.1h0M500.1 153.1h0M508.3 153.1h0M516.5 153.1h0M524.7 153.1h0M598.5 153.1h0M606.7 153.1h0M614.9 153.1h0M623.1 153.1h0M631.3 153.1h0M639.5 153.1h0M647.7 153.1h0M655.9 153.1h0M664.1 153.1h0M672.3 153.1h0M680.5 153.1h0M688.7 153.1h0M696.9 153.1h0M721.5 153.1h0M729.7 153.1h0M737.9 153.1h0M746.1 153.1h0M754.3 153.1h0M762.5 153.1h0M770.7 153.1h0M778.9 153.1h0M787.1 153.1h0M795.3 153.1h0M803.5 153.1h0M811.7 153.1h0M819.9 153.1h0M828.1 153.1h0M852.7 153.1h0M860.9 153.1h0M869.1 153.1h0M184.4 160.2h0M200.8 160.2h0M479.6 160.2h0M487.8 160.2h0M496 160.2h0M504.2 160.2h0M512.4 160.2h0M520.6 160.2h0M528.8 160.2h0M537 160.2h0M561.6 160.2h0M569.8 160.2h0M586.2 160.2h0M602.6 160.2h0M610.8 160.2h0M619 160.2h0M627.2 160.2h0M635.4 160.2h0M643.6 160.2h0M651.8 160.2h0M660 160.2h0M668.2 160.2h0M676.4 160.2h0M684.6 160.2h0M692.8 160.2h0M701 160.2h0M725.6 160.2h0M733.8 160.2h0M742 160.2h0M750.2 160.2h0M758.4 160.2h0M766.6 160.2h0M774.8 160.2h0M783 160.2h0M791.2 160.2h0M799.4 160.2h0M807.6 160.2h0M815.8 160.2h0M824 160.2h0M832.2 160.2h0M188.5 167.3h0M196.7 167.3h0M204.9 167.3h0M475.5 167.3h0M483.7 167.3h0M491.9 167.3h0M500.1 167.3h0M508.3 167.3h0M516.5 167.3h0M524.7 167.3h0M532.9 167.3h0M541.1 167.3h0M549.3 167.3h0M557.5 167.3h0M565.7 167.3h0M573.9 167.3h0M582.1 167.3h0M590.3 167.3h0M598.5 167.3h0M606.7 167.3h0M614.9 167.3h0M623.1 167.3h0M631.3 167.3h0M639.5 167.3h0M647.7 167.3h0M655.9 167.3h0M664.1 167.3h0M672.3 167.3h0M680.5 167.3h0M688.7 167.3h0M696.9 167.3h0M729.7 167.3h0M737.9 167.3h0M746.1 167.3h0M754.3 167.3h0M770.7 167.3h0M778.9 167.3h0M787.1 167.3h0M795.3 167.3h0M803.5 167.3h0M811.7 167.3h0M819.9 167.3h0M828.1 167.3h0M836.3 167.3h0M184.4 174.4h0M200.8 174.4h0M209 174.4h0M217.2 174.4h0M463.2 174.4h0M471.4 174.4h0M479.6 174.4h0M487.8 174.4h0M496 174.4h0M504.2 174.4h0M512.4 174.4h0M520.6 174.4h0M528.8 174.4h0M537 174.4h0M545.2 174.4h0M553.4 174.4h0M561.6 174.4h0M569.8 174.4h0M578 174.4h0M586.2 174.4h0M602.6 174.4h0M610.8 174.4h0M619 174.4h0M627.2 174.4h0M635.4 174.4h0M651.8 174.4h0M660 174.4h0M668.2 174.4h0M676.4 174.4h0M684.6 174.4h0M692.8 174.4h0M742 174.4h0M750.2 174.4h0M774.8 174.4h0M783 174.4h0M791.2 174.4h0M799.4 174.4h0M807.6 174.4h0M815.8 174.4h0M824 174.4h0M832.2 174.4h0M188.5 181.5h0M204.9 181.5h0M213.1 181.5h0M221.3 181.5h0M229.5 181.5h0M459.1 181.5h0M467.3 181.5h0M475.5 181.5h0M483.7 181.5h0M491.9 181.5h0M500.1 181.5h0M508.3 181.5h0M516.5 181.5h0M524.7 181.5h0M532.9 181.5h0M541.1 181.5h0M549.3 181.5h0M557.5 181.5h0M565.7 181.5h0M573.9 181.5h0M582.1 181.5h0M590.3 181.5h0M606.7 181.5h0M614.9 181.5h0M623.1 181.5h0M631.3 181.5h0M639.5 181.5h0M655.9 181.5h0M672.3 181.5h0M688.7 181.5h0M746.1 181.5h0M770.7 181.5h0M778.9 181.5h0M787.1 181.5h0M795.3 181.5h0M803.5 181.5h0M811.7 181.5h0M819.9 181.5h0M828.1 181.5h0M836.3 181.5h0M209 188.6h0M217.2 188.6h0M225.4 188.6h0M274.6 188.6h0M455 188.6h0M463.2 188.6h0M471.4 188.6h0M479.6 188.6h0M487.8 188.6h0M496 188.6h0M504.2 188.6h0M512.4 188.6h0M520.6 188.6h0M528.8 188.6h0M537 188.6h0M545.2 188.6h0M553.4 188.6h0M561.6 188.6h0M569.8 188.6h0M578 188.6h0M586.2 188.6h0M594.4 188.6h0M610.8 188.6h0M619 188.6h0M627.2 188.6h0M635.4 188.6h0M643.6 188.6h0M651.8 188.6h0M660 188.6h0M750.2 188.6h0M766.6 188.6h0M774.8 188.6h0M783 188.6h0M791.2 188.6h0M799.4 188.6h0M807.6 188.6h0M815.8 188.6h0M213.1 195.7h0M221.3 195.7h0M229.5 195.7h0M254.1 195.7h0M286.9 195.7h0M459.1 195.7h0M467.3 195.7h0M475.5 195.7h0M483.7 195.7h0M491.9 195.7h0M500.1 195.7h0M508.3 195.7h0M516.5 195.7h0M524.7 195.7h0M532.9 195.7h0M541.1 195.7h0M549.3 195.7h0M557.5 195.7h0M565.7 195.7h0M573.9 195.7h0M582.1 195.7h0M590.3 195.7h0M598.5 195.7h0M614.9 195.7h0M623.1 195.7h0M631.3 195.7h0M639.5 195.7h0M647.7 195.7h0M655.9 195.7h0M762.5 195.7h0M770.7 195.7h0M778.9 195.7h0M787.1 195.7h0M795.3 195.7h0M217.2 202.8h0M225.4 202.8h0M233.6 202.8h0M250 202.8h0M299.2 202.8h0M307.4 202.8h0M455 202.8h0M463.2 202.8h0M471.4 202.8h0M479.6 202.8h0M487.8 202.8h0M496 202.8h0M504.2 202.8h0M512.4 202.8h0M520.6 202.8h0M528.8 202.8h0M537 202.8h0M545.2 202.8h0M553.4 202.8h0M561.6 202.8h0M569.8 202.8h0M578 202.8h0M586.2 202.8h0M594.4 202.8h0M602.6 202.8h0M619 202.8h0M627.2 202.8h0M635.4 202.8h0M643.6 202.8h0M651.8 202.8h0M766.6 202.8h0M774.8 202.8h0M783 202.8h0M791.2 202.8h0M229.5 209.9h0M237.7 209.9h0M245.9 209.9h0M254.1 209.9h0M459.1 209.9h0M467.3 209.9h0M475.5 209.9h0M483.7 209.9h0M491.9 209.9h0M500.1 209.9h0M508.3 209.9h0M516.5 209.9h0M524.7 209.9h0M532.9 209.9h0M541.1 209.9h0M549.3 209.9h0M557.5 209.9h0M565.7 209.9h0M573.9 209.9h0M582.1 209.9h0M590.3 209.9h0M598.5 209.9h0M606.7 209.9h0M623.1 209.9h0M631.3 209.9h0M639.5 209.9h0M647.7 209.9h0M762.5 209.9h0M770.7 209.9h0M778.9 209.9h0M787.1 209.9h0M795.3 209.9h0M836.3 209.9h0M250 217h0M258.2 217h0M266.4 217h0M455 217h0M463.2 217h0M471.4 217h0M479.6 217h0M487.8 217h0M496 217h0M504.2 217h0M512.4 217h0M520.6 217h0M528.8 217h0M537 217h0M545.2 217h0M553.4 217h0M561.6 217h0M569.8 217h0M578 217h0M586.2 217h0M594.4 217h0M602.6 217h0M610.8 217h0M627.2 217h0M635.4 217h0M774.8 217h0M783 217h0M791.2 217h0M799.4 217h0M262.3 224.1h0M459.1 224.1h0M467.3 224.1h0M475.5 224.1h0M483.7 224.1h0M491.9 224.1h0M500.1 224.1h0M508.3 224.1h0M516.5 224.1h0M524.7 224.1h0M532.9 224.1h0M541.1 224.1h0M549.3 224.1h0M557.5 224.1h0M565.7 224.1h0M573.9 224.1h0M582.1 224.1h0M590.3 224.1h0M598.5 224.1h0M606.7 224.1h0M614.9 224.1h0M623.1 224.1h0M787.1 224.1h0M795.3 224.1h0M803.5 224.1h0M836.3 224.1h0M844.5 224.1h0M266.4 231.2h0M291 231.2h0M299.2 231.2h0M307.4 231.2h0M323.8 231.2h0M463.2 231.2h0M471.4 231.2h0M479.6 231.2h0M487.8 231.2h0M496 231.2h0M504.2 231.2h0M512.4 231.2h0M520.6 231.2h0M528.8 231.2h0M537 231.2h0M545.2 231.2h0M553.4 231.2h0M561.6 231.2h0M569.8 231.2h0M578 231.2h0M586.2 231.2h0M594.4 231.2h0M602.6 231.2h0M610.8 231.2h0M619 231.2h0M627.2 231.2h0M635.4 231.2h0M774.8 231.2h0M791.2 231.2h0M799.4 231.2h0M832.2 231.2h0M840.4 231.2h0M270.5 238.3h0M286.9 238.3h0M295.1 238.3h0M303.3 238.3h0M311.5 238.3h0M319.7 238.3h0M327.9 238.3h0M467.3 238.3h0M475.5 238.3h0M483.7 238.3h0M491.9 238.3h0M500.1 238.3h0M508.3 238.3h0M516.5 238.3h0M524.7 238.3h0M532.9 238.3h0M541.1 238.3h0M549.3 238.3h0M557.5 238.3h0M565.7 238.3h0M573.9 238.3h0M582.1 238.3h0M590.3 238.3h0M598.5 238.3h0M606.7 238.3h0M614.9 238.3h0M623.1 238.3h0M631.3 238.3h0M639.5 238.3h0M291 245.4h0M299.2 245.4h0M307.4 245.4h0M315.6 245.4h0M323.8 245.4h0M332 245.4h0M471.4 245.4h0M479.6 245.4h0M487.8 245.4h0M496 245.4h0M504.2 245.4h0M512.4 245.4h0M520.6 245.4h0M528.8 245.4h0M537 245.4h0M545.2 245.4h0M553.4 245.4h0M561.6 245.4h0M569.8 245.4h0M578 245.4h0M586.2 245.4h0M594.4 245.4h0M602.6 245.4h0M610.8 245.4h0M619 245.4h0M627.2 245.4h0M635.4 245.4h0M725.6 245.4h0M824 245.4h0M848.6 245.4h0M286.9 252.5h0M295.1 252.5h0M303.3 252.5h0M311.5 252.5h0M319.7 252.5h0M327.9 252.5h0M336.1 252.5h0M344.3 252.5h0M352.5 252.5h0M516.5 252.5h0M524.7 252.5h0M532.9 252.5h0M541.1 252.5h0M549.3 252.5h0M557.5 252.5h0M565.7 252.5h0M573.9 252.5h0M582.1 252.5h0M590.3 252.5h0M598.5 252.5h0M606.7 252.5h0M614.9 252.5h0M623.1 252.5h0M631.3 252.5h0M770.7 252.5h0M787.1 252.5h0M819.9 252.5h0M828.1 252.5h0M282.8 259.6h0M291 259.6h0M299.2 259.6h0M307.4 259.6h0M315.6 259.6h0M323.8 259.6h0M332 259.6h0M340.2 259.6h0M348.4 259.6h0M356.6 259.6h0M528.8 259.6h0M537 259.6h0M545.2 259.6h0M553.4 259.6h0M561.6 259.6h0M569.8 259.6h0M578 259.6h0M586.2 259.6h0M594.4 259.6h0M602.6 259.6h0M610.8 259.6h0M619 259.6h0M627.2 259.6h0M774.8 259.6h0M783 259.6h0M815.8 259.6h0M824 259.6h0M856.8 259.6h0M278.7 266.7h0M286.9 266.7h0M295.1 266.7h0M303.3 266.7h0M311.5 266.7h0M319.7 266.7h0M327.9 266.7h0M336.1 266.7h0M344.3 266.7h0M352.5 266.7h0M360.7 266.7h0M532.9 266.7h0M541.1 266.7h0M549.3 266.7h0M557.5 266.7h0M565.7 266.7h0M573.9 266.7h0M582.1 266.7h0M590.3 266.7h0M598.5 266.7h0M606.7 266.7h0M614.9 266.7h0M778.9 266.7h0M787.1 266.7h0M803.5 266.7h0M811.7 266.7h0M819.9 266.7h0M844.5 266.7h0M282.8 273.8h0M291 273.8h0M299.2 273.8h0M307.4 273.8h0M315.6 273.8h0M323.8 273.8h0M332 273.8h0M340.2 273.8h0M348.4 273.8h0M356.6 273.8h0M364.8 273.8h0M373 273.8h0M528.8 273.8h0M537 273.8h0M545.2 273.8h0M553.4 273.8h0M561.6 273.8h0M569.8 273.8h0M578 273.8h0M586.2 273.8h0M594.4 273.8h0M602.6 273.8h0M610.8 273.8h0M783 273.8h0M807.6 273.8h0M815.8 273.8h0M832.2 273.8h0M848.6 273.8h0M881.4 273.8h0M278.7 280.9h0M286.9 280.9h0M295.1 280.9h0M303.3 280.9h0M311.5 280.9h0M319.7 280.9h0M327.9 280.9h0M336.1 280.9h0M344.3 280.9h0M352.5 280.9h0M360.7 280.9h0M368.9 280.9h0M377.1 280.9h0M385.3 280.9h0M393.5 280.9h0M409.9 280.9h0M532.9 280.9h0M541.1 280.9h0M549.3 280.9h0M557.5 280.9h0M565.7 280.9h0M573.9 280.9h0M582.1 280.9h0M590.3 280.9h0M598.5 280.9h0M606.7 280.9h0M787.1 280.9h0M819.9 280.9h0M852.7 280.9h0M869.1 280.9h0M877.3 280.9h0M885.5 280.9h0M893.7 280.9h0M274.6 288h0M282.8 288h0M291 288h0M299.2 288h0M307.4 288h0M315.6 288h0M323.8 288h0M332 288h0M340.2 288h0M348.4 288h0M356.6 288h0M364.8 288h0M373 288h0M381.2 288h0M389.4 288h0M397.6 288h0M537 288h0M545.2 288h0M553.4 288h0M561.6 288h0M569.8 288h0M578 288h0M586.2 288h0M594.4 288h0M602.6 288h0M873.2 288h0M889.6 288h0M897.8 288h0M906 288h0M914.2 288h0M930.6 288h0M286.9 295.1h0M295.1 295.1h0M303.3 295.1h0M311.5 295.1h0M319.7 295.1h0M327.9 295.1h0M336.1 295.1h0M344.3 295.1h0M352.5 295.1h0M360.7 295.1h0M368.9 295.1h0M377.1 295.1h0M385.3 295.1h0M393.5 295.1h0M401.7 295.1h0M541.1 295.1h0M549.3 295.1h0M557.5 295.1h0M565.7 295.1h0M573.9 295.1h0M582.1 295.1h0M590.3 295.1h0M598.5 295.1h0M606.7 295.1h0M811.7 295.1h0M885.5 295.1h0M893.7 295.1h0M910.1 295.1h0M942.9 295.1h0M282.8 302.3h0M291 302.3h0M299.2 302.3h0M307.4 302.3h0M315.6 302.3h0M323.8 302.3h0M332 302.3h0M340.2 302.3h0M348.4 302.3h0M356.6 302.3h0M364.8 302.3h0M373 302.3h0M381.2 302.3h0M389.4 302.3h0M397.6 302.3h0M545.2 302.3h0M553.4 302.3h0M561.6 302.3h0M569.8 302.3h0M578 302.3h0M586.2 302.3h0M594.4 302.3h0M602.6 302.3h0M610.8 302.3h0M914.2 302.3h0M286.9 309.4h0M295.1 309.4h0M303.3 309.4h0M311.5 309.4h0M319.7 309.4h0M327.9 309.4h0M336.1 309.4h0M344.3 309.4h0M352.5 309.4h0M360.7 309.4h0M368.9 309.4h0M377.1 309.4h0M385.3 309.4h0M393.5 309.4h0M541.1 309.4h0M549.3 309.4h0M557.5 309.4h0M565.7 309.4h0M573.9 309.4h0M582.1 309.4h0M590.3 309.4h0M598.5 309.4h0M606.7 309.4h0M28.6 316.5h0M291 316.5h0M299.2 316.5h0M307.4 316.5h0M315.6 316.5h0M323.8 316.5h0M332 316.5h0M340.2 316.5h0M348.4 316.5h0M356.6 316.5h0M364.8 316.5h0M373 316.5h0M381.2 316.5h0M389.4 316.5h0M537 316.5h0M545.2 316.5h0M553.4 316.5h0M561.6 316.5h0M569.8 316.5h0M578 316.5h0M586.2 316.5h0M594.4 316.5h0M602.6 316.5h0M610.8 316.5h0M635.4 316.5h0M303.3 323.6h0M311.5 323.6h0M319.7 323.6h0M327.9 323.6h0M336.1 323.6h0M344.3 323.6h0M352.5 323.6h0M360.7 323.6h0M368.9 323.6h0M377.1 323.6h0M385.3 323.6h0M532.9 323.6h0M541.1 323.6h0M549.3 323.6h0M557.5 323.6h0M565.7 323.6h0M573.9 323.6h0M582.1 323.6h0M590.3 323.6h0M598.5 323.6h0M606.7 323.6h0M631.3 323.6h0M967.5 323.6h0M307.4 330.7h0M315.6 330.7h0M323.8 330.7h0M332 330.7h0M340.2 330.7h0M348.4 330.7h0M356.6 330.7h0M364.8 330.7h0M373 330.7h0M381.2 330.7h0M389.4 330.7h0M537 330.7h0M545.2 330.7h0M553.4 330.7h0M561.6 330.7h0M569.8 330.7h0M578 330.7h0M586.2 330.7h0M594.4 330.7h0M627.2 330.7h0M635.4 330.7h0M311.5 337.8h0M319.7 337.8h0M327.9 337.8h0M336.1 337.8h0M344.3 337.8h0M352.5 337.8h0M360.7 337.8h0M368.9 337.8h0M377.1 337.8h0M385.3 337.8h0M541.1 337.8h0M549.3 337.8h0M557.5 337.8h0M565.7 337.8h0M573.9 337.8h0M582.1 337.8h0M590.3 337.8h0M623.1 337.8h0M631.3 337.8h0M307.4 344.9h0M315.6 344.9h0M323.8 344.9h0M332 344.9h0M340.2 344.9h0M348.4 344.9h0M356.6 344.9h0M364.8 344.9h0M373 344.9h0M381.2 344.9h0M545.2 344.9h0M553.4 344.9h0M561.6 344.9h0M569.8 344.9h0M578 344.9h0M586.2 344.9h0M594.4 344.9h0M627.2 344.9h0M963.4 344.9h0M311.5 352h0M319.7 352h0M327.9 352h0M336.1 352h0M344.3 352h0M352.5 352h0M360.7 352h0M368.9 352h0M541.1 352h0M549.3 352h0M557.5 352h0M565.7 352h0M573.9 352h0M582.1 352h0M590.3 352h0M623.1 352h0M631.3 352h0M307.4 359.1h0M315.6 359.1h0M323.8 359.1h0M332 359.1h0M340.2 359.1h0M348.4 359.1h0M356.6 359.1h0M364.8 359.1h0M545.2 359.1h0M553.4 359.1h0M561.6 359.1h0M569.8 359.1h0M578 359.1h0M586.2 359.1h0M303.3 366.2h0M311.5 366.2h0M319.7 366.2h0M327.9 366.2h0M336.1 366.2h0M344.3 366.2h0M352.5 366.2h0M360.7 366.2h0M549.3 366.2h0M557.5 366.2h0M565.7 366.2h0M573.9 366.2h0M582.1 366.2h0M307.4 373.3h0M315.6 373.3h0M323.8 373.3h0M332 373.3h0M340.2 373.3h0M348.4 373.3h0M356.6 373.3h0M553.4 373.3h0M561.6 373.3h0M569.8 373.3h0M578 373.3h0M303.3 380.4h0M311.5 380.4h0M319.7 380.4h0M327.9 380.4h0M336.1 380.4h0M344.3 380.4h0M352.5 380.4h0M557.5 380.4h0M565.7 380.4h0M573.9 380.4h0M307.4 387.5h0M315.6 387.5h0M323.8 387.5h0M332 387.5h0M348.4 387.5h0M303.3 394.6h0M311.5 394.6h0M319.7 394.6h0M327.9 394.6h0M336.1 394.6h0M299.2 401.7h0M307.4 401.7h0M315.6 401.7h0M323.8 401.7h0M988 401.7h0M295.1 408.8h0M303.3 408.8h0M311.5 408.8h0M983.9 408.8h0M299.2 415.9h0M307.4 415.9h0M315.6 415.9h0M979.8 415.9h0M295.1 423h0M303.3 423h0M311.5 423h0M967.5 423h0M299.2 430.1h0M307.4 430.1h0M315.6 430.1h0M295.1 437.2h0M303.3 437.2h0M311.5 437.2h0M299.2 444.3h0M307.4 444.3h0M332 444.3h0M295.1 451.4h0"/>
+<path class="dots c" data-c="US" d="M57.3 25.3h0M65.5 25.3h0M73.7 25.3h0M45 32.4h0M53.2 32.4h0M61.4 32.4h0M69.6 32.4h0M77.8 32.4h0M86 32.4h0M94.2 32.4h0M102.4 32.4h0M40.9 39.5h0M57.3 39.5h0M65.5 39.5h0M73.7 39.5h0M81.9 39.5h0M90.1 39.5h0M98.3 39.5h0M106.5 39.5h0M53.2 46.6h0M61.4 46.6h0M69.6 46.6h0M77.8 46.6h0M86 46.6h0M94.2 46.6h0M102.4 46.6h0M40.9 53.7h0M49.1 53.7h0M57.3 53.7h0M65.5 53.7h0M73.7 53.7h0M81.9 53.7h0M90.1 53.7h0M98.3 53.7h0M106.5 53.7h0M36.8 60.8h0M45 60.8h0M53.2 60.8h0M61.4 60.8h0M69.6 60.8h0M86 60.8h0M102.4 60.8h0M65.5 67.9h0M122.9 67.9h0M127 75h0M135.2 75h0M40.9 82.1h0M159.8 103.4h0M168 103.4h0M176.2 103.4h0M184.4 103.4h0M192.6 103.4h0M200.8 103.4h0M209 103.4h0M217.2 103.4h0M225.4 103.4h0M233.6 103.4h0M241.8 103.4h0M250 103.4h0M155.7 110.5h0M163.9 110.5h0M172.1 110.5h0M180.3 110.5h0M188.5 110.5h0M196.7 110.5h0M204.9 110.5h0M213.1 110.5h0M221.3 110.5h0M229.5 110.5h0M237.7 110.5h0M245.9 110.5h0M254.1 110.5h0M262.3 110.5h0M311.5 110.5h0M159.8 117.6h0M168 117.6h0M176.2 117.6h0M184.4 117.6h0M192.6 117.6h0M200.8 117.6h0M209 117.6h0M217.2 117.6h0M225.4 117.6h0M233.6 117.6h0M241.8 117.6h0M250 117.6h0M258.2 117.6h0M266.4 117.6h0M291 117.6h0M299.2 117.6h0M155.7 124.7h0M163.9 124.7h0M172.1 124.7h0M180.3 124.7h0M188.5 124.7h0M196.7 124.7h0M204.9 124.7h0M213.1 124.7h0M221.3 124.7h0M229.5 124.7h0M237.7 124.7h0M245.9 124.7h0M254.1 124.7h0M262.3 124.7h0M270.5 124.7h0M278.7 124.7h0M286.9 124.7h0M295.1 124.7h0M303.3 124.7h0M159.8 131.8h0M168 131.8h0M176.2 131.8h0M184.4 131.8h0M192.6 131.8h0M200.8 131.8h0M209 131.8h0M217.2 131.8h0M225.4 131.8h0M233.6 131.8h0M241.8 131.8h0M250 131.8h0M258.2 131.8h0M266.4 131.8h0M274.6 131.8h0M282.8 131.8h0M291 131.8h0M163.9 138.9h0M172.1 138.9h0M180.3 138.9h0M188.5 138.9h0M196.7 138.9h0M204.9 138.9h0M213.1 138.9h0M221.3 138.9h0M229.5 138.9h0M237.7 138.9h0M245.9 138.9h0M254.1 138.9h0M262.3 138.9h0M270.5 138.9h0M278.7 138.9h0M286.9 138.9h0M168 146h0M176.2 146h0M184.4 146h0M192.6 146h0M200.8 146h0M209 146h0M217.2 146h0M225.4 146h0M233.6 146h0M241.8 146h0M250 146h0M258.2 146h0M266.4 146h0M274.6 146h0M282.8 146h0M180.3 153.1h0M188.5 153.1h0M196.7 153.1h0M204.9 153.1h0M213.1 153.1h0M221.3 153.1h0M229.5 153.1h0M237.7 153.1h0M245.9 153.1h0M254.1 153.1h0M262.3 153.1h0M270.5 153.1h0M278.7 153.1h0M192.6 160.2h0M209 160.2h0M217.2 160.2h0M225.4 160.2h0M233.6 160.2h0M241.8 160.2h0M250 160.2h0M258.2 160.2h0M266.4 160.2h0M213.1 167.3h0M221.3 167.3h0M229.5 167.3h0M270.5 167.3h0M225.4 174.4h0M274.6 174.4h0"/>
+<path class="dots c" data-c="GB" d="M496 60.8h0M487.8 75h0M483.7 82.1h0M491.9 82.1h0M487.8 89.2h0M496 89.2h0M504.2 89.2h0"/>
+<path class="dots c" data-c="FR" d="M508.3 96.3h0M487.8 103.4h0M496 103.4h0M504.2 103.4h0M512.4 103.4h0M520.6 103.4h0M500.1 110.5h0M508.3 110.5h0M516.5 110.5h0M496 117.6h0M504.2 117.6h0M512.4 117.6h0M520.6 117.6h0M524.7 124.7h0"/>
+<path class="dots c" data-c="DE" d="M524.7 82.1h0M532.9 82.1h0M520.6 89.2h0M528.8 89.2h0M537 89.2h0M524.7 96.3h0M532.9 96.3h0M528.8 103.4h0"/>
+<path class="dots c" data-c="AU" d="M869.1 309.4h0M877.3 309.4h0M865 316.5h0M873.2 316.5h0M897.8 316.5h0M844.5 323.6h0M852.7 323.6h0M860.9 323.6h0M869.1 323.6h0M877.3 323.6h0M893.7 323.6h0M901.9 323.6h0M840.4 330.7h0M848.6 330.7h0M856.8 330.7h0M865 330.7h0M873.2 330.7h0M881.4 330.7h0M889.6 330.7h0M897.8 330.7h0M906 330.7h0M828.1 337.8h0M836.3 337.8h0M844.5 337.8h0M852.7 337.8h0M860.9 337.8h0M869.1 337.8h0M877.3 337.8h0M885.5 337.8h0M893.7 337.8h0M901.9 337.8h0M910.1 337.8h0M815.8 344.9h0M824 344.9h0M832.2 344.9h0M840.4 344.9h0M848.6 344.9h0M856.8 344.9h0M865 344.9h0M873.2 344.9h0M881.4 344.9h0M889.6 344.9h0M897.8 344.9h0M906 344.9h0M914.2 344.9h0M819.9 352h0M828.1 352h0M836.3 352h0M844.5 352h0M852.7 352h0M860.9 352h0M869.1 352h0M877.3 352h0M885.5 352h0M893.7 352h0M901.9 352h0M910.1 352h0M918.3 352h0M815.8 359.1h0M824 359.1h0M832.2 359.1h0M840.4 359.1h0M848.6 359.1h0M856.8 359.1h0M865 359.1h0M873.2 359.1h0M881.4 359.1h0M889.6 359.1h0M897.8 359.1h0M906 359.1h0M914.2 359.1h0M922.4 359.1h0M819.9 366.2h0M828.1 366.2h0M836.3 366.2h0M844.5 366.2h0M852.7 366.2h0M860.9 366.2h0M869.1 366.2h0M877.3 366.2h0M885.5 366.2h0M893.7 366.2h0M901.9 366.2h0M910.1 366.2h0M918.3 366.2h0M926.5 366.2h0M824 373.3h0M832.2 373.3h0M840.4 373.3h0M848.6 373.3h0M856.8 373.3h0M865 373.3h0M873.2 373.3h0M881.4 373.3h0M889.6 373.3h0M897.8 373.3h0M906 373.3h0M914.2 373.3h0M922.4 373.3h0M828.1 380.4h0M836.3 380.4h0M844.5 380.4h0M877.3 380.4h0M885.5 380.4h0M893.7 380.4h0M901.9 380.4h0M910.1 380.4h0M918.3 380.4h0M824 387.5h0M889.6 387.5h0M897.8 387.5h0M906 387.5h0M914.2 387.5h0M893.7 394.6h0M901.9 394.6h0M910.1 394.6h0M901.9 408.8h0M910.1 408.8h0M906 415.9h0"/>
+<path class="dots in" d="M709.2 146h0M717.4 146h0M705.1 153.1h0M713.3 153.1h0M709.2 160.2h0M717.4 160.2h0M705.1 167.3h0M713.3 167.3h0M721.5 167.3h0M762.5 167.3h0M701 174.4h0M709.2 174.4h0M717.4 174.4h0M725.6 174.4h0M733.8 174.4h0M758.4 174.4h0M766.6 174.4h0M696.9 181.5h0M705.1 181.5h0M713.3 181.5h0M721.5 181.5h0M729.7 181.5h0M737.9 181.5h0M754.3 181.5h0M762.5 181.5h0M692.8 188.6h0M701 188.6h0M709.2 188.6h0M717.4 188.6h0M725.6 188.6h0M733.8 188.6h0M742 188.6h0M758.4 188.6h0M696.9 195.7h0M705.1 195.7h0M713.3 195.7h0M721.5 195.7h0M729.7 195.7h0M737.9 195.7h0M709.2 202.8h0M717.4 202.8h0M725.6 202.8h0M733.8 202.8h0M705.1 209.9h0M713.3 209.9h0M721.5 209.9h0M709.2 217h0M717.4 217h0M713.3 224.1h0M721.5 224.1h0M717.4 231.2h0M713.3 238.3h0"/>
+<g class="route" data-c="US"><path class="arc" pathLength="1" d="M718.6 230.7Q473 12 227.8 133.9"/><path class="pulse" pathLength="1" d="M718.6 230.7Q473 12 227.8 133.9"/><circle cx="227.8" cy="133.9" r="4"/><text x="215.8" y="121.9" text-anchor="end">United States</text></g>
+<g class="route" data-c="GB"><path class="arc" pathLength="1" d="M718.6 230.7Q607 80 495.8 87.5"/><path class="pulse" pathLength="1" d="M718.6 230.7Q607 80 495.8 87.5"/><circle cx="495.8" cy="87.5" r="4"/><text x="485.8" y="81.5" text-anchor="end">United Kingdom</text></g>
+<g class="route" data-c="FR"><path class="arc" pathLength="1" d="M718.6 230.7Q613 130 506.7 107.1"/><path class="pulse" pathLength="1" d="M718.6 230.7Q613 130 506.7 107.1"/><circle cx="506.7" cy="107.1" r="4"/><text x="496.7" y="121.1" text-anchor="end">France</text></g>
+<g class="route" data-c="DE"><path class="arc" pathLength="1" d="M718.6 230.7Q624 68 528.6 92.7"/><path class="pulse" pathLength="1" d="M718.6 230.7Q624 68 528.6 92.7"/><circle cx="528.6" cy="92.7" r="4"/><text x="538.6" y="82.7" text-anchor="start">Germany</text></g>
+<g class="route" data-c="AU"><path class="arc" pathLength="1" d="M718.6 230.7Q816 232 913.9 382.8"/><path class="pulse" pathLength="1" d="M718.6 230.7Q816 232 913.9 382.8"/><circle cx="913.9" cy="382.8" r="4"/><text x="925.9" y="386.8" text-anchor="start">Australia</text></g>
+<g class="home"><circle class="halo" cx="718.6" cy="230.7" r="6"/><circle cx="718.6" cy="230.7" r="6"/><text x="718.6" y="254.7" text-anchor="middle">India</text></g>
+    </svg>
+    <ul class="countries" id="countries">
+      <li data-c="US">United States</li>
+      <li data-c="GB">United Kingdom</li>
+      <li data-c="FR">France</li>
+      <li data-c="AU">Australia</li>
+      <li data-c="DE">Germany</li>
+    </ul>
+  </div>
+</section>
+
+<section class="industries sec" id="industries" aria-labelledby="ind-h">
+  <div class="wrap">
+    <div class="head-split">
+      <div>
+        <p class="label" data-rv>Industries</p>
+        <h2 id="ind-h" data-blur>Industries We Serve.</h2>
+      </div>
+      <a class="link" href="https://vilpower-eight.vercel.app/industries.html" data-rv>View all industries <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+    <ul class="ind-list" id="indList">
+      <li class="ind" data-img="assets/cinematic/img/ind-stm-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="ind-0" id="ind-b0"><span class="ind-n">01</span><span class="ind-t">Scientific &amp; STM Publishers</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="ind-0" role="region" aria-labelledby="ind-b0"><div><div class="ind-body"><p>XML conversion and tagging for journals, books and complex mathematical content.</p><a class="link" href="https://vilpower-eight.vercel.app/xml-stm-publishing.html">Learn more<span class="sr"> about Scientific &amp; STM Publishers</span> <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><picture><source type="image/avif" srcset="assets/cinematic/img/ind-stm-560.avif"><img src="assets/cinematic/img/ind-stm-560.webp" width="560" height="286" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/ind-edtech-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="ind-1" id="ind-b1"><span class="ind-n">02</span><span class="ind-t">Digital Book &amp; EdTech Publishers</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="ind-1" role="region" aria-labelledby="ind-b1"><div><div class="ind-body"><p>eBook conversion and typesetting for trade presses, educational publishers and learning platforms.</p><a class="link" href="e-publishing.html">Learn more<span class="sr"> about Digital Book &amp; EdTech Publishers</span> <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><picture><source type="image/avif" srcset="assets/cinematic/img/ind-edtech-560.avif"><img src="assets/cinematic/img/ind-edtech-560.webp" width="560" height="404" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/ind-mobility-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="ind-2" id="ind-b2"><span class="ind-n">03</span><span class="ind-t">Autonomous Mobility &amp; Robotics</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="ind-2" role="region" aria-labelledby="ind-b2"><div><div class="ind-body"><p>Annotated image and LiDAR training data for vehicles, robots and drones.</p><a class="link" href="https://vilpower-eight.vercel.app/ai-data-annotation.html">Learn more<span class="sr"> about Autonomous Mobility &amp; Robotics</span> <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><picture><source type="image/avif" srcset="assets/cinematic/img/ind-mobility-560.avif"><img src="assets/cinematic/img/ind-mobility-560.webp" width="560" height="380" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/ind-realestate-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="ind-3" id="ind-b3"><span class="ind-n">04</span><span class="ind-t">Commercial REITs &amp; Real Estate</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="ind-3" role="region" aria-labelledby="ind-b3"><div><div class="ind-body"><p>Lease abstraction covering rent steps, renewal dates and key terms.</p><a class="link" href="https://vilpower-eight.vercel.app/lease-abstraction.html">Learn more<span class="sr"> about Commercial REITs &amp; Real Estate</span> <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><picture><source type="image/avif" srcset="assets/cinematic/img/ind-realestate-560.avif"><img src="assets/cinematic/img/ind-realestate-560.webp" width="560" height="381" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/ind-health-398.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="ind-4" id="ind-b4"><span class="ind-n">05</span><span class="ind-t">Healthcare &amp; Life Sciences</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="ind-4" role="region" aria-labelledby="ind-b4"><div><div class="ind-body"><p>Image segmentation support and data extraction from clinical papers.</p><a class="link" href="https://vilpower-eight.vercel.app/industries.html">Learn more<span class="sr"> about Healthcare &amp; Life Sciences</span> <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><picture><source type="image/avif" srcset="assets/cinematic/img/ind-health-398.avif"><img src="assets/cinematic/img/ind-health-398.webp" width="398" height="282" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/ind-legal-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="ind-5" id="ind-b5"><span class="ind-n">06</span><span class="ind-t">LegalTech &amp; IP Analytics</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="ind-5" role="region" aria-labelledby="ind-b5"><div><div class="ind-body"><p>Contract clause extraction, patent claim structuring and docket normalisation.</p><a class="link" href="https://vilpower-eight.vercel.app/legal-data-intelligence.html">Learn more<span class="sr"> about LegalTech &amp; IP Analytics</span> <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><picture><source type="image/avif" srcset="assets/cinematic/img/ind-legal-560.avif"><img src="assets/cinematic/img/ind-legal-560.webp" width="560" height="429" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+      <li class="ind" data-img="assets/cinematic/img/ind-geo-560.webp">
+        <h3><button type="button" aria-expanded="false" aria-controls="ind-6" id="ind-b6"><span class="ind-n">07</span><span class="ind-t">Geospatial &amp; Satellite Intelligence</span><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></h3>
+        <div class="ind-panel" id="ind-6" role="region" aria-labelledby="ind-b6"><div><div class="ind-body"><p>Aerial and satellite image annotation for planning, agriculture and infrastructure.</p><a class="link" href="https://vilpower-eight.vercel.app/industries.html">Learn more<span class="sr"> about Geospatial &amp; Satellite Intelligence</span> <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><picture><source type="image/avif" srcset="assets/cinematic/img/ind-geo-560.avif"><img src="assets/cinematic/img/ind-geo-560.webp" width="560" height="315" loading="lazy" alt=""></picture></div></div></div>
+      </li>
+
+    </ul>
+  </div>
+  <div class="ind-float" id="indFloat" aria-hidden="true"><div></div></div>
+</section>
+
+<!-- PLACEHOLDERS: replace each slide with an approved client testimonial. No names, companies or quotations have been invented. -->
+<section class="quotes" id="testimonials" aria-labelledby="quo-h">
+  <div class="wrap">
+    <div class="quotes-top">
+      <div>
+        <p class="label" data-rv>Client Perspectives</p>
+        <h2 id="quo-h" class="h2-small" data-blur>Relationships Built on Trust.</h2>
+      </div>
+      <svg class="quote-mark" data-draw viewBox="0 0 190 150" aria-hidden="true"><g fill="none" stroke="currentColor"><path pathLength="1" d="M12 6H56L78 92A35 35 0 1 1 34 74Z"/><path pathLength="1" d="M108 6H152L174 92A35 35 0 1 1 130 74Z"/><path class="ghost" pathLength="1" d="M7 9H51L73 95A35 35 0 1 1 29 77Z"/><path class="ghost" pathLength="1" d="M103 9H147L169 95A35 35 0 1 1 125 77Z"/></g></svg>
+    </div>
+    <div class="quotes-stage" id="quotes" aria-live="polite">
+      <figure class="quote is-on">
+        <blockquote><p>An approved client quotation about quality and reliability will appear here.</p></blockquote>
+        <figcaption><span class="q-dot" aria-hidden="true"></span><span><b>Client name</b><small>Designation, Company name</small></span><em>Placeholder</em></figcaption>
+        <div class="q-video"><span class="play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><small>Client video (optional)</small></div>
+      </figure>
+      <figure class="quote" inert>
+        <blockquote><p>An approved client quotation about turnaround and communication will appear here.</p></blockquote>
+        <figcaption><span class="q-dot" aria-hidden="true"></span><span><b>Client name</b><small>Designation, Company name</small></span><em>Placeholder</em></figcaption>
+        <div class="q-video"><span class="play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><small>Client video (optional)</small></div>
+      </figure>
+      <figure class="quote" inert>
+        <blockquote><p>An approved client quotation about working with the team will appear here.</p></blockquote>
+        <figcaption><span class="q-dot" aria-hidden="true"></span><span><b>Client name</b><small>Designation, Company name</small></span><em>Placeholder</em></figcaption>
+        <div class="q-video"><span class="play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><small>Client video (optional)</small></div>
+      </figure>
+
+    </div>
+    <div class="quotes-nav">
+      <button class="round" id="qPrev" type="button" aria-label="Previous testimonial"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+      <button class="round" id="qNext" type="button" aria-label="Next testimonial"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <span id="qCount">1 / 3</span>
+    </div>
+  </div>
+</section>
+
+<section class="careers" id="careers" aria-labelledby="car-h">
+  <div class="careers-shot shot" data-shot>
+    <picture>
+      <source type="image/avif" srcset="assets/cinematic/img/careers-560.avif 560w, assets/cinematic/img/careers-887.avif 887w" sizes="(max-width: 900px) 100vw, 50vw">
+      <img src="assets/cinematic/img/careers-887.webp" width="887" height="655" loading="lazy" alt="A training room with rows of women working at computers">
+    </picture>
+  </div>
+  <div class="careers-copy">
+    <p class="label" data-rv>Careers</p>
+    <h2 id="car-h" data-blur>Local Talent.<br>Global Opportunities.</h2>
+    <p class="lead" data-rv>Build a career close to home while working with businesses around the world.</p>
+    <ul data-rv>
+      <li>Professional development</li>
+      <li>Meaningful employment</li>
+      <li>Career opportunities</li>
+    </ul>
+    <div data-rv><a class="btn btn-dark" href="#contact" data-interest="Careers" data-magnetic>Explore Careers <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="con-h">
+  <svg class="contact-ring" aria-hidden="true"><use href="#rings"/></svg>
+  <div class="wrap">
+    <h2 id="con-h" class="h-xl" data-blur>Your Next Business Advantage Starts Here.</h2>
+    <div class="contact-row">
+      <p class="lead" data-rv>Let's discuss how VilPower can support your business with secure, scalable and reliable solutions.</p>
+      <div class="actions" data-rv>
+        <a class="btn btn-blue" href="#enquiry" data-magnetic>Start a Conversation <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="link" href="#services">Explore Our Capabilities</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services" id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow rv">What we do</span><h2 class="h2 rv" style="margin-top:18px">Services built for <span class="serif grad">scale</span></h2></div>
-      <p class="lead rv">Mission-critical data pods and specialised enterprise offerings, each run with structured processes and dual-pass quality review.</p>
-    </div>
-    <div class="acc">
-      <div class="acc-item open rv" data-img="img/mobility-pod.jpg"><div class="acc-head"><em>01</em><h3>AI Data Annotation</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Image, text and document labelling with AI pre-labelling and human verification for production-grade training data.</p><div class="tags"><span>Computer Vision</span><span>NLP</span><span>RLHF</span><span>QA Audits</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="img/xml-publishing-desk.jpg"><div class="acc-head"><em>02</em><h3>ePublishing &amp; XML</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>STM and educational content conversion, XML tagging, accessibility remediation and end-to-end production for publishers.</p><div class="tags"><span>XML / JATS</span><span>EPUB3</span><span>Accessibility</span><span>Typesetting</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="img/cleanroom-workstations.jpg"><div class="acc-head"><em>03</em><h3>Lease Abstraction</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Accurate abstraction of commercial leases into structured data your portfolio and finance teams can act on.</p><div class="tags"><span>CRE</span><span>Critical Dates</span><span>Financial Terms</span></div></div></div></div></div>
-      <div class="acc-item rv" data-img="img/legal-intelligence.jpg"><div class="acc-head"><em>04</em><h3>Legal Data Intelligence</h3><span class="plus">+</span></div><div class="acc-body"><div><div class="acc-inner"><span></span><p>Contract review support, clause extraction and legal document processing with secure, audited workflows.</p><div class="tags"><span>Contracts</span><span>Extraction</span><span>Compliance</span></div></div></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="process" id="process">
-  <div class="pin">
-    <div class="wrap" style="margin-bottom:56px"><span class="eyebrow">How we deliver</span><h2 class="h2" style="margin-top:18px">A process you can <span class="serif grad">trust</span></h2></div>
-    <div class="hstrip" id="hstrip">
-      <div class="step"><b>01</b><div><h3>Secure Intake</h3><p>Encrypted transfer, access controls and NDA-bound teams from day one.</p></div></div>
-      <div class="step"><b>02</b><div><h3>AI Pre-Labelling</h3><p>Models do the first pass so people focus on judgement, not repetition.</p></div></div>
-      <div class="step"><b>03</b><div><h3>Dual-Pass Review</h3><p>Every record is checked twice by trained specialists.</p></div></div>
-      <div class="step"><b>04</b><div><h3>Audited Delivery</h3><p>99%+ accuracy backed by sampling audits and clear reporting.</p></div></div>
-      <div class="step"><b>05</b><div><h3>Scale on Demand</h3><p>Grow dedicated pods up or down as your workload changes.</p></div></div>
-    </div>
-    <div class="progress"><i id="hprog"></i></div>
-  </div>
-</section>
-
-<!-- WORK -->
-<section class="work" id="work">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow rv">Selected outcomes</span><h2 class="h2 rv" style="margin-top:18px">Work that <span class="serif grad">moves</span> the needle</h2></div></div>
-    <div class="stack">
-      <article class="card-w"><div class="info"><div><span class="eyebrow">Global Publisher</span><h3 style="margin-top:16px">10M+ pages converted to accessible XML</h3></div><div class="meta"><div><b>40%</b>Faster turnaround</div><div><b>99.7%</b>Accuracy</div></div></div><div class="pic"><img src="img/xml-publishing-desk.jpg" alt="Scholarly JATS XML conversion and ePublishing workstation"></div></article>
-      <article class="card-w"><div class="info"><div><span class="eyebrow">AI Company</span><h3 style="margin-top:16px">Training data pods for computer vision</h3></div><div class="meta"><div><b>2M</b>Images labelled</div><div><b>3×</b>Throughput</div></div></div><div class="pic"><img src="img/hero/autonomous-street-clean.jpg" alt="Street scene training data for computer vision models"></div></article>
-      <article class="card-w"><div class="info"><div><span class="eyebrow">CRE Portfolio</span><h3 style="margin-top:16px">Lease abstraction across 10 countries</h3></div><div class="meta"><div><b>8k</b>Leases</div><div><b>60%</b>Cost saved</div></div></div><div class="pic"><img src="img/cleanroom-workstations.jpg" alt="ISO-certified cleanroom workstations for commercial lease abstraction"></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- CLIENTS -->
-<section class="clients">
-  <div class="wrap">
-    <span class="eyebrow rv">Industries we serve</span>
-    <h2 class="h2 rv" style="margin-top:18px">Trusted across <span class="serif grad">sectors</span></h2>
-    <div class="logo-wall">
-      <div class="tile rv"><div class="in"><div class="f">Publishing</div><div class="b">STM · Education</div></div></div>
-      <div class="tile rv" style="--d:.05s"><div class="in"><div class="f">Artificial Intelligence</div><div class="b">Training data</div></div></div>
-      <div class="tile rv" style="--d:.1s"><div class="in"><div class="f">Legal</div><div class="b">Contracts · Compliance</div></div></div>
-      <div class="tile rv" style="--d:.15s"><div class="in"><div class="f">Real Estate</div><div class="b">Lease abstraction</div></div></div>
-      <div class="tile rv"><div class="in"><div class="f">Healthcare</div><div class="b">Records · Coding</div></div></div>
-      <div class="tile rv" style="--d:.05s"><div class="in"><div class="f">E-commerce</div><div class="b">Catalogue ops</div></div></div>
-      <div class="tile rv" style="--d:.1s"><div class="in"><div class="f">Finance</div><div class="b">Document processing</div></div></div>
-      <div class="tile rv" style="--d:.15s"><div class="in"><div class="f">Media</div><div class="b">Content operations</div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section class="team">
-  <div class="wrap" style="text-align:center">
-    <span class="eyebrow rv">Our people</span>
-    <h2 class="h2 rv" style="margin-top:18px">Your <span class="serif grad">advantage</span></h2>
-    <div class="deck" id="deck">
-      <div class="tcard" style="--i:-2"><div class="ph"><img src="img/rural-academy.jpg" alt="Trained specialists at the VilPower rural academy"></div><div class="tx"><h4>Skilled Talent</h4><small>Trained in-house specialists</small></div></div>
-      <div class="tcard" style="--i:-1"><div class="ph"><img src="img/mobility-pod.jpg" alt="Dedicated annotation pod collaborating at dual-monitor desks"></div><div class="tx"><h4>Dedicated Pods</h4><small>Teams that know your work</small></div></div>
-      <div class="tcard" style="--i:0"><div class="ph"><img src="img/banner-dark-tech.jpg" alt="Specialist using AI-assisted analytics and workflows"></div><div class="tx"><h4>AI-Enabled</h4><small>Human + machine workflows</small></div></div>
-      <div class="tcard" style="--i:1"><div class="ph"><img src="img/legal-intelligence.jpg" alt="Specialist performing dual-pass quality review"></div><div class="tx"><h4>Quality First</h4><small>Dual-pass review</small></div></div>
-      <div class="tcard" style="--i:2"><div class="ph"><img src="img/graduation-ceremony.jpg" alt="VilPower Impact Incubation graduation ceremony"></div><div class="tx"><h4>Long-Term</h4><small>Partnerships that last</small></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- JOURNAL -->
-<section class="journal">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow rv">Insights</span><h2 class="h2 rv" style="margin-top:18px">From the <span class="serif grad">journal</span></h2></div><a href="#" class="btn ghost magnetic rv">All articles <span class="ic">↗</span></a></div>
-    <div class="posts">
-      <a href="#" class="post"><div class="im"><img src="img/rural-academy.jpg" alt="Rural India talent training for global AI pipelines"><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>Impact · 6 min read</small><h3>How rural talent is powering global AI pipelines</h3></a>
-      <a href="#" class="post"><div class="im"><img src="img/server-vault.jpg" alt="Secure ISO 27001 operations vault and QA infrastructure"><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>AI · 4 min read</small><h3>Human-in-the-loop: why QA still matters</h3></a>
-      <a href="#" class="post"><div class="im"><img src="img/modern-specialist.jpg" alt="Digital ePublishing and accessibility specialist"><div class="slices"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div></div><small>Publishing · 5 min read</small><h3>Accessible ePublishing in 2027</h3></a>
-    </div>
+    <form class="form" id="enquiry" novalidate aria-label="Enquiry form">
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+      <div class="field"><label for="f-role">Your role</label><input id="f-role" name="role" autocomplete="organization-title" required aria-describedby="e-role"><p class="err" id="e-role"></p></div>
+      <div class="field"><label for="f-company">Company (optional)</label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div class="field wide"><label for="f-interest">I'm interested in</label>
+        <select id="f-interest" name="interest">
+          <option>General enquiry</option><option>Business Process Outsourcing</option><option>ePublishing Services</option><option>Data Annotation</option><option>Synthetic Data Creation</option><option>Human-in-the-Loop</option><option>Careers</option>
+        </select><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+      <div class="field wide"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="3" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-end wide">
+        <button class="btn btn-dark" type="submit" id="fSend">Send Enquiry <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+        <p class="form-status" id="fStatus" role="status"></p>
+      </div>
+    </form>
   </div>
 </section>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <div class="foot-top">
-      <h2>Let's build<br><span class="serif">something</span> great</h2>
-      <a href="https://vilpower.vercel.app/contact.html" class="btn magnetic">Start a 50-record pilot <span class="ic">↗</span></a>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/cinematic/img/vilpower-logo.webp" width="640" height="141" loading="lazy" alt="VilPower, Empowering Rural Women">
+        <p>A global BPO, ePublishing and AI-enabled business solutions provider operating from rural India.</p>
+      </div>
+      <nav aria-label="Quick links"><h3>Quick Links</h3><a href="#top">Home</a><a href="https://vilpower-eight.vercel.app/about.html">About Us</a><a href="https://vilpower-eight.vercel.app/industries.html">Industries</a><a href="#careers">Careers</a></nav>
+      <nav aria-label="Services"><h3>Services</h3><a href="#contact" data-interest="Business Process Outsourcing">Business Process Outsourcing</a><a href="e-publishing.html">ePublishing Services</a><a href="https://vilpower-eight.vercel.app/ai-data-annotation.html">Data Annotation</a><a href="#contact" data-interest="Synthetic Data Creation">Synthetic Data Creation</a><a href="#contact" data-interest="Human-in-the-Loop">Human-in-the-Loop</a></nav>
+      <div><h3>Contact</h3><a href="mailto:contact@vilpower.com">contact@vilpower.com</a><p>Tamil Nadu, India</p><a href="https://www.linkedin.com/company/vilpower" target="_blank" rel="noopener">LinkedIn <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
     </div>
-    <div class="foot-cols">
-      <div><h5>Company</h5><a href="https://vilpower.vercel.app/about.html">About</a><a href="#">Careers</a><a href="https://vilpower.vercel.app/contact.html">Contact</a></div>
-      <div><h5>Services</h5><a href="https://vilpower.vercel.app/ai-data-annotation.html">AI Data Annotation</a><a href="e-publishing.html">ePublishing</a><a href="https://vilpower.vercel.app/lease-abstraction.html">Lease Abstraction</a></div>
-      <div><h5>Industries</h5><a href="https://vilpower.vercel.app/industries.html">Publishing</a><a href="https://vilpower.vercel.app/industries.html">Legal</a><a href="https://vilpower.vercel.app/industries.html">Real Estate</a></div>
-      <div><h5>Studio time · India</h5><div class="clock" id="clock">--:--:--</div></div>
+    <div class="foot-base">
+      <p>&copy; <span id="year">2026</span> VilPower. All rights reserved.</p>
+      <!-- Turn these into links once the approved policy pages exist. -->
+      <p><span>Privacy Policy</span><span>Terms and Conditions</span></p>
+      <a class="top-btn" href="#top" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
     </div>
-    <div class="wordmark" id="wordmark"></div>
-    <div class="foot-bottom"><span>© 2026 VilPower. All rights reserved.</span><span>Rural India → The World</span></div>
   </div>
 </footer>
-
-<button class="totop" id="totop" aria-label="Back to top"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" id="ring"/></svg>↑</button>
-
-<script>
-(()=>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Preloader with real progress (images) */
-const imgs=$$('img'),pct=$('#pct'),bar=$('#pbar');let loaded=0,shown=0;
-const target=()=>Math.round(loaded/imgs.length*100);
-imgs.forEach(i=>{if(i.complete)loaded++;else i.addEventListener('load',()=>loaded++,{once:true}),i.addEventListener('error',()=>loaded++,{once:true})});
-(function tick(){shown+=Math.max(.4,(target()-shown)*.08);if(shown>target())shown=target();pct.textContent=Math.floor(shown);bar.style.transform=`scaleX(${shown/100})`;
-  if(shown>=100){setTimeout(finish,250)}else requestAnimationFrame(tick)})();
-setTimeout(()=>{loaded=imgs.length},6000);
-function finish(){$('#pre').classList.add('done');document.body.classList.remove('loading');setTimeout(()=>{document.body.classList.add('ready');$$('.hero [data-count]').forEach(count)},350)}
-
-/* Count up */
-function count(el){if(el.dataset.done)return;el.dataset.done=1;const e=+el.dataset.count,s=el.dataset.suf||'',t0=performance.now();
-  (function f(t){const p=Math.min((t-t0)/1800,1),v=Math.round(e*(1-Math.pow(1-p,4)));el.textContent=(el.dataset.suf==='M+'?v:v.toLocaleString())+s;if(p<1)requestAnimationFrame(f)})(t0)}
-
-/* Silk gradient canvas (light) */
-const c=$('#silk'),x=c.getContext('2d');let W,H,t=0;
-function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener('resize',rs);
-const blobs=[{c:'36,87,214',r:.55,s:.7},{c:'2,145,70',r:.45,s:.5},{c:'10,163,194',r:.5,s:.9},{c:'255,106,61',r:.25,s:.6}];
-let mx=.5,my=.5;
-(function draw(){t+=reduce?0:.004;x.fillStyle='#faf8f5';x.fillRect(0,0,W,H);
-  blobs.forEach((b,i)=>{const cx=W*(.55+.32*Math.sin(t*b.s+i*1.7)+(mx-.5)*.08),cy=H*(.45+.3*Math.cos(t*b.s*1.2+i)+(my-.5)*.08),r=Math.max(W,H)*b.r;
-    const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${b.c},.22)`);g.addColorStop(1,`rgba(${b.c},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)});
-  requestAnimationFrame(draw)})();
-
-/* Cursor + magnetic */
-const cur=$('#cursor');let cx=0,cy=0,tx=0,ty=0;
-addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
-(function m(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(m)})();
-$$('.card-w,.post,.tcard').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
-$$('.magnetic').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
-  b.addEventListener('mouseleave',()=>{b.style.transition='transform .6s cubic-bezier(.22,1,.36,1)';b.style.transform='';setTimeout(()=>b.style.transition='',600)})});
-
-const orbW=$('#orbwrap'),orbT=$('#orbtilt');
-orbW.addEventListener('mousemove',e=>{const r=orbW.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;orbT.style.transform=`rotateY(${px*18}deg) rotateX(${-py*18}deg)`});
-orbW.addEventListener('mouseleave',()=>orbT.style.transform='');
-/* Accordion + hover image */
-const himg=$('#himg'),hi=himg.querySelector('img');
-$$('.acc-item').forEach(it=>{const head=it.querySelector('.acc-head');
-  head.addEventListener('click',()=>{const o=it.classList.contains('open');$$('.acc-item').forEach(x=>x.classList.remove('open'));if(!o)it.classList.add('open')});
-  head.addEventListener('mouseenter',()=>{if(innerWidth<1025)return;hi.src=it.dataset.img;const t=head.querySelector('h3'),rg=document.createRange();rg.selectNodeContents(t);minX=rg.getBoundingClientRect().right+56;himg.classList.add('show')});
-  head.addEventListener('mouseleave',()=>himg.classList.remove('show'));
-  head.addEventListener('mousemove',e=>{hx=e.clientX;hy=e.clientY})});
-let hx=0,hy=0,ix=0,iy=0,minX=0;
-addEventListener('scroll',()=>himg.classList.remove('show'),{passive:true});
-(function follow(){ix+=(hx-ix)*.12;iy+=(hy-iy)*.12;const w=280,h=190,x=Math.max(20,Math.min(Math.max(ix+40,minX),innerWidth-w-20)),y=Math.min(Math.max(iy-h/2,90),innerHeight-h-20);himg.style.left=x+'px';himg.style.top=y+'px';requestAnimationFrame(follow)})();
-/* Logo tile glow */
-$$('.tile').forEach(t=>t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-r.left+'px');t.style.setProperty('--y',e.clientY-r.top+'px')}));
-
-/* Scrub text */
-const sc=$('#scrub');sc.innerHTML=sc.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');const ws=$$('#scrub .w');
-
-/* Wordmark proximity weight */
-const wm=$('#wordmark');wm.innerHTML=[...'VILPOWER'].map(l=>`<span>${l}</span>`).join('');const wl=$$('#wordmark span');
-addEventListener('mousemove',e=>wl.forEach(s=>{const r=s.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));s.style.setProperty('--w',Math.round(Math.max(300,800-d*1.6)))}));
-
-/* Clock */
-setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'}),1000);
-
-/* Reveals */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);if(e.target.id==='deck')e.target.classList.add('dealt');io.unobserve(e.target)}),{threshold:.2});
-$$('.rv,.post,#deck').forEach(el=>io.observe(el));
-
-/* Mobile menu */
-const bg=$('#burger'),mn=$('#mnav');
-if(bg&&mn){
-  const setMenu=o=>{mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''};
-  bg.addEventListener('click',()=>setMenu(!mn.classList.contains('open')));
-  mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-}
-
-/* Scroll-driven: header, process, stack, scrub, orb, to-top */
-const hd=$('#header'),proc=$('#process'),strip=$('#hstrip'),prog=$('#hprog'),cards=$$('.card-w'),tt=$('#totop'),ring=$('#ring');let last=0;
-function onScroll(){const y=scrollY;
-  hd.classList.toggle('solid',y>40);hd.classList.toggle('hide',y>last&&y>300);last=y;
-  if(!reduce){const r=proc.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1),max=Math.max(0,strip.scrollWidth-innerWidth+64);strip.style.transform=`translateX(${-p*max}px)`;prog.style.transform=`scaleX(${p})`}
-  if(innerWidth>1024){cards.forEach((cd,i)=>{const n=cards[i+1];if(!n)return;const d=Math.min(Math.max(1-(n.getBoundingClientRect().top-110)/innerHeight,0),1);cd.style.transform=`scale(${1-d*.06})`;cd.style.filter=`brightness(${1-d*.08})`})}
-  else{cards.forEach(cd=>{cd.style.transform='';cd.style.filter=''})}
-  const sr=sc.getBoundingClientRect(),sp=Math.min(Math.max((innerHeight*.85-sr.top)/(sr.height+innerHeight*.4),0),1);ws.forEach((w,i)=>{w.style.opacity=Math.min(Math.max(sp*ws.length*1.15-i,.15),1)});
-  orbT.style.translate=`0 ${(orbW.getBoundingClientRect().top-innerHeight/2)*-.08}px`;
-  const dp=y/(document.documentElement.scrollHeight-innerHeight);tt.classList.toggle('show',y>600);ring.style.strokeDashoffset=163*(1-dp)}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-})();
-</script>
 </body>
 </html>
