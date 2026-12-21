@@ -545,7 +545,7 @@ html:not(.js) .ind-panel{grid-template-rows:1fr;visibility:visible}
 .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:28px var(--mx) 0 0}
 .checks dt{font:700 1.1875rem/1.2 var(--head);letter-spacing:-.02em}
 .checks dd{margin-top:8px;font-size:.9375rem;line-height:1.55;color:var(--muted)}
-.page-epub .about-right .shot img{object-position:70% 20%}
+.page-epub .about-right .shot img{object-position:55% 70%}
 
 /* Capabilities reuse the industries list */
 .caps{padding-top:var(--sec)}
@@ -599,4 +599,4 @@ html:not(.js) .ind-panel{grid-template-rows:1fr;visibility:visible}
   .ch-list>div{grid-template-columns:1fr;gap:2px;padding:14px 0}
   .incl{grid-template-columns:1fr;margin:14px 0 20px}
 }
-html:not(.cine) .page-epub .film-copy{background:linear-gradient(rgba(18,22,31,.5),rgba(18,22,31,.5)),url(../img/epub-poster-1600.webp) center/cover}
+html:not(.cine) .page-epub .film-copy{background:linear-gradient(rgba(18,22,31,.5),rgba(18,22,31,.5)),url(../img/epub-hd-poster-1920.webp) center/cover}
